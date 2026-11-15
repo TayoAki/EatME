@@ -22,7 +22,8 @@ reference if it moved.
 | --- | --- | --- |
 | Know if the app is ready / audit before submitting | Run the [pre-submission audit](#pre-submission-audit) and report a table | all of `references/` (checks 2-3 need `subscriptions.md`, 6 and 8 `metadata.md`, 9 `testflight-eas.md`), starting with `eatme.md` |
 | Build and upload, get it on TestFlight | Follow [Build and ship](#build-and-ship) | `references/testflight-eas.md` |
-| Fill in App Store Connect, make screenshots | Follow [Listing and metadata](#listing-and-metadata) | `references/metadata.md` |
+| Fill in App Store Connect | Follow [Listing and metadata](#listing-and-metadata) | `references/metadata.md` |
+| Make, retake or upload screenshots | Use the `app-store-screenshots` skill (research, photos, capture, compose, checks) | `.claude/skills/app-store-screenshots/` |
 | Add or check a paywall / subscription | Follow [Paywalls](#paywalls-and-subscriptions) | `references/subscriptions.md` |
 | Answer a rejection | Follow [When Apple rejects](#when-apple-rejects) | `references/rejections.md` |
 
@@ -115,7 +116,8 @@ questions and how App Privacy answers map to data. Rules of thumb:
 - Write the description for people first, then check it against 1.4.1 (no accuracy claims), 2.5.1 (name Apple
   Health), 3.1.2 (subscription name, length, price and Terms link) and 2.3.7 (no other apps' names).
 - Screenshots: 1320 x 2868 px (6.9") portrait, PNG or JPEG **without alpha**, 1 to 10. Captions may overlay the
-  image. Use no device frame unless it's Apple's own bezel, unaltered. Mark Premium features on the screenshot.
+  image. Apple's bezels only for apps that run only on Apple platforms (their license); otherwise a plain rim or no
+  frame. Mark Premium features on the screenshot. Making them: the `app-store-screenshots` skill.
 - Age rating: answer honestly, then override upward if the Terms require an older minimum age.
 - App Privacy must match the privacy policy and the SDKs in the build (crash reporting, analytics, purchases).
 

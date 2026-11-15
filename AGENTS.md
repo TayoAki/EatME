@@ -137,7 +137,8 @@ Docs: https://docs.expo.dev/eas/index.md
 For this app: `npm run testflight` builds the iPhone app and uploads it to TestFlight; the first run, TestFlight and
 the App Review steps are in `store/release.md`. Before anything that touches App Review (payments, sign-in, AI,
 health data, the store listing, screenshots, a rejection), use the `app-store-review` skill in
-`.claude/skills/app-store-review/` and keep its `references/eatme.md` in step with the app.
+`.claude/skills/app-store-review/` and keep its `references/eatme.md` in step with the app. To make, retake or
+upload the store screenshots, use the `app-store-screenshots` skill in `.claude/skills/app-store-screenshots/`.
 
 ## Expo rules
 

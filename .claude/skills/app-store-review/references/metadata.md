@@ -67,7 +67,10 @@ Checked 2026-09-28 on Apple's help pages (links below). Limits are characters un
   suitable; no other platforms; mark features that need a purchase ("Premium" badge); fictional data only; don't
   show the Health app's own screens.
 - Device frames: Apple's marketing guidelines allow only Apple's product bezels, used as-is, with copy beside the
-  product image rather than on it. The simplest compliant choice is no frame: the screen as a rounded card.
+  product image rather than on it, and the Apple Design Resources license covers only apps that run only on Apple
+  platforms. For an app also on Android: no frame (the screen as a rounded card) or a plain dark rim with no
+  Dynamic Island, buttons or other Apple product details. How to make the images: the `app-store-screenshots`
+  skill.
 - App previews (optional): up to 3 per size, 15-30 s, 30 fps max, H.264 or ProRes 422 HQ; 886 x 1920 portrait for
   6.9"-6.1"; screen captures of the app only (narration and text overlays allowed).
 

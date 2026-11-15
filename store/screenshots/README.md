@@ -99,24 +99,32 @@ The rules they follow (App Review Guidelines 2.3, details in `.claude/skills/app
   claims.
 
 When a screen in the app changes, take the screenshots again so they still match the app (2.3.3 rejects
-screenshots that don't). The tools are in `tools/`:
+screenshots that don't). The whole process (research, photos, demo data, capture, compose, checks, upload) is the
+`app-store-screenshots` skill in `.claude/skills/app-store-screenshots/`; its `references/eatme.md` walks through
+this app step by step. Ask Claude to "re-take the App Store screenshots". The tools are in `tools/`:
 
 ```bash
+SK=.claude/skills/app-store-screenshots/scripts
+node $SK/s3_stand_in.cjs /tmp/s3 9000 &                                 # a local photo store
 S3_ENDPOINT=http://127.0.0.1:9000 S3_BUCKET=demo S3_PATH_STYLE=true S3_ACCESS_KEY_ID=local S3_SECRET_ACCESS_KEY=local \
-  FOOD_QUALITY_TAG=true FOLLOW_UP_QUESTION=true npx expo start --web     # the local server, with a photo store
-EMAIL=… PASSWORD=… TIME_ZONE=Asia/Dhaka FEED=camera.y4m PHOTO=lunch.jpg \
+  FOOD_QUALITY_TAG=true FOLLOW_UP_QUESTION=true npx expo start --web     # the local server with production flags
+npm run demo:account -- --email alex@example.com --time-zone Asia/Dhaka --days 45 > /tmp/demo.txt   # password inside
+store/screenshots/tools/demo-history.sh alex@example.com                 # unbroken streak, weigh-ins, dates fixed
+EMAIL=… PASSWORD=… node store/screenshots/tools/api.cjs PATCH /api/me '{"aiConsent":true,"aiConsentVersion":2}'
+$SK/make_feed.sh lunch.jpg /tmp/camera.y4m                               # the camera's picture
+EMAIL=… PASSWORD=… TIME_ZONE=Asia/Dhaka FEED=/tmp/camera.y4m PHOTO=lunch.jpg \
   node store/screenshots/tools/capture.cjs /tmp/app scan-result         # logs a meal with the AI, prints its id
-EMAIL=… PASSWORD=… TIME_ZONE=Asia/Dhaka FEED=camera.y4m MEAL=<id> \
+EMAIL=… PASSWORD=… TIME_ZONE=Asia/Dhaka FEED=/tmp/camera.y4m MEAL=<id> \
   node store/screenshots/tools/capture.cjs /tmp/app camera meal home home-meals flamie what-to-order weight search
 EMAIL=… PASSWORD=… TIME_ZONE=Asia/Dhaka node store/screenshots/tools/capture.cjs /tmp/app home-glp1 glp1  # GLP-1 on
 EMAIL=… PASSWORD=… TIME_ZONE=Asia/Dhaka node store/screenshots/tools/capture.cjs /tmp/app calm   # calm mode on
-EMAIL=… PASSWORD=… TIME_ZONE=Asia/Tokyo node store/screenshots/tools/capture.cjs /tmp/app plan   # in the evening
+store/screenshots/tools/move-zone.sh alex@example.com Asia/Tokyo         # evening, same clock times
+EMAIL=… PASSWORD=… TIME_ZONE=Asia/Tokyo node store/screenshots/tools/capture.cjs /tmp/app plan
 node store/screenshots/tools/compose.cjs --app /tmp/app                  # all ten, both sizes
+python3 -I $SK/check_shots.py store/screenshots/ios-6.9 --slot 6.9 && python3 -I $SK/check_shots.py store/screenshots/ios-6.5 --slot 6.5
 ```
 
 `capture.cjs` takes the app screens: `home`, `home-meals`, `flamie` and `calm` with GLP-1 mode off, `home-glp1`
 and `glp1` with it on, and `calm` with calm mode on (Profile → Preferences). `compose.cjs` has every screenshot's
-caption, colors, callouts and food labels, and
-writes both sets without alpha. A callout's crop is in points of its screen: `capture.cjs` writes
-`<screen>.boxes.json` with the cards around some texts to measure new ones. Or ask Claude to "re-take the App Store
-screenshots".
+caption, colors, callouts and food labels, and writes both sets without alpha. A callout's crop is in points of its
+screen: `capture.cjs` writes `<screen>.boxes.json` with the cards around some texts to measure new ones.
