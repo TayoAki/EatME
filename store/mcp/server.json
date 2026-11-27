@@ -1,14 +1,14 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "app.weightclass/weight-class",
+  "name": "io.github.TayoAki/weight-class",
   "title": "Weight Class",
   "description": "Calories and protein at 100 US restaurant chains, from each chain's own numbers, plus USDA foods.",
   "version": "1.0.0",
-  "websiteUrl": "https://weightclass.app/ai-assistants",
+  "websiteUrl": "https://api-production-174d.up.railway.app/ai-assistants",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://weightclass.app/api/mcp"
+      "url": "https://api-production-174d.up.railway.app/api/mcp"
     }
   ]
 }

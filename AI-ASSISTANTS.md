@@ -93,18 +93,19 @@ Only after phase 1 shows use (§7). It needs the owner's decision (§8) because 
 - [ ] Deploy (Railway builds this branch's server) and open `{server}/api/mcp` in the MCP Inspector, then add it to
       your own Claude and ChatGPT as a custom connector (`/ai-assistants` has the steps) and ask the four example
       prompts.
-- [ ] Buy weightclass.app (PLAN.md §10), point it at Railway and set `SITE_URL` on Railway: the tools' links and the
-      listings should carry the domain, not the railway.app address. Then submit, not before.
+- [x] Listings use the server's Railway address, `https://api-production-174d.up.railway.app` (decided 27 November 2026). Keep the
+      Railway service and its generated domain: every listing points at it. If a custom domain is added one day,
+      attach it to the same service so both addresses keep answering (`/api/mcp` included: MCP clients don't follow
+      redirects of a POST), and set `SITE_URL` only for the pages' canonical URLs.
 - [ ] **Claude:** claude.ai/directory/manage → MCP connector. Docs `/ai-assistants`, privacy `/privacy#ai-assistants`,
       support support@ugcmediakits.com, icon `images/app-icon.png`, the four example prompts. "Personal health data":
       no (phase 1 handles none).
 - [ ] **ChatGPT:** platform.openai.com/plugins with a verified identity matching UGC Mediakits. Set
       `OPENAI_APPS_CHALLENGE` on Railway to the token OpenAI gives you (served at `/.well-known/openai-apps-challenge`),
       redeploy, verify, add the test cases, submit.
-- [ ] **MCP Registry:** `store/mcp/server.json` is written for weightclass.app (its name, `app.weightclass/weight-class`,
-      is proven with the domain): from `store/mcp/`, `mcp-publisher login` with the DNS method for weightclass.app,
-      then `mcp-publisher publish`. Glama: submit the URL at glama.ai. Smithery and PulseMCP follow the registry;
-      mcp.so's $39 listing is optional.
+- [ ] **MCP Registry:** `store/mcp/server.json` (name `io.github.TayoAki/weight-class`, the Railway URL): from
+      `store/mcp/`, `mcp-publisher login github` with the GitHub account that owns TayoAki (the name must match its
+      login exactly), then `mcp-publisher publish`. The rest: `store/mcp/DIRECTORIES.md`.
 - [ ] Watch Railway's `[mcp]` lines and the directories' dashboards for four weeks; count `ai_assistant` answers to
       "How did you hear about Weight Class?".
 
@@ -117,8 +118,7 @@ Only after phase 1 shows use (§7). It needs the owner's decision (§8) because 
 
 ## 8. Decisions for the owner
 
-1. Submit to the directories now on the railway.app address, or after the domain (recommended: after; a listing's
-   URL is hard to change and the domain is cheap).
+1. ~~Submit now on the railway.app address, or after a domain~~: decided 27 November 2026, the Railway address.
 2. Phase 2 at all? It brings account data into third-party assistants: more privacy work, two consent screens, and
    reviewers' demo accounts.
 3. Which assistant first if only one: Claude (the directory reaches Free users and approval can be fast) or ChatGPT

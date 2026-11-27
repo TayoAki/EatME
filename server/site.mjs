@@ -767,6 +767,11 @@ export async function buildSite(root, { siteUrl = process.env.SITE_URL, onWarnin
   const indexNowKey = process.env.INDEXNOW_KEY;
   if (indexNowKey && /^[A-Za-z0-9-]{8,128}$/.test(indexNowKey)) add(`/${indexNowKey}.txt`, 'text', indexNowKey);
   if (process.env.OPENAI_APPS_CHALLENGE) add('/.well-known/openai-apps-challenge', 'text', process.env.OPENAI_APPS_CHALLENGE.trim());
+  // Search Console's HTML-file check (a railway.app address can't be checked by DNS) and Bing's BingSiteAuth.xml.
+  const googleFile = process.env.GOOGLE_SITE_VERIFICATION_FILE?.trim();
+  if (googleFile && /^google[a-z0-9]+\.html$/i.test(googleFile)) add(`/${googleFile}`, 'html', `google-site-verification: ${googleFile}`);
+  const bingCode = process.env.BING_SITE_AUTH?.trim();
+  if (bingCode && /^[A-Za-z0-9]{8,64}$/.test(bingCode)) add('/BingSiteAuth.xml', 'xml', `<?xml version="1.0"?>\n<users>\n  <user>${bingCode}</user>\n</users>\n`);
 
   const indexed = listed.filter((page) => !page.noindex);
   add('/sitemap.xml', 'xml', sitemap(base, indexed));

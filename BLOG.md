@@ -124,17 +124,20 @@ The writing method follows the open-source SEO skills in [Illyism/seo-skills](ht
   leaves out noindex pages.
 - IndexNow (Bing, Copilot, Yandex and others, not Google): set `INDEXNOW_KEY` on Railway (any 32 letters and digits;
   the server serves `/<key>.txt`), then after a deploy that changes pages run
-  `INDEXNOW_KEY=… SITE_URL=https://weightclass.app npm run site:indexnow` (pages changed in the last 7 days;
+  `INDEXNOW_KEY=… SITE_URL=https://api-production-174d.up.railway.app npm run site:indexnow` (pages changed in the last 7 days;
   `-- --all` for every page, once at launch).
 
 ## 5. Owner's steps
 
-- [ ] Buy weightclass.app, add it to the Railway service, set `SITE_URL=https://weightclass.app` on Railway (and
-      the app's `EXPO_PUBLIC_LEGAL_URL` and `EXPO_PUBLIC_API_URL` with the next build, PLAN.md §10). Until then
-      canonicals point at the railway.app address.
-- [ ] Google Search Console and Bing Webmaster Tools: add the domain (DNS verification), submit
-      `/sitemap.xml`, keep Search Console's "Search generative AI" setting on "included". Bing's AI Performance
-      report shows Copilot citations; Search Console's Generative AI report shows AI impressions.
+- [x] The site stays on the Railway address, `https://api-production-174d.up.railway.app` (decided 27 November 2026): canonical URLs,
+      the sitemap and the listings use it, and `SITE_URL` stays unset. A custom domain later would be attached to
+      the same Railway service, with `SITE_URL` set to it.
+- [ ] Google Search Console: add a **URL-prefix** property for the Railway address (a railway.app address can't be
+      verified by DNS), choose the HTML-file method, and set `GOOGLE_SITE_VERIFICATION_FILE` on Railway to the file's
+      name (`google….html`): the server serves it. Submit `/sitemap.xml` and keep the "Search generative AI" setting
+      on "included"; its Generative AI report shows AI impressions.
+- [ ] Bing Webmaster Tools: import the site from Search Console (no second check), or set `BING_SITE_AUTH` on
+      Railway to the code in Bing's `BingSiteAuth.xml`. Its AI Performance report shows Copilot citations.
 - [ ] IndexNow: `INDEXNOW_KEY` on Railway, then `npm run site:indexnow -- --all` once.
 - [ ] Google's preferred sources: once indexed, share the "add as a preferred source" link with existing users.
 - [ ] A named author with a short bio page helps (Google "strongly" encourages bylines). Until then posts say "By the

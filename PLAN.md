@@ -1083,10 +1083,11 @@ feature was retired on 21 October 2026)
 - [x] First posts, written with the method in `BLOG.md` §3 (from Illyism/seo-skills) and every quoted number checked
   against the chain's own page on 27 November: Starbucks protein drinks ranked by protein per calorie; 30
   high-protein fast-food meals under 500 calories; high-protein Chick-fil-A orders under 600 calories
-- [ ] You: buy weightclass.app and set `SITE_URL` on Railway (§10), then Search Console and Bing Webmaster Tools
-  with the sitemap, and IndexNow (`INDEXNOW_KEY`, `npm run site:indexnow -- --all`) (`BLOG.md` §5)
-- [ ] You: list the MCP server in Claude's directory, ChatGPT's plugins and the MCP Registry, after the domain
-  (`AI-ASSISTANTS.md` §6)
+- [x] The site and the listings use the server's Railway address (decided 27 November 2026; no custom domain needed)
+- [ ] You: Search Console (URL-prefix property, `GOOGLE_SITE_VERIFICATION_FILE`) and Bing Webmaster Tools with the
+  sitemap, and IndexNow (`INDEXNOW_KEY`, `npm run site:indexnow -- --all`) (`BLOG.md` §5)
+- [ ] You: list the MCP server in Claude's directory, ChatGPT's plugins, the MCP Registry and the rest of
+  `store/mcp/DIRECTORIES.md` (`AI-ASSISTANTS.md` §6)
 - [ ] Four weeks after listing: client starts in the `[mcp]` logs and `ai_assistant` answers to "How did you hear
   about Weight Class?" decide phase 2 (signed-in tools: today's calories left, log a chain item or a food;
   `AI-ASSISTANTS.md` §5 and §7)

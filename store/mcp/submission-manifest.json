@@ -1,11 +1,10 @@
 {
-  "_about": "Every field directories ask for, written once (the directory-submissions skill from Illyism/seo-skills, MIT). Paste from here; change it here first. Copy rules: no em dashes, no hype, never 'healthy', 'safe', 'accurate' or 'verified'. Submit after weightclass.app points at Railway (AI-ASSISTANTS.md section 6): then replace site_url everywhere with planned_site_url.",
+  "_about": "Every field directories ask for, written once (the directory-submissions skill from Illyism/seo-skills, MIT). Paste from here; change it here first. Copy rules: no em dashes, no hype, never 'healthy', 'safe', 'accurate' or 'verified'. Listings use the server's Railway address (decided 27 November 2026).",
   "product": {
     "name": "Weight Class",
     "slug": "weight-class",
     "app_name_on_store": "Weight Class: Calorie Counter",
     "site_url": "https://api-production-174d.up.railway.app",
-    "planned_site_url": "https://weightclass.app",
     "app_store_url": "https://apps.apple.com/app/weight-class/id6816738487",
     "pricing_url": "https://api-production-174d.up.railway.app/#pricing",
     "support_url": "https://api-production-174d.up.railway.app/support",
@@ -14,7 +13,9 @@
     "contact_email": "support@ugcmediakits.com",
     "contact_name": "Weight Class support",
     "_contact_rule": "Brand name and the support inbox only: no personal name, phone or street address (directories get scraped).",
-    "platforms": ["iPhone"],
+    "platforms": [
+      "iPhone"
+    ],
     "age_rating": "18+ on the App Store",
     "launched": "2026"
   },
@@ -35,7 +36,7 @@
     "mcp_description_100c": "Calories and protein at 100 US restaurant chains, from each chain's own numbers, plus USDA foods.",
     "mcp_description_300c": "A free, read-only MCP server for restaurant nutrition: 15,171 items at 100 US chains with calories, protein, carbs, fat, fiber, sugars and sodium from each chain's own nutrition information, with the source page and the day checked, plus USDA FoodData Central foods. No sign-in.",
     "mcp_description_500c": "Weight Class's MCP server answers restaurant nutrition questions with published numbers. It covers 15,171 menu items at 100 US restaurant chains, each copied from the chain's own nutrition information with the page it came from and the day it was checked, and everyday foods from USDA FoodData Central per 100 g and per household measure.\n\nFour read-only tools: list_restaurants, find_restaurant_items (one chain's menu filtered by calories, protein and kind, sorted by protein per calorie, most protein or fewest calories), search_restaurant_dishes (a dish across every chain) and lookup_food. Streamable HTTP, stateless, no account and no API key. It speaks the 2026-07-28 protocol and 2025-era clients.",
-    "awesome_list_bullet": "- [Weight Class](https://weightclass.app/ai-assistants) - Calories, protein and macros for 15,171 items at 100 US restaurant chains from each chain's own published numbers, plus USDA foods. Remote, read-only, no sign-in.",
+    "awesome_list_bullet": "- [Weight Class](https://api-production-174d.up.railway.app/ai-assistants) - Calories, protein and macros for 15,171 items at 100 US restaurant chains from each chain's own published numbers, plus USDA foods. Remote, read-only, no sign-in.",
     "example_prompts": [
       "What are the highest-protein things at Chick-fil-A under 400 calories?",
       "Which Starbucks drinks have the most protein per calorie?",
@@ -46,9 +47,30 @@
   "taxonomy": {
     "app_category": "Health & Fitness",
     "app_secondary_category": "Food & Drink",
-    "mcp_categories": ["Health and fitness", "Food and nutrition", "Data"],
-    "tags": ["calorie counter", "nutrition", "macro tracker", "ai food scanner", "restaurant nutrition", "glp-1", "weight loss", "usda", "mcp", "remote mcp"],
-    "alternative_to": ["MyFitnessPal", "Cal AI", "Lose It!", "MacroFactor", "Cronometer"],
+    "mcp_categories": [
+      "Health and fitness",
+      "Food and nutrition",
+      "Data"
+    ],
+    "tags": [
+      "calorie counter",
+      "nutrition",
+      "macro tracker",
+      "ai food scanner",
+      "restaurant nutrition",
+      "glp-1",
+      "weight loss",
+      "usda",
+      "mcp",
+      "remote mcp"
+    ],
+    "alternative_to": [
+      "MyFitnessPal",
+      "Cal AI",
+      "Lose It!",
+      "MacroFactor",
+      "Cronometer"
+    ],
     "_alternative_to_rule": "Only in 'alternative to' fields of directories such as AlternativeTo. Never in App Store metadata (Apple 2.3.7).",
     "pricing_model": "Freemium",
     "starting_price_usd": 7.99,
@@ -70,19 +92,39 @@
   },
   "agent_and_mcp": {
     "mcp_endpoint": "https://api-production-174d.up.railway.app/api/mcp",
-    "planned_mcp_endpoint": "https://weightclass.app/api/mcp",
     "transport": "streamable-http",
     "auth": "none",
-    "protocol_versions": ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26"],
+    "protocol_versions": [
+      "2026-07-28",
+      "2025-11-25",
+      "2025-06-18",
+      "2025-03-26"
+    ],
     "tools": [
-      { "name": "list_restaurants", "title": "List restaurants", "read_only": true },
-      { "name": "find_restaurant_items", "title": "Find items at a restaurant", "read_only": true },
-      { "name": "search_restaurant_dishes", "title": "Search dishes across restaurants", "read_only": true },
-      { "name": "lookup_food", "title": "Look up a food", "read_only": true }
+      {
+        "name": "list_restaurants",
+        "title": "List restaurants",
+        "read_only": true
+      },
+      {
+        "name": "find_restaurant_items",
+        "title": "Find items at a restaurant",
+        "read_only": true
+      },
+      {
+        "name": "search_restaurant_dishes",
+        "title": "Search dishes across restaurants",
+        "read_only": true
+      },
+      {
+        "name": "lookup_food",
+        "title": "Look up a food",
+        "read_only": true
+      }
     ],
     "docs_url": "https://api-production-174d.up.railway.app/ai-assistants",
     "privacy_url": "https://api-production-174d.up.railway.app/privacy#ai-assistants",
-    "registry_name": "app.weightclass/weight-class",
+    "registry_name": "io.github.TayoAki/weight-class",
     "server_json": "store/mcp/server.json",
     "source_code": "https://github.com/TayoAki/EatME/blob/claude/gallant-archimedes-o2u9dy/src/lib/server/mcp.ts",
     "license_of_data": "Chain numbers are facts from each chain's own pages; USDA FoodData Central is public domain"
