@@ -62,8 +62,14 @@ function itemOut(item: ChainItemRow) {
 }
 type ItemOut = ReturnType<typeof itemOut>;
 
+/** Under this much protein a high ratio means little (black coffee: 5 calories, 1 g), so those items rank after the rest. */
+const MEANINGFUL_PROTEIN_G = 10;
+const hasProtein = (i: ItemOut) => Number((i.protein_g ?? 0) >= MEANINGFUL_PROTEIN_G);
+const perCalorie = (i: ItemOut) => (i.protein_g ?? 0) / Math.max(i.calories, 1);
+
 const SORTS = {
-  protein_per_calorie: (a: ItemOut, b: ItemOut) => (b.protein_g ?? 0) / Math.max(b.calories, 1) - (a.protein_g ?? 0) / Math.max(a.calories, 1),
+  protein_per_calorie: (a: ItemOut, b: ItemOut) =>
+    hasProtein(b) - hasProtein(a) || perCalorie(b) - perCalorie(a) || (b.protein_g ?? 0) - (a.protein_g ?? 0),
   most_protein: (a: ItemOut, b: ItemOut) => (b.protein_g ?? 0) - (a.protein_g ?? 0),
   fewest_calories: (a: ItemOut, b: ItemOut) => a.calories - b.calories,
 } as const;
@@ -76,7 +82,7 @@ const filters = {
   sort: z
     .enum(['protein_per_calorie', 'most_protein', 'fewest_calories'])
     .optional()
-    .describe('protein_per_calorie by default.'),
+    .describe(`protein_per_calorie by default: items with ${MEANINGFUL_PROTEIN_G} g of protein or more first, then the rest.`),
   limit: z.number().int().min(1).max(MAX_RESULTS).optional().describe(`How many items to return (10 by default, at most ${MAX_RESULTS}).`),
 };
 type Filters = { max_calories?: number; min_protein_g?: number; kind?: string; sort?: Sort; limit?: number };
