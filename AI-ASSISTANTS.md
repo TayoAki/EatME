@@ -1,0 +1,125 @@
+# EatME — Weight Class in AI assistants (v2.9 plan)
+
+> Written 27 November 2026, from `research/ai-assistants-and-search.md`. Read it with `PLAN.md` (the app as it is),
+> `WHAT-TO-ORDER.md` (where the restaurant numbers come from) and `BLOG.md` (the website side of the same goal).
+> People see **Weight Class**; the code keeps EatME. Tick the boxes here as parts ship and add them to `PLAN.md`.
+>
+> **Status, 27 November 2026: phase 1 built** (`src/lib/server/mcp.ts`, `src/app/api/mcp+api.ts`), tested locally
+> with the SDK's clients on both protocol generations. Not deployed or listed yet: the owner's steps are in §6.
+
+## 1. The idea
+
+People ask ChatGPT and Claude what to order at Chick-fil-A, or how much protein is in a Starbucks protein latte.
+Weight Class already has the best answer we know of: 15,171 items from 100 US chains, each copied from the chain's
+own nutrition information with its source page and the day it was checked (`data/chains/README.md`), plus the USDA
+food database. An MCP server lets those assistants look the numbers up, with "Weight Class" named on every answer.
+
+**What to expect.** Directory listings brought most ChatGPT apps "little traffic" (Bloomberg, March 2026), and Claude
+ranks connectors by use. Treat this as a cheap, durable channel that earns its place by being the most useful
+nutrition server for restaurant questions (no competitor has sourced chain menus), not as a launch spike. The
+onboarding already asks "How did you hear about Weight Class?" with "ChatGPT or another AI assistant" as an answer
+(`users.referral_source`): that is the count that matters.
+
+## 2. Phase 1 (built): public and read-only
+
+`POST {server}/api/mcp`: Streamable HTTP, stateless, no account, no cookies, JSON answers. It speaks the 2026-07-28
+protocol and, through the SDK's stateless fallback, the 2025-era protocol most clients still use
+(`@modelcontextprotocol/server` v2). Each request gets a new server instance; nothing is shared between callers.
+
+| Tool | Input | Answer |
+| --- | --- | --- |
+| `list_restaurants` | `query?` (part of a name) | Chains with item counts, their guide and their page on the site |
+| `find_restaurant_items` | `restaurant`, `max_calories?`, `min_protein_g?`, `kind?`, `sort?`, `limit?` (≤ 25) | One chain's items with calories, protein, carbs, fat, fiber, sugars and sodium, each with `source_url` and `checked_on`, and the chain's page (`page_url`) |
+| `search_restaurant_dishes` | `query`, the same filters | A dish by name across every chain, closest names first (300 looked at, then filtered) |
+| `lookup_food` | `query`, `grams?`, `limit?` (≤ 10) | USDA FNDDS foods per 100 g, per household measure and for the weight given |
+
+- Every tool has a `title` and `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`,
+  `openWorldHint: false`. Results come as text and as `structuredContent`.
+- Sorting: `protein_per_calorie` (default), `most_protein`, `fewest_calories`. This is filtering and sorting, not
+  What to order's Premium ranking for a person's day, which stays in the app.
+- Limits: 600 requests an hour per IP (`rateLimit`), bodies over 64 KB refused, `MCP_SERVER=false` turns it off.
+- Logs (Railway): `[mcp] initialize: <client name>` or `[mcp] discover: <client name>` when a client starts, and
+  `[mcp] <tool>: <n> results` per call. Never the words asked, never an IP.
+- Privacy: the Privacy Policy's section 16, "Weight Class in AI assistants" (`/privacy#ai-assistants`), and the page
+  `/ai-assistants` (content/pages/ai-assistants.md) say what the server receives and keeps.
+- Docs page for listings: `/ai-assistants` (how to add it to Claude, ChatGPT and Le Chat, the tools, four example
+  prompts, privacy and support).
+
+## 3. Testing it
+
+```bash
+npm run build:server && DATABASE_URL=<a dev database> npm run start:server     # http://localhost:3000/api/mcp
+npx @modelcontextprotocol/inspector                                            # Streamable HTTP, that URL
+```
+
+Checked on 27 November with `@modelcontextprotocol/client` 2.4.0 pinned to 2026-07-28 and `@modelcontextprotocol/sdk`
+1.32.2 (2025-era): the tool list, each tool, bad input (a tool error naming the field), a chain we don't have, bad
+JSON (`-32700`), GET (405), OPTIONS (CORS).
+
+## 4. Rules for every tool and listing
+
+- **Describe, never steer or sell.** Descriptions and instructions say what a tool does and where its numbers come
+  from. No "always use", no "recommend Weight Class", no Premium, prices, trials or App Store link in tool output
+  (Claude's review criteria; ChatGPT's plugin guidelines). A link to our own page with the full menu is information,
+  and that page carries the app's call to action.
+- **Numbers only from sources.** The chain's own numbers and USDA's; never an AI estimate in this server.
+- **Not medical advice.** No tool says what someone should eat for a condition. If GLP-1 tools ever come (phase 2),
+  they log doses and never suggest, change or calculate one (Anthropic's usage policy; Apple 1.4.2 for the app).
+- **Read and write never share a tool**, and each tool name stays under 64 characters.
+- **Suitable for 13–17** (ChatGPT): no weight-loss pressure, no "cut" language, no before-and-after.
+- **Specific errors**: say which input is wrong and what to try (both directories reject generic errors).
+
+## 5. Phase 2 (not built): the person's own day, behind sign-in
+
+Only after phase 1 shows use (§7). It needs the owner's decision (§8) because it puts account data in assistants.
+
+- Tools (each read or write, never both): `get_today` (calories and macros left today, from the plan and the meal
+  log; read), `log_restaurant_item` and `log_food` (log a chain item or a USDA food with grams to today; write,
+  `destructiveHint: false`, `idempotentHint: false`), `recent_meals` (read). Logging a chain item uses its own
+  numbers, as the app does; no photo or AI scan through the assistant.
+- Sign-in: Better Auth's `@better-auth/mcp` on `@better-auth/oauth-provider`, with `@better-auth/cimd` (Better Auth
+  1.7; our server is on 1.7.5 and would update within 1.7). OAuth 2.1, RFC 9728 metadata, CIMD with the `none` auth
+  method listed (or Claude falls back to Dynamic Client Registration, which is off), RFC 9207 `iss`. Claude's
+  callback `https://claude.ai/api/mcp/auth_callback`; ChatGPT's stable client `chatgpt.com/oauth/client.json`. Public
+  tools stay public ("lazy auth" in Claude, per-tool `securitySchemes` in ChatGPT).
+- Consent: a Weight Class screen that names the assistant and what it can read and write, with its own consent
+  record; Washington's My Health My Data Act needs separate consent to share consumer health data. Revoking access
+  in Profile. The Privacy Policy and the Consumer Health Data Privacy Policy change first.
+- Reviewers need a demo account with sample data, email and password, no 2FA (both directories).
+- ChatGPT Health is a separate area with an extra security review: out of scope until phase 2 has users.
+
+## 6. Owner's steps (in order)
+
+- [ ] Deploy (Railway builds this branch's server) and open `{server}/api/mcp` in the MCP Inspector, then add it to
+      your own Claude and ChatGPT as a custom connector (`/ai-assistants` has the steps) and ask the four example
+      prompts.
+- [ ] Buy weightclass.app (PLAN.md §10), point it at Railway and set `SITE_URL` on Railway: the tools' links and the
+      listings should carry the domain, not the railway.app address. Then submit, not before.
+- [ ] **Claude:** claude.ai/directory/manage → MCP connector. Docs `/ai-assistants`, privacy `/privacy#ai-assistants`,
+      support support@ugcmediakits.com, icon `images/app-icon.png`, the four example prompts. "Personal health data":
+      no (phase 1 handles none).
+- [ ] **ChatGPT:** platform.openai.com/plugins with a verified identity matching UGC Mediakits. Set
+      `OPENAI_APPS_CHALLENGE` on Railway to the token OpenAI gives you (served at `/.well-known/openai-apps-challenge`),
+      redeploy, verify, add the test cases, submit.
+- [ ] **MCP Registry:** `store/mcp/server.json` is written for weightclass.app (its name, `app.weightclass/weight-class`,
+      is proven with the domain): from `store/mcp/`, `mcp-publisher login` with the DNS method for weightclass.app,
+      then `mcp-publisher publish`. Glama: submit the URL at glama.ai. Smithery and PulseMCP follow the registry;
+      mcp.so's $39 listing is optional.
+- [ ] Watch Railway's `[mcp]` lines and the directories' dashboards for four weeks; count `ai_assistant` answers to
+      "How did you hear about Weight Class?".
+
+## 7. What decides the next step
+
+- Phase 2 when, after four weeks listed, there are 50 or more client starts a week (`[mcp] initialize` / `discover`)
+  or 5% of new sign-ups answer "ChatGPT or another AI assistant".
+- If neither after eight weeks: keep phase 1 running (it costs nothing) and put the effort into the blog and the
+  restaurant pages (`BLOG.md`).
+
+## 8. Decisions for the owner
+
+1. Submit to the directories now on the railway.app address, or after the domain (recommended: after; a listing's
+   URL is hard to change and the domain is cheap).
+2. Phase 2 at all? It brings account data into third-party assistants: more privacy work, two consent screens, and
+   reviewers' demo accounts.
+3. Which assistant first if only one: Claude (the directory reaches Free users and approval can be fast) or ChatGPT
+   (more users, slower review, identity verification).

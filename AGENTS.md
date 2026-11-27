@@ -16,7 +16,9 @@ as a character that grows with the streak, never with weight) in `FLAMIE.md`. Th
 shelved in `CHARACTER.md`. Budget plans (v2.7: grocery costs and a daily budget in Plan tomorrow, from public US prices) are
 specified in `BUDGET-PLANS.md`. The livelier onboarding (v2.8: motion, "Your path to 65 kg", "What's gotten in the way
 before?", "How did you hear about Weight Class?"), the Premium offer after sign-up with its trial reminder, and the
-rating prompt are in `PLAN.md` (§3 and the honest-paywall rules); the study behind them in `research/onboarding-study.md`.
+rating prompt are in `PLAN.md` (§3 and the honest-paywall rules); the study behind them in `research/onboarding-study.md`. Weight Class in AI assistants (v2.9: the public, read-only MCP server at `/api/mcp`) is specified in `AI-ASSISTANTS.md`, and the
+blog and restaurant pages (v2.9: `/blog`, `/restaurants`, the sitemap, robots.txt and llms.txt) in `BLOG.md`; the research behind
+both is `research/ai-assistants-and-search.md`. Tool descriptions and output never steer the assistant or promote the app or Premium.
 
 ## Workflow
 
@@ -46,9 +48,10 @@ src/lib/            client utilities (api client, queries, stores, formatting)
 src/lib/server/     server-only helpers (auth, storage, AI, plan, meal analysis, account deletion)
 src/shared/         code shared by the app and the API routes (zod schemas, nutrition math, types)
 src/db/             Drizzle schema + client (server only)
-server/index.mjs    production server on Railway (API routes + legal pages + migrations)
+server/index.mjs    production server on Railway (API routes + legal pages + migrations); site.mjs: blog + restaurant pages
 design/             AI-generated UI references
-legal/              landing page, privacy policy, terms (served by the server)
+legal/              landing page, privacy policy, terms (served by the server); site.css for the generated pages
+content/            the blog's posts (blog/*.md) and other site pages (pages/*.md), rendered by server/site.mjs
 store/              App Store and Google Play answers (listing, privacy forms, review notes), release.md, screenshots/
 plugins/            local Expo config plugins
 data/               USDA foods (fndds.json.gz) and What to order's chain menus (chains/menus/*.csv → chains.json)
@@ -117,6 +120,8 @@ npm run db:studio           # browse the database
 npm run chains:draft        # draft chain menus from their own guides (two AI drafts, see data/chains/README.md)
 npm run chains:build        # check data/chains/menus/*.csv and write data/chains.json (the server loads it)
 npm run chains:evidence     # mark which pending review lines a draft's numbers back up in the guide text (no AI)
+npm run site:check          # build the blog and restaurant pages and fail on any warning (run before committing a post)
+npm run site:indexnow       # tell IndexNow (Bing, Copilot) which pages changed (needs INDEXNOW_KEY and SITE_URL)
 npm run build:server        # export the API routes for the production server
 npm run start:server        # run the production server (as on Railway)
 ```

@@ -97,10 +97,13 @@ async function liveSearch() {
   return searchCache;
 }
 
-/** Chain dishes for a food search ("big mac", "mcdonalds fries"), closest first (`searchChainDishes`). */
-export async function searchChainItems(q: string): Promise<ChainItemRow[]> {
+/**
+ * Chain dishes for a food search ("big mac", "mcdonalds fries"), closest first (`searchChainDishes`): 5 for the app,
+ * more for the MCP server, which filters them by calories and protein afterwards.
+ */
+export async function searchChainItems(q: string, limit?: number): Promise<ChainItemRow[]> {
   const { index, chains: named } = await liveSearch();
-  const found = searchChainDishes(index, named, q);
+  const found = searchChainDishes(index, named, q, limit);
   if (found.length === 0) return [];
   const rows = await db.select().from(chainItems).where(inArray(chainItems.id, found.map((item) => item.id)));
   const byId = new Map(rows.map((row) => [row.id, row]));

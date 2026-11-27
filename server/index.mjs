@@ -1,6 +1,7 @@
 // Production server (Railway). Serves:
 //   /api/*               the Expo Router API routes, exported by `npm run build:server` into dist/server
 //   /, /privacy, /terms  the landing page and legal pages from legal/
+//   /blog, /restaurants  the blog and the restaurant pages, with sitemap.xml, robots.txt and llms.txt (site.mjs)
 // and brings the database schema up to date (drizzle/ migrations) before it starts listening.
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
@@ -15,6 +16,7 @@ import pg from 'pg';
 import { loadChainItems } from './chains.mjs';
 import { loadFoodPrices } from './food-prices.mjs';
 import { loadFoods } from './foods.mjs';
+import { buildSite } from './site.mjs';
 
 // expo-server's ESM build uses extensionless imports that Node cannot load; its CommonJS build works.
 const { createRequestHandler } = createRequire(import.meta.url)('expo-server/adapter/http');
@@ -63,6 +65,10 @@ async function runMigrations() {
 }
 
 const CONTENT_TYPES = {
+  html: 'text/html; charset=utf-8',
+  xml: 'application/xml; charset=utf-8',
+  atom: 'application/atom+xml; charset=utf-8',
+  text: 'text/plain; charset=utf-8',
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.png': 'image/png',
@@ -92,8 +98,35 @@ async function sendFile(res, file, status, method) {
   res.end(method === 'HEAD' ? undefined : body);
 }
 
+/** The blog and restaurant pages, rendered once at start (site.mjs); a failure leaves the legal pages serving. */
+let site = new Map();
+try {
+  const built = await buildSite(root);
+  site = built.pages;
+  console.log(`[server] site built: ${built.counts.restaurants} restaurant pages, ${built.counts.posts} posts (${built.base})`);
+} catch (error) {
+  console.error('[server] could not build the blog and restaurant pages', error);
+}
+
 async function serveSite(req, res) {
   const { pathname } = new URL(req.url, 'http://localhost');
+
+  // /blog/ → /blog
+  if (pathname.length > 1 && pathname.endsWith('/') && site.has(pathname.replace(/\/+$/, ''))) {
+    res.writeHead(301, { Location: pathname.replace(/\/+$/, '') });
+    res.end();
+    return;
+  }
+  const page = site.get(pathname);
+  if (page) {
+    res.writeHead(200, {
+      'Content-Type': CONTENT_TYPES[page.type],
+      'Cache-Control': page.type === 'html' ? 'no-cache' : 'public, max-age=3600',
+      'X-Content-Type-Options': 'nosniff',
+    });
+    res.end(req.method === 'HEAD' ? undefined : page.body);
+    return;
+  }
 
   // Old links like /privacy.html → /privacy
   if (pathname.endsWith('.html')) {
@@ -106,8 +139,8 @@ async function serveSite(req, res) {
   }
 
   let file = PAGES[pathname];
-  // style.css for the legal pages, home.css for the landing page.
-  if (!file && (pathname === '/style.css' || pathname === '/home.css' || /^\/images\/[\w.-]+$/.test(pathname))) file = pathname.slice(1);
+  // style.css for the legal pages, home.css for the landing page, site.css for the blog and restaurant pages.
+  if (!file && (pathname === '/style.css' || pathname === '/home.css' || pathname === '/site.css' || /^\/images\/[\w.-]+$/.test(pathname))) file = pathname.slice(1);
   if (file) {
     try {
       await sendFile(res, file, 200, req.method);

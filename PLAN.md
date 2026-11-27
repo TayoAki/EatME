@@ -1065,6 +1065,32 @@ feature was retired on 21 October 2026)
 - 18+ stays; nothing is marketed to high-school athletes
 - Review 8 weeks after launch, and again when FDA decides on the July 2026 peptide votes
 
+### 17 · v2.9: Weight Class in AI assistants, the blog and the restaurant pages
+
+> Specified in `AI-ASSISTANTS.md` and `BLOG.md` (27 November 2026), from `research/ai-assistants-and-search.md`.
+> Server-side only: no app build needed.
+
+- [x] Public, read-only MCP server at `/api/mcp` (`@modelcontextprotocol/server` v2: the 2026-07-28 protocol and
+  2025-era clients): `list_restaurants`, `find_restaurant_items`, `search_restaurant_dishes` (the chains' own
+  numbers, each with its source and checked date) and `lookup_food` (USDA). No account; 600 requests an hour per
+  IP; logs the tool and result count, never the words asked; `MCP_SERVER=false` turns it off
+- [x] The Privacy Policy's "Weight Class in AI assistants" (§16) and the `/ai-assistants` page (how to add it to
+  Claude, ChatGPT and Le Chat, example prompts, what it keeps)
+- [x] Restaurant pages from `data/chains.json` (`/restaurants`, one page per chain: answer-first summary, protein per
+  calorie, under 500 calories, drinks, fewest calories, the full list, sources, questions), a methods page, the
+  blog (`content/blog/*.md` with `{{items}}` tables from the same data), sitemap, robots.txt, llms.txt, Atom feed,
+  JSON-LD, `noindex` for chains under 20 items (`server/site.mjs`, `npm run site:check`)
+- [x] First posts, written with the method in `BLOG.md` §3 (from Illyism/seo-skills) and every quoted number checked
+  against the chain's own page on 27 November: Starbucks protein drinks ranked by protein per calorie; 30
+  high-protein fast-food meals under 500 calories; high-protein Chick-fil-A orders under 600 calories
+- [ ] You: buy weightclass.app and set `SITE_URL` on Railway (§10), then Search Console and Bing Webmaster Tools
+  with the sitemap, and IndexNow (`INDEXNOW_KEY`, `npm run site:indexnow -- --all`) (`BLOG.md` §5)
+- [ ] You: list the MCP server in Claude's directory, ChatGPT's plugins and the MCP Registry, after the domain
+  (`AI-ASSISTANTS.md` §6)
+- [ ] Four weeks after listing: client starts in the `[mcp]` logs and `ai_assistant` answers to "How did you hear
+  about Weight Class?" decide phase 2 (signed-in tools: today's calories left, log a chain item or a food;
+  `AI-ASSISTANTS.md` §5 and §7)
+
 ### Not doing for now
 - AI-guessed vitamins and minerals from the photo (5.0): studies show large errors (for
   example vitamin D underestimated by 100%)

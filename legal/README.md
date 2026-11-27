@@ -17,6 +17,7 @@ It is served by the app's server on Railway (`server/index.mjs`), the same serve
 | `404.html` | Not-found page, served for unknown URLs (uses root-relative paths) |
 | `home.css` | The landing page's styles (rebuilt 27 October 2026 from `SITE_SPEC.md`) |
 | `style.css` | The legal pages' styles, using the app's colors and radii |
+| `site.css` | The blog's and the restaurant pages' styles on top of `style.css`: tables of numbers, the post list, the app's call to action |
 | `SITE_SPEC.md` | The landing page's specification: tokens, sections, copy and the checks before shipping (not served) |
 | `images/` | Logo, app icon (also the favicon), phone mockups (`phone-*.png`) and the social preview (`og.png`, 1200 × 630) |
 
@@ -33,6 +34,11 @@ It is served by the app's server on Railway (`server/index.mjs`), the same serve
 
 HTML is sent with `Cache-Control: no-cache`, CSS and images are cached for a day. The server only knows the routes
 above: if you add a page, add it to `PAGES` in `server/index.mjs` as well.
+
+The blog (`/blog`), the restaurant pages (`/restaurants`), `/ai-assistants`, `sitemap.xml`, `robots.txt`, `llms.txt`
+and the Atom feed aren't files here: `server/site.mjs` renders them from `content/` and `data/chains.json` when the
+server starts, with this folder's `style.css` and `site.css` (`BLOG.md`). Their canonical URLs come from `SITE_URL`.
+Their footer links to the legal pages, so keep those URLs.
 
 ## Preview
 
@@ -82,7 +88,8 @@ real value, and also the `[Contact Email]` inside every `href="mailto:[Contact E
 - [ ] Optional: refresh the phone mockups (`images/phone-*.png`) and `images/og.png` if the screens change. They
       are real app screens in a phone frame: transparent PNG, 600 × 1258 px, no shadow (the same demo data as the
       App Store screenshots in `store/screenshots/`). Keep the `width`/`height` attributes in `index.html` in sync
-- [ ] With a custom domain: update the `og:image` URL in `index.html` (social previews need an absolute URL)
+- [ ] With a custom domain: update the `og:image` URL in `index.html` (social previews need an absolute URL) and set
+      `SITE_URL` on Railway (the blog's and restaurant pages' canonical URLs, the sitemap, the MCP tools' links)
 - [ ] When the app is live, add Apple's App Store badge to the download section of `index.html` (there's a comment)
 - [ ] Re-read both documents against the app you ship: features, service providers (Railway, OpenRouter and OpenAI,
       Sentry) and the statements that depend on your settings:
