@@ -28,5 +28,15 @@
     "liveOrPrUrl": "https://api-production-174d.up.railway.app/sitemap.xml",
     "submittedAt": "2026-11-27T20:25:00Z",
     "notes": "109 URLs, answer 202 Accepted. INDEXNOW_KEY is set on Railway; after a deploy that changes pages, run npm run site:indexnow (changed in the last 7 days)."
+  },
+  {
+    "name": "mcpservers.org",
+    "url": "https://mcpservers.org",
+    "submissionUrl": "https://mcpservers.org/submit (free plan)",
+    "wave": 1,
+    "status": "submitted (pending review)",
+    "liveOrPrUrl": "",
+    "submittedAt": "2026-11-27T20:46:00Z",
+    "notes": "Submission 22271: category Other (no health or food category), remote URL /api/mcp with No authentication, registry name io.github.TayoAki/weight-class, contact support@ugcmediakits.com. Free review within 2 weeks; the approval email goes to the support inbox. Premium ($39) not taken: a paid listing needs the owner's yes."
   }
 ]

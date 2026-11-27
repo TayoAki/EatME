@@ -13,9 +13,12 @@
    picks it up within the hour; set `GLAMA_CLAIM` to claim it, then send the pull request to punkpeye's remote list
    (it needs the Glama listing; text below in [Ready to paste](#ready-to-paste)).
 2. **Claude's directory** (from any paid Claude plan).
-3. **ChatGPT's plugin directory** (identity check, the challenge token, the test cases, a video).
-4. **Free developer lists:** TensorBlock (issue form) and mcpservers.org (free form), both [ready to
-   paste](#ready-to-paste). Cline's marketplace hasn't changed since June 2025 and wants a repo whose README sets the
+3. **ChatGPT's plugin directory**: the package is built (`store/chatgpt-plugin/weight-class-1.0.0.zip`, with the
+   five and three test cases checked on the server); `store/chatgpt-plugin/README.md` has the portal steps. Left for
+   you: the identity check, the challenge token (send it to Claude) and a video.
+4. **Free developer lists:** ~~mcpservers.org~~ **submitted 27 Nov 2026** (free form, submission 22271, reviewed
+   within 2 weeks; the approval email goes to the support inbox). TensorBlock (issue form) is [ready to
+   paste](#ready-to-paste). Perplexity: the proposal email is drafted in `perplexity-connector-email.md`. Cline's marketplace hasn't changed since June 2025 and wants a repo whose README sets the
    server up: skip it. Goose: later.
 5. **People, not developers:** AlternativeTo and SaaSHub; Product Hunt on a planned day; Future Tools and The Rundown;
    a Show HN post for the MCP server in your own words.
@@ -58,8 +61,8 @@ partnerships@github.com; whether that route is still current is unconfirmed).
 | Store | Status | What it takes | Submit |
 | --- | --- | --- | --- |
 | **Claude Connectors Directory** | Live. Reaches every Claude plan, Free included, on web, desktop and mobile; ranked by use; can be suggested in chat | Any paid Claude plan to submit. Every tool needs a `title` and `readOnlyHint` (done); no sign-in is fine for public data; docs (`/ai-assistants`), privacy (`/privacy#ai-assistants`), support, icon; an automatic scan, then a "Community" label; no fixed review time; no domain proof. Its policy treats healthcare as high-risk: describe the server as published nutrition facts, not medical advice, and answer "personal health data": no | Developer portal → MCP connector (claude.com/docs/connectors/building/submission) |
-| **ChatGPT and Codex plugin directory** (it replaced the App Directory on 9 Jul 2026) | Live; one review at a time; rescanned daily | A verified individual or business matching the listing (UGC Mediakits); the token at `/.well-known/openai-apps-challenge` (`OPENAI_APPS_CHALLENGE` on Railway); the privacy policy; 5 positive and 3 negative test cases (`submission-manifest.json` → `chatgpt_test_cases`); a video walkthrough; suitable for ages 13-17; content we "own or have permission to use" (the chains' numbers are facts from their own pages, USDA's are public domain) | platform.openai.com/plugins |
-| **Perplexity plugins** | Live; curated, "does not guarantee" a listing | Companies only, by proposal form | pplx.ai/connector-form-submission |
+| **ChatGPT and Codex plugin directory** (it replaced the App Directory on 9 Jul 2026) | Live; one review at a time; rescanned daily | A verified individual or business matching the listing (UGC Mediakits); the token at `/.well-known/openai-apps-challenge` (`OPENAI_APPS_CHALLENGE` on Railway); the privacy policy; 5 positive and 3 negative test cases (in the package, `store/chatgpt-plugin/weight-class/plugin.json`); a video walkthrough; suitable for ages 13-17; content we "own or have permission to use" (the chains' numbers are facts from their own pages, USDA's are public domain) | platform.openai.com/plugins |
+| **Perplexity plugins** | Live; curated, "does not guarantee" a listing | Companies only, by proposal form (a Google sign-in) or email to connectors@perplexity.ai (drafted: `perplexity-connector-email.md`) | pplx.ai/connector-form-submission |
 | **Google Connected Apps** (Gemini app, Search) | Preview since 28 Oct 2026, for US developers | Apply, then the Connected Console. Its docs cover OAuth 2.1; whether a server without sign-in is accepted is unconfirmed | developers.google.com/connected-apps |
 | **Meta Muse connectors** | Live (terms from 18 Sep 2026) | Business verification and a three-stage review. Its terms ban medical or health advice without authorization: our tools give nutrition facts, no advice | platform.muse.ai → Submit a connector |
 | **Meta AI connectors** (Meta AI app, glasses) | Developer preview | An application form, accepted in waves | dev.meta.ai/products/connectors |
@@ -217,8 +220,9 @@ GitHub lists have to be sent from your own GitHub account (this session can't po
 | Known supported clients | Claude, ChatGPT (custom MCP server), Le Chat, Claude Code, Cursor, VS Code, any Streamable HTTP client |
 | License | Proprietary hosted service (no license) |
 
-### mcpservers.org (free form, about 2 weeks)
+### mcpservers.org (submitted 27 November 2026)
 
-Name `Weight Class`; tick "remote"; registry name `io.github.TayoAki/weight-class`; URL
-`https://api-production-174d.up.railway.app/api/mcp`; description: `copy.mcp_description_300c` in
-`submission-manifest.json`; contact support@ugcmediakits.com; the free option.
+Sent as submission 22271 on the free plan: name `Weight Class`; category Other (it has no health or food
+category); description `copy.mcp_description_100c`; URL `https://api-production-174d.up.railway.app/ai-assistants`;
+registry name `io.github.TayoAki/weight-class`; remote URL `https://api-production-174d.up.railway.app/api/mcp` with No
+authentication; contact support@ugcmediakits.com. The approval email goes to that inbox.

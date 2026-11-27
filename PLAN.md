@@ -1090,9 +1090,13 @@ feature was retired on 21 October 2026)
   high-protein fast-food meals under 500 calories; high-protein Chick-fil-A orders under 600 calories
 - [x] The site and the listings use the server's Railway address (decided 27 November 2026; no custom domain needed)
 - [x] IndexNow: key on Railway, all 109 pages sent (27 November 2026)
+- [x] Listed on mcpservers.org (free form, 27 November 2026, in review) and the ChatGPT plugin package built
+  (`store/chatgpt-plugin/`: listing, skill, icons, the 5 + 3 review cases run against the server); the
+  `protein_per_calorie` sort puts items with 10 g of protein or more first, as the site's lists do
 - [ ] You: Search Console (URL-prefix property, `GOOGLE_SITE_VERIFICATION_FILE`) and Bing Webmaster Tools with the
   sitemap (`BLOG.md` §5)
-- [ ] You: list the MCP server in Claude's directory and ChatGPT's plugins (the two that reach Free plans), then the
+- [ ] You: list the MCP server in Claude's directory and submit the ChatGPT package (`store/chatgpt-plugin/README.md`;
+  the two that reach Free plans), send the Perplexity proposal (`store/mcp/perplexity-connector-email.md`), then the
   GitHub lists with the paste-ready text in `store/mcp/DIRECTORIES.md` (`AI-ASSISTANTS.md` §6)
 - [ ] Four weeks after listing: client starts in the `[mcp]` logs and `ai_assistant` answers to "How did you hear
   about Weight Class?" decide phase 2 (signed-in tools: today's calories left, log a chain item or a food;

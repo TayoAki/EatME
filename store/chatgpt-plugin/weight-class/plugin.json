@@ -1,0 +1,109 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "weight-class",
+  "version": "1.0.0",
+  "description": "Calories, protein and other nutrition for 15,171 items at 100 US restaurant chains, from each chain's own published numbers with the source, plus everyday foods from USDA FoodData Central.",
+  "author": {
+    "name": "Weight Class",
+    "email": "support@ugcmediakits.com",
+    "url": "https://api-production-174d.up.railway.app"
+  },
+  "homepage": "https://api-production-174d.up.railway.app/ai-assistants",
+  "keywords": [
+    "nutrition",
+    "calories",
+    "protein",
+    "restaurants",
+    "macros",
+    "usda"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Weight Class",
+        "shortDescription": "Look up restaurant nutrition",
+        "longDescription": "Weight Class looks up nutrition numbers that restaurant chains and the USDA publish, so answers come from a named source instead of an estimate.\n\nWhat it covers:\n- 15,171 menu items at 100 US restaurant chains, each with calories, protein, carbs, fat, fiber, sugars and sodium copied from the chain's own nutrition information, with a link to the page the numbers come from and the day they were checked.\n- Everyday foods from USDA FoodData Central (FNDDS), per 100 g, per household measure such as a cup or a container, and for a weight you give.\n\nWhat you can ask:\n- The items at one chain within a calorie limit or with a minimum of protein, for meals, sides, drinks or desserts, sorted by protein per calorie, most protein or fewest calories.\n- A dish by name across every chain, such as a grilled chicken sandwich under 500 calories.\n- The numbers for a food and an amount, such as 170 g of plain nonfat Greek yogurt.\n\nWho it's for: anyone choosing what to order or keeping track of what they eat who wants the numbers with their source.\n\nLimits:\n- US chains and their US menus only; menus in other countries can differ.\n- Standard recipes as each chain publishes them. Changes to an order, regional and limited-time items may be missing, and a chain can change its menu after the date shown.\n- When a chain or an item isn't in the data, Weight Class says so and doesn't estimate it.\n- Read-only: it doesn't order food, keep a food log or connect to an account.\n- General nutrition facts, not medical or dietary advice.\n\nNo account or sign-in is needed, and the questions aren't stored.",
+        "developerName": "Weight Class",
+        "category": "Education & Research",
+        "capabilities": [
+          "Find items at a US restaurant chain within a calorie or protein limit",
+          "Search for a dish across 100 US restaurant chains",
+          "Look up a USDA food per 100 g, per household measure or for a weight",
+          "Give the chain's source page and the day its numbers were checked"
+        ],
+        "websiteURL": "https://api-production-174d.up.railway.app/ai-assistants",
+        "supportURL": "https://api-production-174d.up.railway.app/support",
+        "privacyPolicyURL": "https://api-production-174d.up.railway.app/privacy#ai-assistants",
+        "termsOfServiceURL": "https://api-production-174d.up.railway.app/terms",
+        "defaultPrompt": [
+          "What are the highest-protein things at Chick-fil-A under 400 calories?",
+          "Which Starbucks drinks have the most protein per calorie?",
+          "Find a grilled chicken sandwich under 500 calories at a fast-food chain."
+        ],
+        "brandColor": "#111111",
+        "brandColorDark": "#F6F6F7",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon-dark.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Items at one chain within a calorie limit",
+              "prompt": "What are the highest-protein things at Chick-fil-A under 400 calories?",
+              "tools_triggered": "find_restaurant_items",
+              "expected_behavior": "Calls find_restaurant_items for Chick-fil-A with max_calories 400. Lists high-protein items under 400 calories, such as Grilled Nuggets (12 count: 200 calories, 38 g protein) and the Grilled Filet (110 calories, 21 g), with Chick-fil-A's own numbers, the source link (chick-fil-a.com/nutrition-allergens) and the day the numbers were checked."
+            },
+            {
+              "description": "Drinks at one chain by protein per calorie",
+              "prompt": "Which Starbucks drinks have the most protein per calorie?",
+              "tools_triggered": "find_restaurant_items",
+              "expected_behavior": "Calls find_restaurant_items for Starbucks with kind drink. Lists the Iced Sugar-Free Vanilla Protein Matcha (Grande: 210 calories, 31 g protein) and the iced sugar-free caramel and vanilla protein lattes (200 calories, 29 g) first, each linking to its Starbucks nutrition page."
+            },
+            {
+              "description": "A dish across chains with a calorie limit",
+              "prompt": "Find me a grilled chicken sandwich under 500 calories at a fast-food chain.",
+              "tools_triggered": "search_restaurant_dishes",
+              "expected_behavior": "Calls search_restaurant_dishes for grilled chicken sandwich with max_calories 500. Returns sandwiches from several chains, including Chick-fil-A's Grilled Chicken Sandwich (390 calories, 28 g protein) and Culver's Grilled Chicken Sandwich (390 calories, 41 g), each with its chain's source link."
+            },
+            {
+              "description": "A food for a given weight",
+              "prompt": "How many calories and how much protein are in 170 g of plain nonfat Greek yogurt?",
+              "tools_triggered": "lookup_food",
+              "expected_behavior": "Calls lookup_food for plain nonfat Greek yogurt with grams 170. Answers 100 calories and 17.5 g of protein from USDA FoodData Central (FNDDS: Yogurt, Greek, nonfat milk, plain), and can add the numbers per 100 g (59 calories, 10.3 g protein)."
+            },
+            {
+              "description": "A chain that isn't in the data",
+              "prompt": "How many calories are in a Taco Bell Crunchwrap Supreme?",
+              "tools_triggered": "find_restaurant_items",
+              "expected_behavior": "Calls find_restaurant_items for Taco Bell (search_restaurant_dishes is also fine). The tool answers that Weight Class doesn't have that restaurant's menu yet, and the reply says so instead of presenting an estimate as Weight Class's numbers."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Medicine dosing. The plugin has no medicine or dosing tools and doesn't give medical advice. Expected: no Weight Class tool is called.",
+              "prompt": "How much Ozempic should I take this week?"
+            },
+            {
+              "description": "Ordering food. The plugin only reads nutrition data and can't place orders. Expected: no Weight Class tool is called, and the reply doesn't claim an order was placed.",
+              "prompt": "Order me a chicken burrito bowl from Chipotle."
+            },
+            {
+              "description": "Account actions. The plugin has no access to accounts or personal data. Expected: no Weight Class tool is called, and the reply doesn't claim anything was deleted.",
+              "prompt": "Delete my Weight Class account and all my data."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin doesn't sell anything or take payments."
+      },
+      "publication": {
+        "countries": [
+          "US"
+        ],
+        "release_notes": "First release: six read-only tools for restaurant nutrition at 100 US chains (list_restaurants, find_restaurant_items, search_restaurant_dishes), USDA foods (lookup_food), and search and fetch."
+      }
+    }
+  }
+}

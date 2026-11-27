@@ -41,8 +41,9 @@ protocol and, through the SDK's stateless fallback, the 2025-era protocol most c
   federated connectors look for, so the server works on plans that only allow read/fetch connectors (§2a).
 - Every tool has a `title` and `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`,
   `openWorldHint: false`. Results come as text and as `structuredContent`.
-- Sorting: `protein_per_calorie` (default), `most_protein`, `fewest_calories`. This is filtering and sorting, not
-  What to order's Premium ranking for a person's day, which stays in the app.
+- Sorting: `protein_per_calorie` (default; items with 10 g of protein or more come first, so a 5-calorie black coffee
+  doesn't top a drinks list, like the site's own lists), `most_protein`, `fewest_calories`. This is filtering and
+  sorting, not What to order's Premium ranking for a person's day, which stays in the app.
 - Limits: 600 requests an hour per IP (`rateLimit`), bodies over 64 KB refused, `MCP_SERVER=false` turns it off.
 - Logs (Railway): `[mcp] initialize: <client name>` or `[mcp] discover: <client name>` when a client starts, and
   `[mcp] <tool>: <n> results` per call. Never the words asked, never an IP.
@@ -123,24 +124,28 @@ Only after phase 1 shows use (§7). It needs the owner's decision (§8) because 
 
 ## 6. Owner's steps (in order)
 
-- [x] Deployed (27 November 2026); all four tools answered on the live server.
+- [x] Deployed (27 November 2026); all six tools answer on the live server.
 - [ ] Add it to your own Claude and ChatGPT as a custom connector (`/ai-assistants` has the steps) and ask the four
       example prompts.
 - [x] Listings use the server's Railway address, `https://api-production-174d.up.railway.app` (decided 27 November 2026). Keep the
       Railway service and its generated domain: every listing points at it. If a custom domain is added one day,
       attach it to the same service so both addresses keep answering (`/api/mcp` included: MCP clients don't follow
       redirects of a POST), and set `SITE_URL` only for the pages' canonical URLs.
-- [ ] **MCP Registry first** (Glama, mcp.directory and later PulseMCP copy it): see the next steps.
+- [x] **MCP Registry** (Glama, mcp.directory and later PulseMCP copy it): published 27 November 2026 as
+      `io.github.TayoAki/weight-class` by `.github/workflows/mcp-registry.yml` (GitHub OIDC). To publish a change,
+      bump `version` in `store/mcp/server.json` and push.
+- [x] **mcpservers.org:** submitted 27 November 2026 (free form, submission 22271); approval comes by email to the
+      support inbox. The other lists: `store/mcp/DIRECTORIES.md`.
 - [ ] **Claude:** developer portal → MCP connector. Docs `/ai-assistants`, privacy `/privacy#ai-assistants`,
       support support@ugcmediakits.com, icon `images/app-icon.png`, the four example prompts. "Personal health data":
       no (phase 1 handles none); describe it as published nutrition facts, not medical advice.
-- [ ] **ChatGPT:** platform.openai.com/plugins with a verified identity matching UGC Mediakits. Set
-      `OPENAI_APPS_CHALLENGE` on Railway to the token OpenAI gives you (served at `/.well-known/openai-apps-challenge`),
-      redeploy, verify, paste the 5 positive and 3 negative test cases (`submission-manifest.json`), record the video
-      walkthrough, submit.
-- [ ] **MCP Registry:** `store/mcp/server.json` (name `io.github.TayoAki/weight-class`, the Railway URL): from
-      `store/mcp/`, `mcp-publisher login github` with the GitHub account that owns TayoAki (the name must match its
-      login exactly), then `mcp-publisher publish`. The rest: `store/mcp/DIRECTORIES.md`.
+- [ ] **ChatGPT:** the package is built: `store/chatgpt-plugin/weight-class-1.0.0.zip`, with the listing, the skill,
+      the icons and the 5 positive and 3 negative test cases (run against the server). `store/chatgpt-plugin/README.md`
+      has the steps: a verified identity matching UGC Mediakits, upload at platform.openai.com/plugins, the challenge
+      token (send it to Claude, or set `OPENAI_APPS_CHALLENGE` on Railway; served at
+      `/.well-known/openai-apps-challenge`), the video URL in Review details, submit.
+- [ ] **Perplexity:** send the proposal in `store/mcp/perplexity-connector-email.md` to connectors@perplexity.ai from
+      the support inbox (their form needs a Google sign-in).
 - [ ] Watch Railway's `[mcp]` lines and the directories' dashboards for four weeks; count `ai_assistant` answers to
       "How did you hear about Weight Class?".
 
