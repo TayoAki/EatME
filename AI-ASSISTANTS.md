@@ -51,6 +51,33 @@ protocol and, through the SDK's stateless fallback, the 2025-era protocol most c
 - Docs page for listings: `/ai-assistants` (how to add it to Claude, ChatGPT and Le Chat, the tools, four example
   prompts, privacy and support).
 
+## 2a. Every plan (27 November 2026)
+
+Checked against each vendor's help pages on 27 November 2026; `/ai-assistants` has the steps per plan.
+
+| Assistant | Free | Paid personal | Business / work |
+| --- | --- | --- | --- |
+| Claude | One custom connector (one-click link on `/ai-assistants`); directory connectors | Pro, Max, Ultra: custom connectors | Team, Enterprise: owners add, members connect |
+| ChatGPT | Free, Go: directory plugins only, no custom URL | Pro: custom server, read tools only (all of ours are read-only); Plus: not listed by OpenAI | Business, Enterprise, Edu: admins add and publish |
+| Perplexity | None | Pro, Max: custom remote connector | Enterprise: admins |
+| Mistral Vibe (was Le Chat) | Free: custom connector (the owner is admin) | Pro, Student | Team, Enterprise: admins |
+| Grok | Connectors for all users (custom on Free unconfirmed) | Custom connector | Business, Enterprise: admins |
+| Gemini | Personal accounts, 18+, US only; Google documents sign-in apps, so ours may not be accepted | Same | Work accounts: none; Gemini Enterprise: admin data store |
+| Microsoft | Copilot (personal): none | | Microsoft 365 Copilot: admin federated connector (uses `search` and `fetch`); Copilot Studio |
+
+What that means for us:
+
+- **Free plans are reached through directory listings**: ChatGPT Free and Go can't add a server by URL but can use
+  directory plugins; Claude Free gets one custom connector and every directory connector. So the Claude and ChatGPT
+  listings (`store/mcp/DIRECTORIES.md`) matter more than any other step.
+- **`search` and `fetch`** follow OpenAI's schema (results with `id`, `title`, `url`; a record with `id`, `title`,
+  `text`, `url`, `metadata`), returned as `structuredContent` and as JSON text, with a non-empty `url` for
+  citations. ChatGPT chat doesn't need them; deep research, company knowledge and Microsoft 365 Copilot do.
+- **Every tool declares an `outputSchema`** (OpenAI's guide asks for it; the SDK checks every result against it).
+- **No custom GPT**: OpenAI retires custom GPTs on 11 December 2026, and personal accounts can't create one.
+- **No connector at all** (Copilot personal, Perplexity Free, most Gemini accounts): the public restaurant pages are
+  what their web search finds and cites.
+
 ## 3. Testing it
 
 ```bash
@@ -72,7 +99,7 @@ JSON (`-32700`), GET (405), OPTIONS (CORS).
 - **Not medical advice.** No tool says what someone should eat for a condition. If GLP-1 tools ever come (phase 2),
   they log doses and never suggest, change or calculate one (Anthropic's usage policy; Apple 1.4.2 for the app).
 - **Read and write never share a tool**, and each tool name stays under 64 characters.
-- **Suitable for 13–17** (ChatGPT): no weight-loss pressure, no "cut" language, no before-and-after.
+- **Suitable for ages 13-17** (ChatGPT): no weight-loss pressure, no "cut" language, no before-and-after.
 - **Specific errors**: say which input is wrong and what to try (both directories reject generic errors).
 
 ## 5. Phase 2 (not built): the person's own day, behind sign-in

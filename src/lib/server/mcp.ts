@@ -81,6 +81,26 @@ const filters = {
 };
 type Filters = { max_calories?: number; min_protein_g?: number; kind?: string; sort?: Sort; limit?: number };
 
+/** Output schemas (declared so clients can check results; OpenAI's MCP guide asks for them). */
+const num = z.number().nullable();
+const itemSchema = z.object({
+  restaurant: z.string(),
+  name: z.string(),
+  section: z.string(),
+  kind: z.string(),
+  serving: z.string(),
+  calories: z.number(),
+  protein_g: num,
+  carbs_g: num,
+  fat_g: num,
+  fiber_g: num,
+  sugars_g: num,
+  sodium_mg: num,
+  source_url: z.string(),
+  checked_on: z.string(),
+});
+const amountsSchema = z.object({ grams: z.number(), calories: z.number(), protein_g: num, carbs_g: num, fat_g: num, fiber_g: num });
+
 /** The items within the limits, sorted (`by: null` keeps the order they came in, e.g. closest name first). */
 function pick(items: readonly ChainItemRow[], f: Filters, by: Sort | null) {
   const out = items
@@ -210,6 +230,11 @@ function buildServer() {
       description:
         "The US restaurant chains Weight Class has menus for, with how many items each and the guide they come from. Each chain's numbers are its own published nutrition information.",
       inputSchema: z.object({ query: z.string().max(60).optional().describe('Part of a chain name, e.g. "chick" or "starbucks". Leave out to list all.') }),
+      outputSchema: z.object({
+        restaurants: z.array(
+          z.object({ name: z.string(), slug: z.string(), items: z.number(), checked_on: z.string(), guide_url: z.string().nullable(), page_url: z.string() }),
+        ),
+      }),
       annotations: { title: 'List restaurants', ...READ_ONLY },
     },
     async ({ query }) => {
@@ -237,6 +262,13 @@ function buildServer() {
       description:
         "Items on one chain's menu with its own published calories, protein, carbs, fat, fiber, sugars and sodium, filtered and sorted. Use it for questions like \"high-protein orders at Chipotle under 600 calories\" or \"Starbucks drinks under 150 calories\".",
       inputSchema: z.object({ restaurant: z.string().min(1).max(60).describe('The chain, e.g. "Chick-fil-A" or "starbucks".'), ...filters }),
+      outputSchema: z.object({
+        restaurant: z.string().nullable(),
+        guide_url: z.string().nullable().optional(),
+        page_url: z.string().optional(),
+        total: z.number(),
+        items: z.array(itemSchema),
+      }),
       annotations: { title: 'Find items at a restaurant', ...READ_ONLY },
     },
     async ({ restaurant, ...f }) => {
@@ -263,6 +295,7 @@ function buildServer() {
       description:
         'Find a dish by name across the restaurant chains, e.g. "protein latte", "grilled chicken sandwich" or "burrito bowl", with each chain\'s own published numbers, closest names first. Optional limits on calories and protein, and a sort.',
       inputSchema: z.object({ query: z.string().min(2).max(80).describe('The dish, optionally with the chain: "big mac", "chipotle chicken bowl".'), ...filters }),
+      outputSchema: z.object({ query: z.string(), total: z.number(), items: z.array(itemSchema) }),
       annotations: { title: 'Search dishes across restaurants', ...READ_ONLY },
     },
     async ({ query, ...f }) => {
@@ -286,6 +319,19 @@ function buildServer() {
         query: z.string().min(2).max(80).describe('The food in plain words: "greek yogurt plain nonfat", "banana", "chicken breast rotisserie".'),
         grams: z.number().min(1).max(5000).optional().describe('Also give the numbers for this many grams.'),
         limit: z.number().int().min(1).max(10).optional().describe('How many foods to return (5 by default).'),
+      }),
+      outputSchema: z.object({
+        query: z.string(),
+        source: z.string(),
+        foods: z.array(
+          z.object({
+            name: z.string(),
+            category: z.string().nullable(),
+            per_100g: amountsSchema,
+            portions: z.array(amountsSchema.extend({ portion: z.string() })),
+            for_grams: amountsSchema.optional(),
+          }),
+        ),
       }),
       annotations: { title: 'Look up a food', ...READ_ONLY },
     },
@@ -326,6 +372,7 @@ function buildServer() {
       description:
         "Search restaurant menu items at 100 US chains (each chain's own published numbers), the chains themselves and USDA foods. Returns results with an id, a title and a page; pass an id to fetch for the full numbers.",
       inputSchema: z.object({ query: z.string().min(1).max(100).describe('A dish, a chain or a food: "chick-fil-a grilled nuggets", "protein latte", "greek yogurt".') }),
+      outputSchema: z.object({ results: z.array(z.object({ id: z.string(), title: z.string(), url: z.string() })) }),
       annotations: { title: 'Search Weight Class', ...READ_ONLY },
     },
     async ({ query }) => {
@@ -341,6 +388,13 @@ function buildServer() {
       title: 'Fetch a Weight Class record',
       description: 'The full nutrition numbers and source of one result from search: a restaurant item, a chain (its top meals by protein per calorie) or a USDA food.',
       inputSchema: z.object({ id: z.string().min(3).max(80).describe('An id from search, e.g. "item:…", "chain:chick-fil-a" or "food:2705383".') }),
+      outputSchema: z.object({
+        id: z.string(),
+        title: z.string(),
+        text: z.string(),
+        url: z.string(),
+        metadata: z.record(z.string(), z.unknown()).nullable().optional(),
+      }),
       annotations: { title: 'Fetch a Weight Class record', ...READ_ONLY },
     },
     async ({ id }) => {

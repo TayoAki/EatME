@@ -63,7 +63,7 @@ partnerships@github.com; whether that route is still current is unconfirmed).
 | **Google Connected Apps** (Gemini app, Search) | Preview since 28 Oct 2026, for US developers | Apply, then the Connected Console. Its docs cover OAuth 2.1; whether a server without sign-in is accepted is unconfirmed | developers.google.com/connected-apps |
 | **Meta Muse connectors** | Live (terms from 18 Sep 2026) | Business verification and a three-stage review. Its terms ban medical or health advice without authorization: our tools give nutrition facts, no advice | platform.muse.ai → Submit a connector |
 | **Meta AI connectors** (Meta AI app, glasses) | Developer preview | An application form, accepted in waves | dev.meta.ai/products/connectors |
-| Mistral Le Chat, xAI Grok | Curated, no public route found | People can add the server by its URL (`/ai-assistants` has the steps) | |
+| Mistral Vibe (was Le Chat), xAI Grok | Curated directories, no public route found | People add the server by its URL on any Mistral plan and on Grok (`/ai-assistants` has the steps) | |
 
 **Health areas.** ChatGPT Health has no published way to apply, but it reads Apple Health, and "nutrition apps can
 also reach Health indirectly" that way: the calories and macros Weight Class writes to Apple Health already reach it
