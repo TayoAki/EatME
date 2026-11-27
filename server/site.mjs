@@ -654,7 +654,7 @@ function llmsTxt(base, chains, posts, extraPages = []) {
 
 Numbers on this site come from their own sources: each restaurant chain's nutrition information, product labels and USDA FoodData Central. They are general nutrition facts, not medical advice.
 
-AI assistants can also use Weight Class's public MCP server, read-only and without an account: ${base}/api/mcp (Streamable HTTP). Its tools: list_restaurants, find_restaurant_items, search_restaurant_dishes and lookup_food.
+AI assistants can also use Weight Class's public MCP server, read-only and without an account: ${base}/api/mcp (Streamable HTTP). Its tools: list_restaurants, find_restaurant_items, search_restaurant_dishes, lookup_food, and search and fetch (the two-tool form ChatGPT's connectors and deep research use).
 ${extraPages.map((p) => `\n- [${p.meta.title}](${base}${p.pathname}): ${p.meta.description}`).join('')}
 
 ## Restaurants

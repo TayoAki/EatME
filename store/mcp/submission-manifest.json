@@ -35,7 +35,7 @@
     "mcp_name": "Weight Class",
     "mcp_description_100c": "Calories and protein at 100 US restaurant chains, from each chain's own numbers, plus USDA foods.",
     "mcp_description_300c": "A free, read-only MCP server for restaurant nutrition: 15,171 items at 100 US chains with calories, protein, carbs, fat, fiber, sugars and sodium from each chain's own nutrition information, with the source page and the day checked, plus USDA FoodData Central foods. No sign-in.",
-    "mcp_description_500c": "Weight Class's MCP server answers restaurant nutrition questions with published numbers. It covers 15,171 menu items at 100 US restaurant chains, each copied from the chain's own nutrition information with the page it came from and the day it was checked, and everyday foods from USDA FoodData Central per 100 g and per household measure.\n\nFour read-only tools: list_restaurants, find_restaurant_items (one chain's menu filtered by calories, protein and kind, sorted by protein per calorie, most protein or fewest calories), search_restaurant_dishes (a dish across every chain) and lookup_food. Streamable HTTP, stateless, no account and no API key. It speaks the 2026-07-28 protocol and 2025-era clients.",
+    "mcp_description_500c": "Weight Class's MCP server answers restaurant nutrition questions with published numbers. It covers 15,171 menu items at 100 US restaurant chains, each copied from the chain's own nutrition information with the page it came from and the day it was checked, and everyday foods from USDA FoodData Central per 100 g and per household measure.\n\nSix read-only tools: list_restaurants, find_restaurant_items (one chain's menu filtered by calories, protein and kind, sorted by protein per calorie, most protein or fewest calories), search_restaurant_dishes (a dish across every chain), lookup_food, and search and fetch for ChatGPT's and Copilot's read-only connectors. Streamable HTTP, stateless, no account and no API key. It speaks the 2026-07-28 protocol and 2025-era clients.",
     "awesome_list_bullet": "- [Weight Class](https://api-production-174d.up.railway.app/ai-assistants) - Calories, protein and macros for 15,171 items at 100 US restaurant chains from each chain's own published numbers, plus USDA foods. Remote, read-only, no sign-in.",
     "example_prompts": [
       "What are the highest-protein things at Chick-fil-A under 400 calories?",
@@ -120,6 +120,16 @@
       {
         "name": "lookup_food",
         "title": "Look up a food",
+        "read_only": true
+      },
+      {
+        "name": "search",
+        "title": "Search Weight Class",
+        "read_only": true
+      },
+      {
+        "name": "fetch",
+        "title": "Fetch a Weight Class record",
         "read_only": true
       }
     ],

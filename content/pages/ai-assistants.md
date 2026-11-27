@@ -25,8 +25,9 @@ The server's address: **`{{site}}/api/mcp`**
 | `find_restaurant_items` | One chain's items, filtered by calories, protein and kind (meal, side, drink, dessert or extra) and sorted by protein per calorie, most protein or fewest calories |
 | `search_restaurant_dishes` | A dish by name across every chain, with the same filters |
 | `lookup_food` | A USDA food per 100 g, per household measure and for a weight you give |
+| `search` and `fetch` | The same data in the two-tool form ChatGPT's connectors and deep research use: `search` returns results with a page to cite, `fetch` the full numbers of one |
 
-All four only read: none of them changes anything. Every restaurant result carries the page its numbers come from and the day they were checked.
+All six only read: none of them changes anything. Every restaurant result carries the page its numbers come from and the day they were checked.
 
 ## Add it to Claude
 

@@ -3,7 +3,7 @@ import { and, asc, count, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
 
 import { db } from '@/db';
-import { chainItems, chains, type ChainItemRow } from '@/db/schema';
+import { chainItems, chains, foods, type ChainItemRow } from '@/db/schema';
 import { CHAIN_ITEM_KINDS } from '@/shared/chains';
 
 import { searchChainItems } from './chain-match';
@@ -115,6 +115,81 @@ async function findChain(name: string) {
 }
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } as const;
+
+/**
+ * `search` and `fetch`: the two read-only tools ChatGPT's read-only connectors, deep research and Microsoft 365
+ * Copilot's federated connectors look for (AI-ASSISTANTS.md §2), over the same data as the other tools. Ids are
+ * `chain:<slug>`, `item:<uuid>` and `food:<FoodData Central id>`; every result has a page to cite.
+ */
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const fdcUrl = (id: number) => `https://fdc.nal.usda.gov/food-details/${id}/nutrients`;
+const chainUrl = (slug: string) => `${SITE_URL}/restaurants/${slug}`;
+
+function itemTitle(i: ChainItemRow) {
+  return `${i.chain}: ${i.name} (${i.serving}), ${i.calories} calories, ${i.nutrients.protein ?? 0} g protein`;
+}
+
+/** Chains named in a query: "chick-fil-a grilled nuggets" names Chick-fil-A. */
+async function chainsIn(query: string) {
+  const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const term = key(query);
+  if (term.length < 3) return [];
+  const all = await db.select().from(chains).orderBy(sql`${chains.rank} asc nulls last`);
+  return all.filter((c) => term.includes(key(c.name)) || term.includes(key(c.slug)) || (term.length >= 4 && key(c.name).startsWith(term)));
+}
+
+async function searchResults(query: string) {
+  const [named, dishes, ranked] = await Promise.all([chainsIn(query), searchChainItems(query, 40), rankFoods(query, 5)]);
+  return [
+    ...named.slice(0, 3).map((c) => ({ id: `chain:${c.slug}`, title: `${c.name} nutrition: the whole menu, sorted by protein per calorie`, url: chainUrl(c.slug) })),
+    ...dishes.slice(0, 10).map((i) => ({ id: `item:${i.id}`, title: itemTitle(i), url: chainUrl(i.chainSlug) })),
+    ...ranked.map(({ food }) => ({
+      id: `food:${food.id}`,
+      title: `${food.description} (USDA): ${Math.round(food.nutrients.calories ?? 0)} calories per 100 g`,
+      url: fdcUrl(food.id),
+    })),
+  ];
+}
+
+async function fetchRecord(id: string) {
+  const [kind, key = ''] = id.split(/:(.*)/s);
+  if (kind === 'item' && UUID.test(key)) {
+    const [i] = await db.select().from(chainItems).where(and(eq(chainItems.id, key), eq(chainItems.status, 'live')));
+    if (!i) return null;
+    const out = itemOut(i);
+    const text = [
+      `${i.chain}, ${i.name} (${i.serving}): ${i.calories} calories, ${out.protein_g ?? '?'} g protein, ${out.carbs_g ?? '?'} g carbs, ${out.fat_g ?? '?'} g fat, ${out.fiber_g ?? '?'} g fiber, ${out.sugars_g ?? '?'} g sugars, ${out.sodium_mg ?? '?'} mg sodium.`,
+      `Menu section: ${i.section}. These are ${i.chain}'s own published numbers for its standard recipe (${i.sourceUrl}), checked ${i.checkedOn}.`,
+    ].join('\n');
+    return { id, title: itemTitle(i), text, url: chainUrl(i.chainSlug), metadata: out };
+  }
+  if (kind === 'chain') {
+    const [c] = await db.select().from(chains).where(eq(chains.slug, key));
+    if (!c) return null;
+    const rows = await db.select().from(chainItems).where(and(eq(chainItems.chainSlug, c.slug), eq(chainItems.status, 'live')));
+    const { total, items } = pick(rows, { kind: 'main', min_protein_g: 15, limit: 15 }, 'protein_per_calorie');
+    const text = [
+      `${c.name}: ${rows.length} items with ${c.name}'s own published nutrition numbers${c.guideUrl ? ` (${c.guideUrl})` : ''}.`,
+      `Meals with 15 g of protein or more, most protein per calorie first (${items.length} of ${total}):`,
+      ...items.map(itemLine),
+    ].join('\n');
+    return { id, title: `${c.name} nutrition`, text, url: chainUrl(c.slug), metadata: { restaurant: c.name, items: rows.length, guide_url: c.guideUrl } };
+  }
+  if (kind === 'food' && /^\d{1,9}$/.test(key)) {
+    const [food] = await db.select().from(foods).where(eq(foods.id, Number(key)));
+    if (!food) return null;
+    const s = toFoodSummary(food);
+    const p = s.per100g;
+    const portions = s.portions.slice(0, 6).map(([label, g]) => `${label} (${g} g): ${Math.round((p.calories * g) / 100)} calories`);
+    const text = [
+      `${s.description}, per 100 g: ${p.calories} calories, ${p.proteinG} g protein, ${p.carbsG} g carbs, ${p.fatG} g fat${p.fiberG === null ? '' : `, ${p.fiberG} g fiber`}.`,
+      ...(portions.length ? [`Portions: ${portions.join('; ')}.`] : []),
+      'Source: USDA FoodData Central (FNDDS), public domain.',
+    ].join('\n');
+    return { id, title: `${s.description} (USDA)`, text, url: fdcUrl(food.id), metadata: { category: s.category, per_100g: p } };
+  }
+  return null;
+}
 
 function buildServer() {
   const server = new McpServer(
@@ -241,6 +316,40 @@ function buildServer() {
         : `No USDA food matches "${query}". Try fewer or plainer words.`;
       log('lookup_food', foods.length);
       return reply(text, { query, source: 'USDA FoodData Central (FNDDS)', foods });
+    },
+  );
+
+  server.registerTool(
+    'search',
+    {
+      title: 'Search Weight Class',
+      description:
+        "Search restaurant menu items at 100 US chains (each chain's own published numbers), the chains themselves and USDA foods. Returns results with an id, a title and a page; pass an id to fetch for the full numbers.",
+      inputSchema: z.object({ query: z.string().min(1).max(100).describe('A dish, a chain or a food: "chick-fil-a grilled nuggets", "protein latte", "greek yogurt".') }),
+      annotations: { title: 'Search Weight Class', ...READ_ONLY },
+    },
+    async ({ query }) => {
+      const results = await searchResults(query);
+      log('search', results.length);
+      return { content: [{ type: 'text' as const, text: JSON.stringify({ results }) }], structuredContent: { results } };
+    },
+  );
+
+  server.registerTool(
+    'fetch',
+    {
+      title: 'Fetch a Weight Class record',
+      description: 'The full nutrition numbers and source of one result from search: a restaurant item, a chain (its top meals by protein per calorie) or a USDA food.',
+      inputSchema: z.object({ id: z.string().min(3).max(80).describe('An id from search, e.g. "item:…", "chain:chick-fil-a" or "food:2705383".') }),
+      annotations: { title: 'Fetch a Weight Class record', ...READ_ONLY },
+    },
+    async ({ id }) => {
+      const record = await fetchRecord(id.trim());
+      log('fetch', record ? 1 : 0);
+      if (!record) {
+        return { content: [{ type: 'text' as const, text: `No Weight Class record has the id "${id}". Use an id that search returned.` }], isError: true };
+      }
+      return { content: [{ type: 'text' as const, text: JSON.stringify(record) }], structuredContent: record };
     },
   );
 

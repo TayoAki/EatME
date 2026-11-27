@@ -34,7 +34,11 @@ protocol and, through the SDK's stateless fallback, the 2025-era protocol most c
 | `find_restaurant_items` | `restaurant`, `max_calories?`, `min_protein_g?`, `kind?`, `sort?`, `limit?` (≤ 25) | One chain's items with calories, protein, carbs, fat, fiber, sugars and sodium, each with `source_url` and `checked_on`, and the chain's page (`page_url`) |
 | `search_restaurant_dishes` | `query`, the same filters | A dish by name across every chain, closest names first (300 looked at, then filtered) |
 | `lookup_food` | `query`, `grams?`, `limit?` (≤ 10) | USDA FNDDS foods per 100 g, per household measure and for the weight given |
+| `search` | `query` | Up to 18 results (chains named in the query, dishes, USDA foods), each `{id, title, url}` with a page to cite, as JSON text |
+| `fetch` | `id` (`chain:<slug>`, `item:<uuid>`, `food:<FoodData Central id>`) | `{id, title, text, url, metadata}`: an item's numbers and source, a chain's top meals by protein per calorie, or a food per 100 g and portions |
 
+- `search` and `fetch` are the two-tool shape ChatGPT's read-only connectors, deep research and Microsoft 365 Copilot's
+  federated connectors look for, so the server works on plans that only allow read/fetch connectors (§2a).
 - Every tool has a `title` and `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`,
   `openWorldHint: false`. Results come as text and as `structuredContent`.
 - Sorting: `protein_per_calorie` (default), `most_protein`, `fewest_calories`. This is filtering and sorting, not
