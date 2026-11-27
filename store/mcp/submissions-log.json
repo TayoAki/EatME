@@ -8,5 +8,15 @@
     "liveOrPrUrl": "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.TayoAki/weight-class",
     "submittedAt": "2026-11-27T18:31:49Z",
     "notes": "io.github.TayoAki/weight-class 1.0.0, status active. Glama, mcp.directory and later PulseMCP copy it."
+  },
+  {
+    "name": "Glama",
+    "url": "https://glama.ai/mcp/connectors",
+    "submissionUrl": "imported from the official MCP Registry",
+    "wave": 1,
+    "status": "live (unclaimed)",
+    "liveOrPrUrl": "https://glama.ai/mcp/connectors/io.github.TayoAki/weight-class",
+    "submittedAt": "2026-11-27",
+    "notes": "Claim it on the page (claim ownership), set GLAMA_CLAIM on Railway if it asks for /.well-known/glama.json. /ai-assistants links it (punkpeye's list prioritizes a backlink)."
   }
 ]

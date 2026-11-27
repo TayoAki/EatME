@@ -10,6 +10,8 @@ eyebrow: AI assistants
 
 The server's address: **`{{site}}/api/mcp`**
 
+Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.TayoAki/weight-class) as `io.github.TayoAki/weight-class` and on [Glama](https://glama.ai/mcp/connectors/io.github.TayoAki/weight-class).
+
 **In Claude:** [add Weight Class in one click](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Weight%20Class&connectorUrl=https%3A%2F%2Fapi-production-174d.up.railway.app%2Fapi%2Fmcp), then choose **Add**. Every other assistant and plan is below.
 
 **On this page:**
