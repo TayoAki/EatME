@@ -8,12 +8,15 @@
 
 ## Order of work
 
-1. **Official MCP Registry** (`mcp-publisher login github` as TayoAki, then `publish`). Glama picks it up within the
-   hour; set `GLAMA_CLAIM` to claim it, then send the pull request to punkpeye's remote list (it needs the Glama badge).
+1. ~~**Official MCP Registry**~~: **published 27 Nov 2026** as `io.github.TayoAki/weight-class` 1.0.0 by
+   `.github/workflows/mcp-registry.yml` (GitHub OIDC; bump `version` in `server.json` to publish a change). Glama
+   picks it up within the hour; set `GLAMA_CLAIM` to claim it, then send the pull request to punkpeye's remote list
+   (it needs the Glama listing; text below in [Ready to paste](#ready-to-paste)).
 2. **Claude's directory** (from any paid Claude plan).
 3. **ChatGPT's plugin directory** (identity check, the challenge token, the test cases, a video).
-4. **Free developer lists:** TensorBlock (issue form), mcpservers.org (free form), Cline (issue with
-   `images/app-icon-400.png`), Goose.
+4. **Free developer lists:** TensorBlock (issue form) and mcpservers.org (free form), both [ready to
+   paste](#ready-to-paste). Cline's marketplace hasn't changed since June 2025 and wants a repo whose README sets the
+   server up: skip it. Goose: later.
 5. **People, not developers:** AlternativeTo and SaaSHub; Product Hunt on a planned day; Future Tools and The Rundown;
    a Show HN post for the MCP server in your own words.
 6. **Apple:** a featuring nomination with the next version.
@@ -179,3 +182,43 @@ Recommendation: start with everything free; if one paid listing, There's An AI F
 - **Awesome Tools** (awesome.tools): its free listing needs a custom domain, domain rating 20, 30 referring domains,
   200 monthly visits and a backlink; otherwise $49. Later, maybe.
 - Paid backlink services (LinkDR and the like): against Google's link spam policies.
+
+## Ready to paste
+
+GitHub lists have to be sent from your own GitHub account (this session can't post to other people's repos).
+
+### punkpeye/awesome-remote-mcp-servers (after Glama lists the server)
+
+1. Check that `https://glama.ai/mcp/connectors/io.github.TayoAki/weight-class` opens (Glama imports the registry
+   every hour), and claim it there (`GLAMA_CLAIM`).
+2. Star github.com/punkpeye/awesome-remote-mcp-servers (required), fork it, and in `README.md` under
+   **🍽️ Food & Dining**, add this between "Ullas Opskrifter" and "WRDO" (alphabetical):
+
+```markdown
+- [Weight Class](https://api-production-174d.up.railway.app/ai-assistants) `https://api-production-174d.up.railway.app/api/mcp`
+  [![Weight Class MCP connector](https://glama.ai/mcp/connectors/io.github.TayoAki/weight-class/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.TayoAki/weight-class)
+  🔓 - Calories and macros for 15,171 items at 100 US chains from their own published numbers, plus USDA foods.
+```
+
+3. Pull request title: `Add Weight Class (restaurant nutrition)`. Description, in your own words: what it does,
+   that it needs no sign-in, and that `/ai-assistants` links the Glama listing.
+
+### TensorBlock/awesome-mcp-servers (issue form "Add MCP server")
+
+| Field | Paste |
+| --- | --- |
+| Server name | `io.github.TayoAki/weight-class` |
+| Project URL | `https://api-production-174d.up.railway.app/ai-assistants` |
+| Best category | Other / not sure (food and nutrition data) |
+| What can an agent do with this server? | Look up calories, protein, carbs, fat, fiber, sugars and sodium for 15,171 menu items at 100 US restaurant chains, each from the chain's own published nutrition information with its source page and checked date; filter by calories and protein and sort by protein per calorie; and look up USDA FoodData Central foods per 100 g and per portion. |
+| Install or connection instructions | `Remote endpoint: https://api-production-174d.up.railway.app/api/mcp (Streamable HTTP, no auth). Claude Code: claude mcp add --transport http weight-class https://api-production-174d.up.railway.app/api/mcp` |
+| Transport | streamable-http |
+| Auth requirements | no auth |
+| Known supported clients | Claude, ChatGPT (custom MCP server), Le Chat, Claude Code, Cursor, VS Code, any Streamable HTTP client |
+| License | Proprietary hosted service (no license) |
+
+### mcpservers.org (free form, about 2 weeks)
+
+Name `Weight Class`; tick "remote"; registry name `io.github.TayoAki/weight-class`; URL
+`https://api-production-174d.up.railway.app/api/mcp`; description: `copy.mcp_description_300c` in
+`submission-manifest.json`; contact support@ugcmediakits.com; the free option.

@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "name": "Official MCP Registry",
+    "url": "https://registry.modelcontextprotocol.io",
+    "submissionUrl": "GitHub Actions: .github/workflows/mcp-registry.yml (mcp-publisher v1.8.19, GitHub OIDC)",
+    "wave": 1,
+    "status": "live",
+    "liveOrPrUrl": "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.TayoAki/weight-class",
+    "submittedAt": "2026-11-27T18:31:49Z",
+    "notes": "io.github.TayoAki/weight-class 1.0.0, status active. Glama, mcp.directory and later PulseMCP copy it."
+  }
+]
