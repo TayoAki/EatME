@@ -1074,8 +1074,13 @@ feature was retired on 21 October 2026)
   2025-era clients): `list_restaurants`, `find_restaurant_items`, `search_restaurant_dishes` (the chains' own
   numbers, each with its source and checked date) and `lookup_food` (USDA). No account; 600 requests an hour per
   IP; logs the tool and result count, never the words asked; `MCP_SERVER=false` turns it off
-- [x] The Privacy Policy's "Weight Class in AI assistants" (§16) and the `/ai-assistants` page (how to add it to
-  Claude, ChatGPT and Le Chat, example prompts, what it keeps)
+- [x] The Privacy Policy's "Weight Class in AI assistants" (§16) and the `/ai-assistants` page (the steps for every
+  plan of Claude, ChatGPT, Perplexity, Mistral Vibe, Grok, Gemini and Microsoft Copilot, developer apps, example
+  prompts, what it keeps)
+- [x] `search` and `fetch` (OpenAI's schema, for deep research and Microsoft 365 Copilot) and an `outputSchema` on all
+  six tools (`AI-ASSISTANTS.md` §2a)
+- [x] Published to the official MCP Registry as `io.github.TayoAki/weight-class` (27 November 2026, by
+  `.github/workflows/mcp-registry.yml`); Glama and mcp.directory copy it
 - [x] Restaurant pages from `data/chains.json` (`/restaurants`, one page per chain: answer-first summary, protein per
   calorie, under 500 calories, drinks, fewest calories, the full list, sources, questions), a methods page, the
   blog (`content/blog/*.md` with `{{items}}` tables from the same data), sitemap, robots.txt, llms.txt, Atom feed,
@@ -1086,8 +1091,8 @@ feature was retired on 21 October 2026)
 - [x] The site and the listings use the server's Railway address (decided 27 November 2026; no custom domain needed)
 - [ ] You: Search Console (URL-prefix property, `GOOGLE_SITE_VERIFICATION_FILE`) and Bing Webmaster Tools with the
   sitemap, and IndexNow (`INDEXNOW_KEY`, `npm run site:indexnow -- --all`) (`BLOG.md` §5)
-- [ ] You: list the MCP server in Claude's directory, ChatGPT's plugins, the MCP Registry and the rest of
-  `store/mcp/DIRECTORIES.md` (`AI-ASSISTANTS.md` §6)
+- [ ] You: list the MCP server in Claude's directory and ChatGPT's plugins (the two that reach Free plans), then the
+  GitHub lists with the paste-ready text in `store/mcp/DIRECTORIES.md` (`AI-ASSISTANTS.md` §6)
 - [ ] Four weeks after listing: client starts in the `[mcp]` logs and `ai_assistant` answers to "How did you hear
   about Weight Class?" decide phase 2 (signed-in tools: today's calories left, log a chain item or a food;
   `AI-ASSISTANTS.md` §5 and §7)
