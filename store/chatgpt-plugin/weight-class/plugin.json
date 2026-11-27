@@ -95,6 +95,7 @@
             }
           ]
         },
+        "demo_recording_url": "https://api-production-174d.up.railway.app/videos/weight-class-review-walkthrough.mp4",
         "commerce": false,
         "commerce_description": "The plugin doesn't sell anything or take payments."
       },

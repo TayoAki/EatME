@@ -12,6 +12,7 @@ what lets ChatGPT **Free, Go and Plus** users add Weight Class: those plans can'
 | `weight-class/mcp.json` | The server: `https://api-production-174d.up.railway.app/api/mcp`, Streamable HTTP, no authentication |
 | `weight-class/skills/restaurant-nutrition/SKILL.md` | How to use the tools and answer with the source (a public package must contain one valid skill) |
 | `weight-class/assets/` | `logo.png` (the app icon, 1024 px), `icon.png` and `icon-dark.png` (the glyph for the composer, 512 px) |
+| `demo/walkthrough.html`, `demo/record.cjs` | The review video: a page that sends each test case's tool call to the live server, and the script that films it |
 
 Checked before committing: every length limit, the name pattern, the four listing URLs (all 200 on the live site),
 the ZIP layout (no `__MACOSX`, dotfiles or symlinks), and each positive test case run against the server.
@@ -25,11 +26,15 @@ the ZIP layout (no `__MACOSX`, dotfiles or symlinks), and each positive test cas
 2. **Verify an identity** in organization settings (General). The directory shows the name of the identity you pick
    at upload: individual verification shows **your own name** publicly, business verification shows the business
    name. Decide which before you start.
-3. **Record the demo video.** Add the server to ChatGPT as a custom plugin (the Pro, Business or Enterprise steps on
-   `/ai-assistants`), then record the five prompts below working, and one of the three that it shouldn't act on.
-   Upload it so anyone with the link can watch (for example YouTube "unlisted" or a Google Drive link set to "anyone
-   with the link") and keep the URL. The package leaves `demo_recording_url` out on purpose: you type the URL in the
-   portal, so nothing in the ZIP is a placeholder.
+3. **The demo video is made** and in the package (`review.demo_recording_url`):
+   https://api-production-174d.up.railway.app/videos/weight-class-review-walkthrough.mp4 (2 min 12 s, 1080p, no
+   sound; also on `/ai-assistants`). It opens the live server, lists the six tools and their hints, sends each positive
+   case's tool call and shows the real answer next to the expected result, and shows why the three negative cases
+   have no tool to call. It says on screen that it wasn't recorded inside ChatGPT: OpenAI asks for a walkthrough that
+   demonstrates "the test cases and plugin functionality" and doesn't say where it must be filmed, but a reviewer may
+   still ask for one in ChatGPT. If they do, or if you'd rather send your own: add the server to ChatGPT as a custom
+   plugin (the Pro, Business or Enterprise steps on `/ai-assistants`), record the five prompts and one negative,
+   upload it where anyone with the link can watch, put that URL in `demo_recording_url`, bump `version` and rebuild.
 
 ### 2. Upload and connect
 
@@ -51,8 +56,8 @@ the ZIP layout (no `__MACOSX`, dotfiles or symlinks), and each positive test cas
 
 ### 3. Review details, then submit
 
-1. **Metadata & Skills → Review information → Review details:** the five positive and three negative test cases and
-   the release notes come in from the ZIP (read-only there). Enter the **video URL** and choose **Save details**.
+1. **Metadata & Skills → Review information → Review details:** the five positive and three negative test cases, the
+   video URL and the release notes come in from the ZIP (read-only there). Check them and choose **Save details**.
    There are no reviewer credentials: the server has no sign-in.
 2. Answer the policy attestations, then **Submit for review**. Once it's approved, you choose when to publish.
 3. After publishing, changes to the server go live on their own once they pass OpenAI's checks; changes to
@@ -98,3 +103,15 @@ zip -r -X ../weight-class-<version>.zip plugin.json mcp.json skills assets
 ```
 
 Re-run the five positive prompts against the live server before uploading (the expected results quote real numbers).
+
+## Re-record the video
+
+After a change to the server's answers or to the test cases (the page reads them from `weight-class/plugin.json`):
+
+```bash
+node store/chatgpt-plugin/demo/record.cjs   # writes legal/videos/weight-class-review-walkthrough.mp4, then push
+```
+
+It needs Playwright's Chromium and ffmpeg, calls the live server for every case and writes nothing if a call fails.
+`--server <url>` films another server (for example a local one); open `demo/walkthrough.html?speed=8` through a local
+web server to check a layout quickly.

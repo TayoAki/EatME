@@ -20,6 +20,7 @@ It is served by the app's server on Railway (`server/index.mjs`), the same serve
 | `site.css` | The blog's and the restaurant pages' styles on top of `style.css`: tables of numbers, the post list, the app's call to action |
 | `SITE_SPEC.md` | The landing page's specification: tokens, sections, copy and the checks before shipping (not served) |
 | `images/` | Logo, app icon (also the favicon), phone mockups (`phone-*.png`) and the social preview (`og.png`, 1200 × 630) |
+| `videos/` | The ChatGPT plugin's review walkthrough (`weight-class-review-walkthrough.mp4`, made by `store/chatgpt-plugin/demo/record.cjs`; its poster is `images/review-walkthrough-poster.jpg`) |
 
 ## How it is served
 
@@ -28,6 +29,7 @@ It is served by the app's server on Railway (`server/index.mjs`), the same serve
 - `/` → `index.html`, `/privacy` → `privacy.html`, `/terms` → `terms.html`, `/delete-account` →
   `delete-account.html`, `/health-data` → `health-data.html`, `/support` → `support.html`
 - `/style.css`, `/home.css` and `/images/<file>` as they are (files directly inside `images/`, no subfolders)
+- `/videos/<file>.mp4` from `videos/`, with byte ranges (Safari needs them to play a video, and seeking uses them)
 - old links such as `/privacy.html`, `/terms.html` and `/index.html` redirect (301) to the clean URLs, so the
   `privacy.html` / `terms.html` links between the pages keep working
 - any other path gets `404.html` with status 404

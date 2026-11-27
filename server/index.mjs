@@ -2,8 +2,10 @@
 //   /api/*               the Expo Router API routes, exported by `npm run build:server` into dist/server
 //   /, /privacy, /terms  the landing page and legal pages from legal/
 //   /blog, /restaurants  the blog and the restaurant pages, with sitemap.xml, robots.txt and llms.txt (site.mjs)
+//   /videos/*.mp4        videos from legal/videos (the plugin review walkthrough), with byte ranges
 // and brings the database schema up to date (drizzle/ migrations) before it starts listening.
-import { readFile } from 'node:fs/promises';
+import { createReadStream } from 'node:fs';
+import { readFile, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -99,6 +101,45 @@ async function sendFile(res, file, status, method) {
   res.end(method === 'HEAD' ? undefined : body);
 }
 
+/** A video from legal/videos, streamed with byte ranges: Safari won't play a video without them, and seeking needs them. */
+async function sendVideo(req, res, file) {
+  const full = path.join(legalDir, file);
+  const { size } = await stat(full);
+  const headers = {
+    'Content-Type': 'video/mp4',
+    'Accept-Ranges': 'bytes',
+    'Cache-Control': 'public, max-age=86400',
+    'X-Content-Type-Options': 'nosniff',
+  };
+  // One range ("bytes=0-", "bytes=100-199" or the last N bytes, "bytes=-500"); anything else gets the whole file.
+  const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? '');
+  if (range && (range[1] || range[2])) {
+    const start = range[1] ? Number(range[1]) : Math.max(size - Number(range[2]), 0);
+    const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+    if (start >= size || start > end) {
+      res.writeHead(416, { ...headers, 'Content-Range': `bytes */${size}` });
+      res.end();
+      return;
+    }
+    res.writeHead(206, { ...headers, 'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': end - start + 1 });
+    stream(req, res, full, { start, end });
+    return;
+  }
+  res.writeHead(200, { ...headers, 'Content-Length': size });
+  stream(req, res, full, {});
+}
+
+function stream(req, res, full, options) {
+  if (req.method === 'HEAD') {
+    res.end();
+    return;
+  }
+  // A read error after the headers went out can only end the connection.
+  createReadStream(full, options)
+    .on('error', () => res.destroy())
+    .pipe(res);
+}
+
 /** The blog and restaurant pages, rendered once at start (site.mjs); a failure leaves the legal pages serving. */
 let site = new Map();
 try {
@@ -136,6 +177,15 @@ async function serveSite(req, res) {
       res.writeHead(301, { Location: clean });
       res.end();
       return;
+    }
+  }
+
+  if (/^\/videos\/[\w.-]+\.mp4$/.test(pathname)) {
+    try {
+      await sendVideo(req, res, pathname.slice(1));
+      return;
+    } catch {
+      // Missing file: fall through to the 404 page.
     }
   }
 

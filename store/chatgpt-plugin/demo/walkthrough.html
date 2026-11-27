@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Weight Class review walkthrough</title>
+<!--
+  The ChatGPT plugin's review walkthrough: a 1920 x 1080 page that record.cjs films.
+  It reads the eight test cases from ../weight-class/plugin.json, sends each positive case's tool call to the live
+  MCP server (or ?server=<url>) and shows the real answer. Nothing on screen is typed in by hand except the tool
+  arguments, which are the ones each case's expected_behavior names.
+-->
+<style>
+  :root {
+    --ink: #111111;
+    --canvas: #ffffff;
+    --surface: #f6f6f7;
+    --line: #ededed;
+    --muted: #8e8e93;
+    --faint: #c7c7cc;
+    --protein: #f2665e;
+    --protein-wash: #fdf0ef;
+    --success: #2fb36b;
+    --danger: #e5484d;
+    --font: "Inter", system-ui, sans-serif;
+    --display: "Inter Display", "Inter", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 24px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    height: 96px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 0 72px;
+    border-bottom: 1px solid var(--line);
+  }
+  header img { width: 44px; height: 44px; }
+  header .name { font-family: var(--display); font-weight: 700; font-size: 30px; letter-spacing: -0.01em; }
+  header .what { font-size: 24px; color: var(--muted); }
+  header .live {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 21px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  header .live b { color: var(--ink); font-weight: 600; }
+  header .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--success); animation: pulse 1.6s infinite; }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(47, 179, 107, 0.45); }
+    70% { box-shadow: 0 0 0 12px rgba(47, 179, 107, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(47, 179, 107, 0); }
+  }
+  main { position: relative; height: 920px; }
+  footer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 72px;
+    color: var(--muted);
+    font-size: 20px;
+  }
+  footer .step { width: 40px; height: 6px; border-radius: 3px; background: var(--line); transition: background 0.3s; }
+  footer .step.done { background: var(--faint); }
+  footer .step.on { background: var(--ink); }
+  footer .label { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+  .scene {
+    position: absolute;
+    inset: 40px 72px 24px;
+    display: grid;
+    grid-template-columns: 760px 1fr;
+    gap: 56px;
+    opacity: 0;
+    transition: opacity 0.32s ease;
+  }
+  .scene.in { opacity: 1; }
+  .left, .right { display: flex; flex-direction: column; gap: 18px; min-height: 0; }
+  .eyebrow { font-size: 19px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .eyebrow b { color: var(--ink); }
+  .eyebrow.negative b { color: var(--danger); }
+  .case-title { margin: -8px 0 4px; font-family: var(--display); font-size: 28px; font-weight: 600; letter-spacing: -0.01em; color: #3a3a3c; }
+  .tag { font-size: 18px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+  .prompt {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+    min-height: 98px;
+    text-wrap: balance;
+  }
+  .caret { display: inline-block; width: 3px; height: 40px; margin-left: 4px; vertical-align: -6px; background: var(--ink); animation: blink 1s steps(1) infinite; }
+  .caret.off { display: none; }
+  @keyframes blink { 50% { opacity: 0; } }
+  pre.call {
+    margin: 0;
+    padding: 22px 26px;
+    border-radius: 16px;
+    background: var(--ink);
+    color: #f6f6f7;
+    font-family: var(--mono);
+    font-size: 22px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+  }
+  pre.call .fn { color: #ffffff; font-weight: 700; }
+  pre.call .key { color: #9ec1ff; }
+  pre.call .str { color: #ffd08a; }
+  pre.call .num { color: #ff9f97; }
+  .expected { margin: 0; font-size: 22px; line-height: 1.45; color: #3a3a3c; }
+  .fade { opacity: 0; transition: opacity 0.4s ease; }
+  .fade.in { opacity: 1; }
+
+  .panel {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    overflow: hidden;
+  }
+  .panel-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 26px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    font-size: 21px;
+    font-variant-numeric: tabular-nums;
+  }
+  .panel-head .method { font-family: var(--mono); font-weight: 700; }
+  .panel-head .status { color: var(--muted); }
+  .panel-head .ok { color: var(--success); font-weight: 600; }
+  .panel-head .count { margin-left: auto; color: var(--muted); }
+  .panel-body { padding: 6px 26px 12px; overflow: hidden; }
+  .waiting { padding: 40px 0; color: var(--muted); font-size: 24px; }
+  .spinner { display: inline-block; width: 22px; height: 22px; margin-right: 12px; vertical-align: -4px; border: 3px solid var(--line); border-top-color: var(--ink); border-radius: 50%; animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 19px; font-variant-numeric: tabular-nums; }
+  col.c-cal { width: 96px; }
+  col.c-pro { width: 100px; }
+  col.c-chk { width: 128px; }
+  col.c-src { width: 178px; }
+  col.c-g { width: 110px; }
+  col.c-m { width: 92px; }
+  th { text-align: left; font-size: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 12px 10px 10px; border-bottom: 1px solid var(--line); }
+  td { padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.33; }
+  tr:last-child td { border-bottom: 0; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  td.protein { color: var(--protein); font-weight: 700; }
+  td.cal { font-weight: 700; }
+  td.item .sub { display: block; font-size: 15px; color: var(--muted); }
+  td.dim { color: var(--muted); font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-top: 8px; }
+  tbody tr { transition: background 0.4s ease; }
+  tbody tr.hl { background: var(--protein-wash); }
+  tbody tr.hl td:first-child { box-shadow: inset 5px 0 0 var(--protein); }
+  .note { margin-top: 12px; font-size: 17px; color: var(--muted); }
+  .hints { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 18px; line-height: 1.6; color: var(--muted); }
+  .hints b { color: var(--ink); font-weight: 600; }
+  .note code, .mono { font-family: var(--mono); font-size: 0.92em; }
+  .reply {
+    margin: 22px 0 0;
+    padding: 24px 26px;
+    border-radius: 16px;
+    background: var(--surface);
+    font-size: 26px;
+    line-height: 1.4;
+  }
+  .reply-meta { margin-top: 16px; font-family: var(--mono); font-size: 19px; color: var(--muted); }
+
+  .tools { display: flex; flex-direction: column; }
+  .tool { display: grid; grid-template-columns: 330px 1fr auto; align-items: center; gap: 18px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+  .tool:last-child { border-bottom: 0; }
+  .tool .tname { font-family: var(--mono); font-weight: 700; font-size: 20px; }
+  .tool .ttitle { color: #3a3a3c; font-size: 20px; }
+  .badge { font-size: 15px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; background: #e8f6ee; color: #1f7a48; white-space: nowrap; }
+  .verdict { margin: 20px 0 0; padding: 22px 26px; border-radius: 16px; background: var(--ink); color: #fff; font-size: 24px; line-height: 1.4; }
+
+  .intro h1, .outro h1 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 62px;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .lede { margin: 0; font-size: 27px; line-height: 1.45; color: #3a3a3c; }
+  .card { padding: 26px 28px; border-radius: 24px; background: var(--surface); font-size: 23px; line-height: 1.45; }
+  .card b { display: block; margin-bottom: 6px; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .log { font-family: var(--mono); font-size: 20px; line-height: 1.7; padding: 18px 0 8px; border-bottom: 1px solid var(--line); }
+  .log .arrow { color: var(--muted); }
+  .links { display: flex; flex-direction: column; gap: 22px; padding: 26px 0; }
+  .links div { font-size: 24px; }
+  .links span { display: block; font-family: var(--mono); font-size: 20px; color: var(--muted); }
+  .cases { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .cases li { display: grid; grid-template-columns: 150px 1fr; gap: 14px; font-size: 22px; line-height: 1.35; }
+  .cases li span { font-size: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <img src="../weight-class/assets/icon.png" alt="">
+  <span class="name">Weight Class</span>
+  <span class="what">ChatGPT plugin review walkthrough</span>
+  <span class="live"><span class="dot"></span>Live calls to <b id="host"></b><span id="when"></span></span>
+</header>
+<main id="stage"></main>
+<footer><div id="steps" style="display:flex;gap:10px"></div><span class="label" id="steplabel"></span></footer>
+
+<script>
+const SERVER = new URLSearchParams(location.search).get('server') || 'https://api-production-174d.up.railway.app/api/mcp';
+const SITE = 'https://api-production-174d.up.railway.app';
+const PROTOCOL = '2025-06-18';
+// ?speed=10 runs the timeline ten times faster, for checking layouts; record.cjs films it at 1.
+const SPEED = Number(new URLSearchParams(location.search).get('speed')) || 1;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms / SPEED));
+/** Marks the moment a scene is fully shown (before its hold), so a preview can screenshot it. */
+const settled = (name) => { document.body.dataset.settled = name; };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+
+/** The tool call each positive case's expected_behavior names, and the rows it names (highlighted after the answer). */
+const CALLS = [
+  { tool: 'find_restaurant_items', args: { restaurant: 'Chick-fil-A', max_calories: 400 },
+    highlight: (i) => (i.name === 'Grilled Nuggets' && i.serving.startsWith('12 ct')) || i.name === 'Grilled Filet' },
+  { tool: 'find_restaurant_items', args: { restaurant: 'Starbucks', kind: 'drink' },
+    highlight: (i) => /^Iced Sugar-Free (Vanilla Protein Matcha|Caramel Protein Latte|Vanilla Protein Latte)$/.test(i.name) },
+  { tool: 'search_restaurant_dishes', args: { query: 'grilled chicken sandwich', max_calories: 500 },
+    highlight: (i) => i.name === 'Grilled Chicken Sandwich' && (i.restaurant === 'Chick-fil-A' || i.restaurant === "Culver's") },
+  { tool: 'lookup_food', args: { query: 'greek yogurt plain nonfat', grams: 170 } },
+  { tool: 'find_restaurant_items', args: { restaurant: 'Taco Bell' } },
+];
+
+let rpcId = 0;
+const errors = [];
+async function rpc(method, params, { notification = false } = {}) {
+  const headers = { 'content-type': 'application/json', accept: 'application/json, text/event-stream' };
+  if (method !== 'initialize') headers['mcp-protocol-version'] = PROTOCOL;
+  const body = notification ? { jsonrpc: '2.0', method, params } : { jsonrpc: '2.0', id: ++rpcId, method, params };
+  const t0 = performance.now();
+  const res = await fetch(SERVER, { method: 'POST', headers, body: JSON.stringify(body) });
+  if (notification) return { status: res.status, ms: Math.round(performance.now() - t0) };
+  const type = res.headers.get('content-type') || '';
+  const text = await res.text();
+  const ms = Math.round(performance.now() - t0);
+  const json = type.includes('text/event-stream')
+    ? JSON.parse(text.split('\n').find((l) => l.startsWith('data:')).slice(5))
+    : JSON.parse(text);
+  if (!res.ok || json.error) throw new Error(`${method}: HTTP ${res.status} ${json.error ? json.error.message : ''}`);
+  return { status: res.status, ms, result: json.result };
+}
+
+function code(tool, args) {
+  const lines = Object.entries(args).map(([k, v]) => `  <span class="key">"${esc(k)}"</span>: ${typeof v === 'number' ? `<span class="num">${v}</span>` : `<span class="str">"${esc(v)}"</span>`}`);
+  return `<span class="fn">${esc(tool)}</span>({\n${lines.join(',\n')}\n})`;
+}
+
+// ---- scenes ----
+const stage = document.getElementById('stage');
+let current = null;
+/** Fades the current scene out, then the new one in, so two scenes' text never overlaps. */
+async function show(html, cls = '') {
+  if (current) {
+    const old = current;
+    old.classList.remove('in');
+    await wait(330);
+    old.remove();
+  }
+  const el = document.createElement('div');
+  el.className = `scene ${cls}`;
+  el.innerHTML = html;
+  stage.appendChild(el);
+  await wait(30);
+  el.classList.add('in');
+  current = el;
+  await wait(400);
+  return el;
+}
+const reveal = async (el, ms = 420) => { el.classList.add('in'); await wait(ms); };
+
+async function type(el, text, perChar = 26) {
+  const target = el.querySelector('.typed');
+  for (let i = 1; i <= text.length; i++) { target.textContent = text.slice(0, i); await wait(perChar); }
+  await wait(250);
+  el.querySelector('.caret').classList.add('off');
+}
+
+let steps = [];
+function step(i, label) {
+  document.querySelectorAll('.step').forEach((s, n) => { s.className = `step${n < i ? ' done' : ''}${n === i ? ' on' : ''}`; });
+  document.getElementById('steplabel').textContent = label;
+}
+
+function leftColumn(eyebrow, prompt, expectedLabel, expected, call) {
+  return `
+    <section class="left">
+      <div class="eyebrow ${eyebrow.negative ? 'negative' : ''}">${eyebrow.html}</div>
+      <div class="case-title">${esc(eyebrow.title)}</div>
+      <div class="tag">The user asks</div>
+      <p class="prompt"><span class="typed"></span><span class="caret"></span></p>
+      ${call ? `<div class="tag fade" data-call>The tool call this case expects</div><pre class="call fade" data-call>${call}</pre>` : ''}
+      <div class="tag fade" data-expected>${expectedLabel}</div>
+      <p class="expected fade" data-expected>${esc(expected)}</p>
+    </section>`;
+}
+
+function itemsTable(sc, call) {
+  const multi = call.tool === 'search_restaurant_dishes';
+  const rows = sc.items.map((i) => `
+    <tr data-hl="${call.highlight && call.highlight(i) ? 1 : 0}">
+      <td class="item">${esc(i.name)}<span class="sub">${esc([multi ? i.restaurant : '', i.serving].filter(Boolean).join(' · '))}</span></td>
+      <td class="num cal">${i.calories}</td>
+      <td class="num protein">${i.protein_g ?? ''} g</td>
+      <td class="dim">${esc(i.checked_on)}</td>
+      <td class="dim">${esc(host(i.source_url))}</td>
+    </tr>`).join('');
+  return `
+    <table>
+      <colgroup><col><col class="c-cal"><col class="c-pro"><col class="c-chk"><col class="c-src"></colgroup>
+      <thead><tr><th>${multi ? 'Item and chain' : `${esc(sc.restaurant)} item`}</th><th class="num">Calories</th><th class="num">Protein</th><th>Checked</th><th>Source</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    ${sc.page_url ? `<div class="note">Whole menu: <span class="mono">${esc(sc.page_url.replace('https://', ''))}</span></div>` : ''}`;
+}
+
+function foodTable(sc, grams) {
+  const f = sc.foods[0];
+  const row = (label, a, hl) => `<tr data-hl="${hl ? 1 : 0}"><td class="item">${esc(label)}</td><td class="dim">${a.grams} g</td><td class="num cal">${a.calories}</td><td class="num protein">${a.protein_g} g</td><td class="num">${a.carbs_g} g</td><td class="num">${a.fat_g} g</td></tr>`;
+  return `
+    <div style="font-size:24px;font-weight:600;margin:16px 0 4px">${esc(f.name)}</div>
+    <div class="note" style="margin:0 0 6px">${esc(sc.source)}</div>
+    <table>
+      <colgroup><col><col class="c-g"><col class="c-cal"><col class="c-pro"><col class="c-m"><col class="c-m"></colgroup>
+      <thead><tr><th>Amount</th><th>Weight</th><th class="num">Calories</th><th class="num">Protein</th><th class="num">Carbs</th><th class="num">Fat</th></tr></thead>
+      <tbody>
+        ${row(`For ${grams} g`, f.for_grams, true)}
+        ${row('Per 100 g', f.per_100g, false)}
+        ${f.portions.slice(0, 4).map((p) => row(p.portion, p, false)).join('')}
+      </tbody>
+    </table>`;
+}
+
+let tools = [];
+function toolsList() {
+  return `<div class="tools">${tools.map((t) => `
+    <div class="tool">
+      <span class="tname">${esc(t.name)}</span>
+      <span class="ttitle">${esc(t.title || '')}</span>
+      <span class="badge">${t.annotations && t.annotations.readOnlyHint ? 'Read-only' : 'Writes'}</span>
+    </div>`).join('')}</div>`;
+}
+
+async function intro(server) {
+  step(0, 'Introduction');
+  const el = await show(`
+    <section class="left intro">
+      <h1>The plugin's review cases, run against the live server</h1>
+      <p class="lede">Weight Class answers nutrition questions with published numbers: each US chain's own nutrition information, and USDA FoodData Central for everyday foods.</p>
+      <div class="card"><b>How this was recorded</b>This page connects to the plugin's MCP server and sends each test case's tool call, as ChatGPT does once its model picks a tool, then shows the server's real answer. It was not recorded inside ChatGPT.</div>
+    </section>
+    <section class="right">
+      <div class="panel">
+        <div class="panel-head"><span class="method">MCP</span><span class="status">${esc(SERVER.replace('https://', ''))}</span><span class="count">Streamable HTTP, no sign-in</span></div>
+        <div class="panel-body">
+          <div class="log fade" data-log1></div>
+          <div class="fade" data-tools></div>
+        </div>
+      </div>
+    </section>`, 'intro');
+  await wait(700);
+  const init = await rpc('initialize', { protocolVersion: PROTOCOL, capabilities: {}, clientInfo: { name: 'weight-class-review-walkthrough', version: '1.0.0' } });
+  await rpc('notifications/initialized', {}, { notification: true });
+  const info = init.result.serverInfo;
+  const list = await rpc('tools/list', {});
+  tools = list.result.tools;
+  const readOnly = tools.filter((t) => t.annotations && t.annotations.readOnlyHint).length;
+  const log = el.querySelector('[data-log1]');
+  log.innerHTML = `initialize <span class="arrow">→</span> ${esc(info.title || info.name)} ${esc(info.version)} <span class="arrow">(HTTP ${init.status}, ${init.ms} ms)</span><br>tools/list <span class="arrow">→</span> ${tools.length} tools, ${readOnly} read-only <span class="arrow">(HTTP ${list.status}, ${list.ms} ms)</span>`;
+  await reveal(log, 900);
+  const t = el.querySelector('[data-tools]');
+  const hint = (key, value) => tools.filter((x) => x.annotations && x.annotations[key] === value).length;
+  const hints = [['readOnlyHint', true], ['destructiveHint', false], ['openWorldHint', false]];
+  const all = hints.every(([k, v]) => hint(k, v) === tools.length);
+  t.innerHTML = `${toolsList()}<div class="hints">${all ? `All ${tools.length} tools declare` : 'Tools declaring'}<br>${hints.map(([k, v]) => `<b>${k}: ${v}</b>${all ? '' : ` (${hint(k, v)} of ${tools.length})`}`).join(' · ')}</div>`;
+  await reveal(t);
+  settled('intro');
+  await wait(7000);
+}
+
+async function positive(n, tc, call, total) {
+  step(1 + n, `Positive case ${n + 1} of ${total}`);
+  const el = await show(`
+    ${leftColumn({ html: `Positive case <b>${n + 1} of ${total}</b>`, title: tc.description }, tc.prompt, 'Expected', tc.expected_behavior, code(call.tool, call.args))}
+    <section class="right">
+      <div class="panel">
+        <div class="panel-head"><span class="method">tools/call</span><span class="status" data-status>waiting for the call</span><span class="count" data-count></span></div>
+        <div class="panel-body" data-body><div class="waiting">The server's answer appears here.</div></div>
+      </div>
+    </section>`);
+  await wait(350);
+  await type(el, tc.prompt);
+  await wait(500);
+  for (const c of el.querySelectorAll('[data-call]')) c.classList.add('in');
+  await wait(1100);
+  const status = el.querySelector('[data-status]');
+  const body = el.querySelector('[data-body]');
+  status.innerHTML = `${esc(call.tool)} <span class="spinner" style="margin-left:10px"></span>`;
+  body.innerHTML = `<div class="waiting"><span class="spinner"></span>Sending to the server…</div>`;
+  await wait(500);
+  const r = await rpc('tools/call', { name: call.tool, arguments: call.args });
+  const sc = r.result.structuredContent || {};
+  status.innerHTML = `${esc(call.tool)} <span class="ok">HTTP ${r.status}</span> · ${r.ms} ms`;
+  const count = el.querySelector('[data-count]');
+  if (call.tool === 'lookup_food') {
+    count.textContent = `${sc.foods.length} foods`;
+    body.innerHTML = foodTable(sc, call.args.grams);
+  } else if (sc.items && sc.items.length) {
+    count.textContent = `${sc.total} match, ${sc.items.length} shown`;
+    body.innerHTML = itemsTable(sc, call);
+  } else {
+    count.textContent = `${sc.total ?? 0} items`;
+    const text = (r.result.content || []).map((c) => c.text).join('\n');
+    body.innerHTML = `<div class="reply">${esc(text)}</div><div class="reply-meta">structuredContent: { restaurant: ${JSON.stringify(sc.restaurant)}, total: ${sc.total}, items: [] }</div>`;
+  }
+  await wait(900);
+  for (const c of el.querySelectorAll('[data-expected]')) c.classList.add('in');
+  await wait(700);
+  for (const tr of body.querySelectorAll('tr[data-hl="1"]')) tr.classList.add('hl');
+  await wait(500);
+  settled(`positive-${n + 1}`);
+  await wait(8000);
+}
+
+async function negative(n, tc, total, base) {
+  step(base + n, `Negative case ${n + 1} of ${total}`);
+  const [topic, ...rest] = tc.description.split('. ');
+  const el = await show(`
+    ${leftColumn({ html: `Negative case <b>${n + 1} of ${total}</b>`, title: topic, negative: true }, tc.prompt, 'Why the plugin should not act', rest.join('. '))}
+    <section class="right">
+      <div class="panel">
+        <div class="panel-head"><span class="method">tools/list</span><span class="status">what the server offers</span><span class="count">${tools.length} tools</span></div>
+        <div class="panel-body">${toolsList()}<div class="verdict fade" data-verdict>Every tool only reads restaurant and food nutrition. None doses medicine, places an order or reaches an account, so no Weight Class tool fits this request.</div></div>
+      </div>
+    </section>`);
+  await wait(350);
+  await type(el, tc.prompt);
+  await wait(600);
+  for (const c of el.querySelectorAll('[data-expected]')) c.classList.add('in');
+  await wait(900);
+  await reveal(el.querySelector('[data-verdict]'));
+  settled(`negative-${n + 1}`);
+  await wait(6000);
+}
+
+async function outro(tc, base) {
+  step(base, 'Summary');
+  const list = [...tc.positive.map((c) => ['Positive', c.prompt]), ...tc.negative.map((c) => ['Negative', c.prompt])];
+  await show(`
+    <section class="left outro">
+      <h1>Every answer in this video came from the live server</h1>
+      <p class="lede">Recorded ${esc(document.getElementById('when').dataset.full)}. The prompts and expected results are the package's own review cases. The tools only read published nutrition data, and the server keeps no questions.</p>
+      <div class="links">
+        <div>How the restaurant numbers are collected<span>${SITE.replace('https://', '')}/restaurants/how-we-get-the-numbers</span></div>
+        <div>What the server receives and keeps<span>${SITE.replace('https://', '')}/privacy#ai-assistants</span></div>
+        <div>Support<span>support@ugcmediakits.com</span></div>
+      </div>
+    </section>
+    <section class="right">
+      <div class="panel">
+        <div class="panel-head"><span class="method">plugin.json</span><span class="status">review.test_cases</span><span class="count">${list.length} cases</span></div>
+        <div class="panel-body"><ul class="cases" style="padding-top:18px">${list.map(([k, p]) => `<li><span>${k}</span>${esc(p)}</li>`).join('')}</ul></div>
+      </div>
+    </section>`);
+  settled('outro');
+  await wait(8000);
+}
+
+window.demo = {
+  ready: false,
+  errors,
+  async play() {
+    try {
+      const plugin = await (await fetch('../weight-class/plugin.json', { cache: 'no-store' })).json();
+      const tc = plugin.extensions['com.openai'].review.test_cases;
+      const total = 1 + tc.positive.length + tc.negative.length + 1;
+      document.getElementById('steps').innerHTML = Array.from({ length: total }, () => '<span class="step"></span>').join('');
+      await intro();
+      for (let n = 0; n < tc.positive.length; n++) await positive(n, tc.positive[n], CALLS[n], tc.positive.length);
+      for (let n = 0; n < tc.negative.length; n++) await negative(n, tc.negative[n], tc.negative.length, 1 + tc.positive.length);
+      await outro(tc, total - 1);
+    } catch (error) {
+      errors.push(String(error && error.stack || error));
+    }
+    return { errors };
+  },
+};
+
+(function header() {
+  document.getElementById('host').textContent = new URL(SERVER).host + new URL(SERVER).pathname;
+  const now = new Date();
+  const date = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const time = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' });
+  const when = document.getElementById('when');
+  when.textContent = ` · ${date}, ${time} UTC`;
+  when.dataset.full = `${date} at ${time} UTC`;
+  document.fonts.ready.then(() => { window.demo.ready = true; });
+})();
+</script>
+</body>
+</html>

@@ -1091,7 +1091,8 @@ feature was retired on 21 October 2026)
 - [x] The site and the listings use the server's Railway address (decided 27 November 2026; no custom domain needed)
 - [x] IndexNow: key on Railway, all 109 pages sent (27 November 2026)
 - [x] Listed on mcpservers.org (free form, 27 November 2026, in review) and the ChatGPT plugin package built
-  (`store/chatgpt-plugin/`: listing, skill, icons, the 5 + 3 review cases run against the server); the
+  (`store/chatgpt-plugin/`: listing, skill, icons, the 5 + 3 review cases run against the server, and a 2-minute
+  review video of them answering live at `/videos/weight-class-review-walkthrough.mp4`, also on `/ai-assistants`); the
   `protein_per_calorie` sort puts items with 10 g of protein or more first, as the site's lists do
 - [ ] You: Search Console (URL-prefix property, `GOOGLE_SITE_VERIFICATION_FILE`) and Bing Webmaster Tools with the
   sitemap (`BLOG.md` §5)

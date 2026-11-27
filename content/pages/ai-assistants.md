@@ -17,6 +17,7 @@ Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v
 **On this page:**
 
 - [What you can ask](#what-you-can-ask)
+- [See it answer](#see-it-answer): a two-minute video
 - [Claude](#claude), [ChatGPT](#chatgpt), [Perplexity](#perplexity), [Mistral Vibe](#mistral-vibe), [Grok](#grok), [Gemini](#gemini), [Microsoft Copilot](#microsoft-copilot)
 - [Developer apps](#developer-apps): Claude Code, Cursor, VS Code, Codex, Gemini CLI, Goose
 - [No connectors on your plan?](#no-connectors-on-your-plan)
@@ -39,6 +40,12 @@ Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v
 | `search` and `fetch` | The same data in the two-tool form ChatGPT's deep research and Microsoft 365 Copilot use: `search` returns results with a page to cite, `fetch` the full numbers of one |
 
 All six only read: none of them changes anything, so they work on plans that allow read-only connectors. Every restaurant result carries the page its numbers come from and the day they were checked.
+
+## See it answer
+
+A two-minute video runs the eight test cases of the ChatGPT plugin review against the live server: each question, the tool call it should trigger and the server's real answer.
+
+<video controls preload="metadata" poster="/images/review-walkthrough-poster.jpg" width="1920" height="1080"><source src="/videos/weight-class-review-walkthrough.mp4" type="video/mp4"><a href="/videos/weight-class-review-walkthrough.mp4">Watch the video (MP4)</a></video>
 
 ## Claude
 

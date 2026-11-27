@@ -143,7 +143,8 @@ Only after phase 1 shows use (§7). It needs the owner's decision (§8) because 
       the icons and the 5 positive and 3 negative test cases (run against the server). `store/chatgpt-plugin/README.md`
       has the steps: a verified identity matching UGC Mediakits, upload at platform.openai.com/plugins, the challenge
       token (send it to Claude, or set `OPENAI_APPS_CHALLENGE` on Railway; served at
-      `/.well-known/openai-apps-challenge`), the video URL in Review details, submit.
+      `/.well-known/openai-apps-challenge`), submit. The review video is made and in the package
+      (`/videos/weight-class-review-walkthrough.mp4`, filmed by `store/chatgpt-plugin/demo/record.cjs`).
 - [ ] **Perplexity:** send the proposal in `store/mcp/perplexity-connector-email.md` to connectors@perplexity.ai from
       the support inbox (their form needs a Google sign-in).
 - [ ] Watch Railway's `[mcp]` lines and the directories' dashboards for four weeks; count `ai_assistant` answers to

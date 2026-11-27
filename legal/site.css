@@ -219,3 +219,14 @@ table.nutrition a {
     padding: 9px 10px;
   }
 }
+
+/* A video in a page: the plugin's review walkthrough on /ai-assistants. */
+.doc video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-box);
+  background: var(--surface);
+}
