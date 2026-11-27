@@ -6,6 +6,21 @@
 > Reach figures are each site's own claim. "Unconfirmed" means the site blocked our check and the detail comes from
 > its submit page as a search engine indexed it.
 
+## Order of work
+
+1. **Official MCP Registry** (`mcp-publisher login github` as TayoAki, then `publish`). Glama picks it up within the
+   hour; set `GLAMA_CLAIM` to claim it, then send the pull request to punkpeye's remote list (it needs the Glama badge).
+2. **Claude's directory** (from any paid Claude plan).
+3. **ChatGPT's plugin directory** (identity check, the challenge token, the test cases, a video).
+4. **Free developer lists:** TensorBlock (issue form), mcpservers.org (free form), Cline (issue with
+   `images/app-icon-400.png`), Goose.
+5. **People, not developers:** AlternativeTo and SaaSHub; Product Hunt on a planned day; Future Tools and The Rundown;
+   a Show HN post for the MCP server in your own words.
+6. **Apple:** a featuring nomination with the next version.
+7. **Paid**, if you decide to: There's An AI For That ($49) first.
+
+Log each one in `submissions-log.json` as it goes.
+
 ## Rules for every submission
 
 - **Free first.** Nothing paid without the owner's yes; the paid options are collected in [Paid, for a
@@ -22,7 +37,75 @@
 
 ## 1. MCP registries and AI-assistant stores
 
-_Being verified: filled in from the registry research._
+Publish to the official registry first: other directories copy it. Then the assistants' own stores, where everyday
+users find connectors, then the free developer lists.
+
+### The official registry (others copy it)
+
+| Registry | Status | What it takes | Where |
+| --- | --- | --- | --- |
+| **Official MCP Registry** | Preview (v1.8.19 released 27 Nov 2026) | `store/mcp/server.json` (remote only, no package needed, 2025-12-11 schema). From `store/mcp/`: `mcp-publisher login github` as TayoAki (a personal account, so `io.github.TayoAki/*` works), then `mcp-publisher publish` | modelcontextprotocol.io/registry/remote-servers |
+
+Copies it: **Glama** (every hour, unreviewed), **mcp.directory**, **PulseMCP** (once it reopens; submissions paused
+since 3 Sep 2026) and the **GitHub MCP Registry** (github.com/mcp, curated, 922 servers: after the registry, email
+partnerships@github.com; whether that route is still current is unconfirmed).
+
+### Where everyday assistant users find it
+
+| Store | Status | What it takes | Submit |
+| --- | --- | --- | --- |
+| **Claude Connectors Directory** | Live. Reaches every Claude plan, Free included, on web, desktop and mobile; ranked by use; can be suggested in chat | Any paid Claude plan to submit. Every tool needs a `title` and `readOnlyHint` (done); no sign-in is fine for public data; docs (`/ai-assistants`), privacy (`/privacy#ai-assistants`), support, icon; an automatic scan, then a "Community" label; no fixed review time; no domain proof. Its policy treats healthcare as high-risk: describe the server as published nutrition facts, not medical advice, and answer "personal health data": no | Developer portal → MCP connector (claude.com/docs/connectors/building/submission) |
+| **ChatGPT and Codex plugin directory** (it replaced the App Directory on 9 Jul 2026) | Live; one review at a time; rescanned daily | A verified individual or business matching the listing (UGC Mediakits); the token at `/.well-known/openai-apps-challenge` (`OPENAI_APPS_CHALLENGE` on Railway); the privacy policy; 5 positive and 3 negative test cases (`submission-manifest.json` → `chatgpt_test_cases`); a video walkthrough; suitable for ages 13-17; content we "own or have permission to use" (the chains' numbers are facts from their own pages, USDA's are public domain) | platform.openai.com/plugins |
+| **Perplexity plugins** | Live; curated, "does not guarantee" a listing | Companies only, by proposal form | pplx.ai/connector-form-submission |
+| **Google Connected Apps** (Gemini app, Search) | Preview since 28 Oct 2026, for US developers | Apply, then the Connected Console. Its docs cover OAuth 2.1; whether a server without sign-in is accepted is unconfirmed | developers.google.com/connected-apps |
+| **Meta Muse connectors** | Live (terms from 18 Sep 2026) | Business verification and a three-stage review. Its terms ban medical or health advice without authorization: our tools give nutrition facts, no advice | platform.muse.ai → Submit a connector |
+| **Meta AI connectors** (Meta AI app, glasses) | Developer preview | An application form, accepted in waves | dev.meta.ai/products/connectors |
+| Mistral Le Chat, xAI Grok | Curated, no public route found | People can add the server by its URL (`/ai-assistants` has the steps) | |
+
+**Health areas.** ChatGPT Health has no published way to apply, but it reads Apple Health, and "nutrition apps can
+also reach Health indirectly" that way: the calories and macros Weight Class writes to Apple Health already reach it
+for people who connect both. Perplexity Health and Copilot Health have no partner route.
+
+### Developer directories and lists (free)
+
+| Directory | Status | What it takes | Where |
+| --- | --- | --- | --- |
+| **Glama** | 131,890 servers and 54,859 connectors (27 Nov 2026) | Arrives from the registry within the hour; or Add Server → "Hosted endpoint" (reviewed by hand). Claim it with `/.well-known/glama.json`: set `GLAMA_CLAIM` on Railway to the JSON its claim page shows (a DNS record isn't possible on railway.app) | glama.ai/mcp/faq |
+| **punkpeye/awesome-remote-mcp-servers** | Active (26 Nov 2026) | A pull request to its Food & Dining or Health & Fitness section, with the 🔓 mark (no sign-in). The server must be a Glama connector first (CI checks the badge), the PR author must star the repo, and the endpoint must answer `initialize` (it does). Line: `awesome_list_bullet` in the manifest, in the list's own format | github.com/punkpeye/awesome-remote-mcp-servers |
+| **TensorBlock/awesome-mcp-servers** | Active (27 Nov 2026), 7,747 links, a free index API | Issue form or PR: endpoint, auth (none), license | github.com/TensorBlock/awesome-mcp-servers |
+| **mcpservers.org** | Live | A form with a remote checkbox and the registry name; free (reviewed within 2 weeks) or $39 (24 hours) | mcpservers.org/submit |
+| **Cline MCP Marketplace** | 3,796 open issues; judged on "community adoption" | An issue with the repo URL (a subfolder is fine) and a 400 × 400 PNG icon | github.com/cline/mcp-marketplace |
+| **Docker MCP Catalog** | Active, 3,714 open PRs | A PR with `server.yaml`, `type: remote`, no OAuth needed; Docker's review; "license must allow use" (see the license decision below) | github.com/docker/mcp-registry |
+| **LobeHub** | 130,956 servers | Publishing is behind sign-in (an agent prompt or its CLI) | lobehub.com/mcp |
+| **Goose extensions** | 57 entries, last added 29 Jul 2026 | A PR to its servers list (inferred) | github.com/aaif-goose/goose |
+| **mcp.directory** | 2,303 servers | Its form wants a GitHub repo URL; it also copies the registry, so skip the form | mcp.directory/submit |
+
+Paid: **mcp.so** ($39, a "Remote Server" type), **MCP Market** ($29: "Remote MCP endpoints need a separate paid
+listing"), mcpservers.org's 24-hour review ($39).
+
+### Not for us, or not yet
+
+- **punkpeye/awesome-mcp-servers** (the main list): only servers "you install and run yourself"; remote ones go to its
+  remote list above.
+- **Cursor Marketplace** ("All plugins must be open source") and **cursor.directory**: developer plugins in a repo.
+- **Smithery**: now "a curated set of verified servers" with no submissions (its proxy and accounts closed on 31 Oct
+  2026). **ClawHub**: only its admins publish remote servers.
+- **AWS Marketplace** (API key or OAuth only) and **Microsoft 365 Copilot** (enterprise tenants, OAuth).
+- **Gemini CLI gallery**: crawls repos tagged `gemini-cli-extension` with a `gemini-extension.json` at the root, so it
+  needs a repo of its own.
+- **wong2/awesome-mcp-servers** (takes no PRs), **modelcontextprotocol/servers** (points to the registry),
+  **jaw9c/awesome-remote-mcp-servers** (OAuth servers).
+- **Server cards** (SEP-2127, final on the optional extensions track since 6 Oct 2026: a card at
+  `<endpoint>/server-card` and `/.well-known/ai-catalog.json`): nothing reads them yet. Add one when a registry or
+  client does.
+
+**Already listed and similar:** Fast Food Index (in punkpeye's remote list) and Snowbelly Nutrition
+(`app.snowbelly/nutrition`, USDA data, in the official registry). Weight Class's difference: 100 chains, each item
+with its own source page and checked date.
+
+**The license decision.** The EatME repo is public but has no license, so it is "all rights reserved". The remote
+routes above don't need one; Cursor, Docker, Glama's repo listings and punkpeye's main list want open source.
+Recommendation: skip those for now rather than license the app's code.
 
 ## 2. "Alternatives" and software sites
 

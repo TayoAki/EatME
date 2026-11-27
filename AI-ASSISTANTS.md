@@ -99,12 +99,14 @@ Only after phase 1 shows use (§7). It needs the owner's decision (§8) because 
       Railway service and its generated domain: every listing points at it. If a custom domain is added one day,
       attach it to the same service so both addresses keep answering (`/api/mcp` included: MCP clients don't follow
       redirects of a POST), and set `SITE_URL` only for the pages' canonical URLs.
-- [ ] **Claude:** claude.ai/directory/manage → MCP connector. Docs `/ai-assistants`, privacy `/privacy#ai-assistants`,
+- [ ] **MCP Registry first** (Glama, mcp.directory and later PulseMCP copy it): see the next steps.
+- [ ] **Claude:** developer portal → MCP connector. Docs `/ai-assistants`, privacy `/privacy#ai-assistants`,
       support support@ugcmediakits.com, icon `images/app-icon.png`, the four example prompts. "Personal health data":
-      no (phase 1 handles none).
+      no (phase 1 handles none); describe it as published nutrition facts, not medical advice.
 - [ ] **ChatGPT:** platform.openai.com/plugins with a verified identity matching UGC Mediakits. Set
       `OPENAI_APPS_CHALLENGE` on Railway to the token OpenAI gives you (served at `/.well-known/openai-apps-challenge`),
-      redeploy, verify, add the test cases, submit.
+      redeploy, verify, paste the 5 positive and 3 negative test cases (`submission-manifest.json`), record the video
+      walkthrough, submit.
 - [ ] **MCP Registry:** `store/mcp/server.json` (name `io.github.TayoAki/weight-class`, the Railway URL): from
       `store/mcp/`, `mcp-publisher login github` with the GitHub account that owns TayoAki (the name must match its
       login exactly), then `mcp-publisher publish`. The rest: `store/mcp/DIRECTORIES.md`.

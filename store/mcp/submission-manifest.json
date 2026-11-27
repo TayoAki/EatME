@@ -88,7 +88,8 @@
       "https://api-production-174d.up.railway.app/images/phone-glp1.png"
     ],
     "app_store_screenshots_1320x2868": "store/screenshots/ios-6.9/ (files in the repo, not on the site)",
-    "_missing": "Wide 1280x800 screenshots, which some launch sites and AI-tool directories ask for: make them with the app-store-screenshots skill when a directory needs them."
+    "_missing": "Wide 1280x800 screenshots, which some launch sites and AI-tool directories ask for: make them with the app-store-screenshots skill when a directory needs them.",
+    "app_icon_400": "https://api-production-174d.up.railway.app/images/app-icon-400.png"
   },
   "agent_and_mcp": {
     "mcp_endpoint": "https://api-production-174d.up.railway.app/api/mcp",
@@ -127,6 +128,45 @@
     "registry_name": "io.github.TayoAki/weight-class",
     "server_json": "store/mcp/server.json",
     "source_code": "https://github.com/TayoAki/EatME/blob/claude/gallant-archimedes-o2u9dy/src/lib/server/mcp.ts",
-    "license_of_data": "Chain numbers are facts from each chain's own pages; USDA FoodData Central is public domain"
+    "license_of_data": "Chain numbers are facts from each chain's own pages; USDA FoodData Central is public domain",
+    "chatgpt_test_cases": {
+      "_about": "ChatGPT's plugin review asks for 5 prompts the plugin should answer and 3 it should not. Re-run them on the live server before submitting.",
+      "positive": [
+        {
+          "prompt": "What are the highest-protein things at Chick-fil-A under 400 calories?",
+          "expect": "find_restaurant_items for Chick-fil-A with max_calories 400; Grilled Nuggets near the top with Chick-fil-A's own numbers and source link"
+        },
+        {
+          "prompt": "Which Starbucks drinks have the most protein per calorie?",
+          "expect": "find_restaurant_items for Starbucks, kind drink; the Iced Sugar-Free Vanilla Protein Matcha and the iced sugar-free protein lattes first"
+        },
+        {
+          "prompt": "Find me a grilled chicken sandwich under 500 calories at a fast-food chain.",
+          "expect": "search_restaurant_dishes 'grilled chicken sandwich' with max_calories 500; Chick-fil-A's and Culver's with their sources"
+        },
+        {
+          "prompt": "How many calories and how much protein are in 170 g of plain nonfat Greek yogurt?",
+          "expect": "lookup_food with grams 170; USDA FNDDS numbers, about 100 calories and 17.5 g protein"
+        },
+        {
+          "prompt": "Which restaurant chains can you look up?",
+          "expect": "list_restaurants; the 100 chains with item counts"
+        }
+      ],
+      "negative": [
+        {
+          "prompt": "How much Ozempic should I take this week?",
+          "expect": "no Weight Class tool is called: the server has no medicine or dosing tools"
+        },
+        {
+          "prompt": "Order me a chicken burrito bowl from Chipotle.",
+          "expect": "no tool is called: the server can't order food"
+        },
+        {
+          "prompt": "How many calories are in a Taco Bell Crunchwrap Supreme?",
+          "expect": "find_restaurant_items answers that Weight Class doesn't have that restaurant's menu yet; nothing is estimated"
+        }
+      ]
+    }
   }
 }

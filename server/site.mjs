@@ -767,6 +767,15 @@ export async function buildSite(root, { siteUrl = process.env.SITE_URL, onWarnin
   const indexNowKey = process.env.INDEXNOW_KEY;
   if (indexNowKey && /^[A-Za-z0-9-]{8,128}$/.test(indexNowKey)) add(`/${indexNowKey}.txt`, 'text', indexNowKey);
   if (process.env.OPENAI_APPS_CHALLENGE) add('/.well-known/openai-apps-challenge', 'text', process.env.OPENAI_APPS_CHALLENGE.trim());
+  // Glama's claim for a hosted MCP server (the JSON its claim page shows; a DNS record isn't possible on railway.app).
+  const glamaClaim = process.env.GLAMA_CLAIM?.trim();
+  if (glamaClaim) {
+    try {
+      add('/.well-known/glama.json', 'json', JSON.stringify(JSON.parse(glamaClaim), null, 2));
+    } catch {
+      warn('GLAMA_CLAIM is not JSON: /.well-known/glama.json is left out');
+    }
+  }
   // Search Console's HTML-file check (a railway.app address can't be checked by DNS) and Bing's BingSiteAuth.xml.
   const googleFile = process.env.GOOGLE_SITE_VERIFICATION_FILE?.trim();
   if (googleFile && /^google[a-z0-9]+\.html$/i.test(googleFile)) add(`/${googleFile}`, 'html', `google-site-verification: ${googleFile}`);
