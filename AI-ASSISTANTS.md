@@ -4,8 +4,10 @@
 > `WHAT-TO-ORDER.md` (where the restaurant numbers come from) and `BLOG.md` (the website side of the same goal).
 > People see **Weight Class**; the code keeps EatME. Tick the boxes here as parts ship and add them to `PLAN.md`.
 >
-> **Status, 27 November 2026: phase 1 built** (`src/lib/server/mcp.ts`, `src/app/api/mcp+api.ts`), tested locally
-> with the SDK's clients on both protocol generations. Not deployed or listed yet: the owner's steps are in §6.
+> **Status, 27 November 2026: phase 1 built and live** at `https://api-production-174d.up.railway.app/api/mcp`
+> (`src/lib/server/mcp.ts`, `src/app/api/mcp+api.ts`), tested on the live server with the SDK's clients on both
+> protocol generations. Not listed anywhere yet: the owner's steps are in §6, the directories in
+> `store/mcp/DIRECTORIES.md`.
 
 ## 1. The idea
 
@@ -90,9 +92,9 @@ Only after phase 1 shows use (§7). It needs the owner's decision (§8) because 
 
 ## 6. Owner's steps (in order)
 
-- [ ] Deploy (Railway builds this branch's server) and open `{server}/api/mcp` in the MCP Inspector, then add it to
-      your own Claude and ChatGPT as a custom connector (`/ai-assistants` has the steps) and ask the four example
-      prompts.
+- [x] Deployed (27 November 2026); all four tools answered on the live server.
+- [ ] Add it to your own Claude and ChatGPT as a custom connector (`/ai-assistants` has the steps) and ask the four
+      example prompts.
 - [x] Listings use the server's Railway address, `https://api-production-174d.up.railway.app` (decided 27 November 2026). Keep the
       Railway service and its generated domain: every listing points at it. If a custom domain is added one day,
       attach it to the same service so both addresses keep answering (`/api/mcp` included: MCP clients don't follow
