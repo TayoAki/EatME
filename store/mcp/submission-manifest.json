@@ -88,8 +88,14 @@
       "https://api-production-174d.up.railway.app/images/phone-glp1.png"
     ],
     "app_store_screenshots_1320x2868": "store/screenshots/ios-6.9/ (files in the repo, not on the site)",
-    "_missing": "Wide 1280x800 screenshots, which some launch sites and AI-tool directories ask for: make them with the app-store-screenshots skill when a directory needs them.",
-    "app_icon_400": "https://api-production-174d.up.railway.app/images/app-icon-400.png"
+    "app_icon_400": "https://api-production-174d.up.railway.app/images/app-icon-400.png",
+    "screenshots_1280x800": [
+      "store/directory-assets/01-home.png",
+      "store/directory-assets/02-restaurant-page.png",
+      "store/directory-assets/03-blog-post.png",
+      "store/directory-assets/04-ai-assistants.png"
+    ],
+    "thumbnail_240": "store/directory-assets/icon-240.png"
   },
   "agent_and_mcp": {
     "mcp_endpoint": "https://api-production-174d.up.railway.app/api/mcp",
