@@ -18,5 +18,15 @@
     "liveOrPrUrl": "https://glama.ai/mcp/connectors/io.github.TayoAki/weight-class",
     "submittedAt": "2026-11-27",
     "notes": "Claim it on the page (claim ownership), set GLAMA_CLAIM on Railway if it asks for /.well-known/glama.json. /ai-assistants links it (punkpeye's list prioritizes a backlink)."
+  },
+  {
+    "name": "IndexNow (Bing, Copilot, Yandex, Seznam, Naver, Yep)",
+    "url": "https://www.indexnow.org",
+    "submissionUrl": "https://api.indexnow.org/indexnow (npm run site:indexnow -- --all)",
+    "wave": 1,
+    "status": "submitted",
+    "liveOrPrUrl": "https://api-production-174d.up.railway.app/sitemap.xml",
+    "submittedAt": "2026-11-27T20:25:00Z",
+    "notes": "109 URLs, answer 202 Accepted. INDEXNOW_KEY is set on Railway; after a deploy that changes pages, run npm run site:indexnow (changed in the last 7 days)."
   }
 ]

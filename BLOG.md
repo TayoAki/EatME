@@ -138,7 +138,8 @@ The writing method follows the open-source SEO skills in [Illyism/seo-skills](ht
       on "included"; its Generative AI report shows AI impressions.
 - [ ] Bing Webmaster Tools: import the site from Search Console (no second check), or set `BING_SITE_AUTH` on
       Railway to the code in Bing's `BingSiteAuth.xml`. Its AI Performance report shows Copilot citations.
-- [ ] IndexNow: `INDEXNOW_KEY` on Railway, then `npm run site:indexnow -- --all` once.
+- [x] IndexNow: `INDEXNOW_KEY` set on Railway and all 109 pages sent on 27 November 2026 (202 Accepted). After a
+      deploy that changes pages: `INDEXNOW_KEY=… SITE_URL=https://api-production-174d.up.railway.app npm run site:indexnow`.
 - [ ] Google's preferred sources: once indexed, share the "add as a preferred source" link with existing users.
 - [ ] A named author with a short bio page helps (Google "strongly" encourages bylines). Until then posts say "By the
       Weight Class team". Never a made-up person.

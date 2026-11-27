@@ -1089,8 +1089,9 @@ feature was retired on 21 October 2026)
   against the chain's own page on 27 November: Starbucks protein drinks ranked by protein per calorie; 30
   high-protein fast-food meals under 500 calories; high-protein Chick-fil-A orders under 600 calories
 - [x] The site and the listings use the server's Railway address (decided 27 November 2026; no custom domain needed)
+- [x] IndexNow: key on Railway, all 109 pages sent (27 November 2026)
 - [ ] You: Search Console (URL-prefix property, `GOOGLE_SITE_VERIFICATION_FILE`) and Bing Webmaster Tools with the
-  sitemap, and IndexNow (`INDEXNOW_KEY`, `npm run site:indexnow -- --all`) (`BLOG.md` §5)
+  sitemap (`BLOG.md` §5)
 - [ ] You: list the MCP server in Claude's directory and ChatGPT's plugins (the two that reach Free plans), then the
   GitHub lists with the paste-ready text in `store/mcp/DIRECTORIES.md` (`AI-ASSISTANTS.md` §6)
 - [ ] Four weeks after listing: client starts in the `[mcp]` logs and `ai_assistant` answers to "How did you hear
