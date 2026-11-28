@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weight Class submission kit</title>
+<!-- The template for START-HERE.html in the owner's submission kit. build.mjs fills the {{…}} values from
+     store/mcp/submission-manifest.json, the ChatGPT package, data/chains.json and the Perplexity draft. -->
+<style>
+  :root {
+    --ink: #111111;
+    --text: #2c2c2e;
+    --muted: #6e6e73;
+    --canvas: #ffffff;
+    --surface: #f6f6f7;
+    --line: #e5e5ea;
+    --accent: #f2665e;
+    --ok: #1f7a48;
+    --ok-wash: #e8f6ee;
+    --wait: #8a5a00;
+    --wait-wash: #fff4dc;
+    --code: #f0f0f2;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #f5f5f7;
+      --text: #d8d8dc;
+      --muted: #9a9aa0;
+      --canvas: #161617;
+      --surface: #212123;
+      --line: #333336;
+      --accent: #ff8a82;
+      --ok: #6fd39b;
+      --ok-wash: #18301f;
+      --wait: #f0c060;
+      --wait-wash: #33280f;
+      --code: #2a2a2d;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding-block: 32px 80px;
+    padding-inline: 16px;
+    background: var(--canvas);
+    color: var(--text);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 860px; margin: 0 auto; }
+  h1, h2, h3 { color: var(--ink); line-height: 1.2; text-wrap: balance; }
+  h1 { font-size: 40px; letter-spacing: -0.02em; margin: 4px 0 12px; }
+  h2 { font-size: 26px; letter-spacing: -0.01em; margin: 0; }
+  h3 { font-size: 18px; margin: 28px 0 8px; }
+  p { margin: 10px 0; }
+  a { color: var(--ink); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  h2 { overflow-wrap: break-word; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .lede { font-size: 19px; color: var(--text); max-width: 680px; }
+  .box { background: var(--surface); border-radius: 18px; padding: 18px 22px; margin: 20px 0; }
+  .box h3 { margin-top: 4px; }
+  .box ul, .box ol { margin: 8px 0 4px; padding-left: 22px; }
+  li { margin: 5px 0; }
+  .toc ol { columns: 2; column-gap: 32px; padding-left: 22px; }
+  @media (max-width: 640px) { .toc ol { columns: 1; } h1 { font-size: 32px; } }
+  section.step { border-top: 1px solid var(--line); padding-top: 28px; margin-top: 40px; }
+  .step-head { display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .step-head h2 { flex: 1 1 320px; }
+  .num { color: var(--accent); margin-right: 6px; }
+  .done-box { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; color: var(--muted); cursor: pointer; user-select: none; white-space: nowrap; }
+  .done-box input { width: 18px; height: 18px; accent-color: var(--ok); margin: 0; }
+  .done-box:has(input:checked) { background: var(--ok-wash); color: var(--ok); border-color: transparent; }
+  .why { color: var(--muted); }
+  .need { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; margin: 14px 0; }
+  ol.steps { padding-left: 24px; }
+  ol.steps > li { margin: 12px 0; }
+  code, .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; font-size: 0.9em; background: var(--code); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+  .paste-wrap { position: relative; margin: 8px 0 12px; }
+  pre.paste {
+    margin: 0;
+    padding: 14px 92px 14px 16px;
+    background: var(--code);
+    border-radius: 12px;
+    font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13.5px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--ink);
+  }
+  pre.paste.prose { font-family: inherit; font-size: 15px; }
+  button.copy {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--canvas);
+    color: var(--ink);
+    font: 600 13px/1 inherit;
+    cursor: pointer;
+  }
+  button.copy.copied { background: var(--ok-wash); color: var(--ok); border-color: transparent; }
+  .label { font-size: 13px; font-weight: 600; color: var(--muted); margin: 14px 0 2px; }
+  .table-wrap { overflow-x: auto; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  th { font-size: 13px; color: var(--muted); font-weight: 600; }
+  td .paste-wrap { margin: 0; }
+  td:first-child { white-space: nowrap; font-weight: 600; color: var(--ink); }
+  .chip { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .chip.ok { background: var(--ok-wash); color: var(--ok); }
+  .chip.wait { background: var(--wait-wash); color: var(--wait); }
+  .note { font-size: 14px; color: var(--muted); }
+  footer { margin: 56px auto 0; max-width: 860px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Weight Class</div>
+  <h1>Submission kit</h1>
+  <p class="lede">Everything for the listings that need your own accounts: what to open, what to paste and what to send back to Claude. Prepared {{date}}, for the live address <code>{{site}}</code>.</p>
+
+  <div class="box">
+    <h3>How to use this</h3>
+    <ul>
+      <li>Work from the top. Tick <b>Done</b> on each step as you finish it (this browser remembers).</li>
+      <li>Grey boxes are ready to paste: press <b>Copy</b>, then paste into the site.</li>
+      <li>When a site gives you a code or a file name to put on the website, <b>send it to Claude</b> in chat. These are public by design (the site shows them to the checker), not passwords. Never send passwords, two-factor codes or API keys.</li>
+      <li>Tell Claude after each submission, so it goes in the log.</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h3>Rules for every listing</h3>
+    <ul>
+      <li><b>Contact:</b> "Weight Class" and {{m:product.contact_email}} only. No personal name, phone number or address: directories get scraped and resold.</li>
+      <li><b>Same facts everywhere:</b> use <a href="#facts">Facts to paste</a>. Never "best", "#1", "healthy", "accurate" or "verified".</li>
+      <li><b>Competitors</b> go only in "alternative to" fields.</li>
+      <li><b>Hacker News and Product Hunt:</b> write posts and comments yourself; both ban AI-written text. Never ask anyone for votes.</li>
+      <li><b>Nothing paid</b> unless you decide to (step 10).</li>
+    </ul>
+  </div>
+
+  <nav class="box toc">
+    <h3>Steps</h3>
+    <ol>
+      <li><a href="#claude">Claude's directory</a></li>
+      <li><a href="#chatgpt">ChatGPT's plugin directory</a></li>
+      <li><a href="#perplexity">Perplexity</a></li>
+      <li><a href="#glama">Glama: claim the listing</a></li>
+      <li><a href="#punkpeye">GitHub list: punkpeye</a></li>
+      <li><a href="#tensorblock">GitHub list: TensorBlock</a></li>
+      <li><a href="#search">Google and Bing</a></li>
+      <li><a href="#alternatives">AlternativeTo and SaaSHub</a></li>
+      <li><a href="#launch">Launch sites</a></li>
+      <li><a href="#later">Later, and your decisions</a></li>
+    </ol>
+    <p class="note">Also: <a href="#done">already done</a> · <a href="#files">files in this folder</a> · <a href="#send">what to send Claude</a> · <a href="#facts">facts to paste</a></p>
+  </nav>
+
+  <h3 id="done">Already done</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Where</th><th>Status</th><th>Link</th></tr>
+    <tr><td>Official MCP Registry</td><td><span class="chip ok">Live</span></td><td><a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.TayoAki/weight-class">registry entry</a></td></tr>
+    <tr><td>Glama</td><td><span class="chip ok">Listed</span> from the registry; claim it in step 4</td><td><a href="https://glama.ai/mcp/connectors/io.github.TayoAki/weight-class">Glama page</a></td></tr>
+    <tr><td>mcpservers.org</td><td><span class="chip wait">In review</span> submitted 27 November (number 22271), reviewed within 2 weeks; the approval email goes to the support inbox</td><td></td></tr>
+    <tr><td>IndexNow</td><td><span class="chip ok">Sent</span> all 109 pages to Bing, Copilot and others, 27 November</td><td></td></tr>
+    <tr><td>ChatGPT package and video</td><td><span class="chip ok">Ready</span> in this folder</td><td><a href="{{site}}/ai-assistants#see-it-answer">video online</a></td></tr>
+  </table></div>
+
+  <h3 id="files">Files in this folder</h3>
+  <div class="table-wrap"><table>
+    <tr><th>File</th><th>What it's for</th></tr>
+    <tr><td>START-HERE.html</td><td>This guide</td></tr>
+    <tr><td>chatgpt/weight-class-1.0.0.zip</td><td>The ChatGPT plugin package (step 2). Upload it as it is; don't unzip it</td></tr>
+    <tr><td>video/</td><td>The review video, also online at <code>{{site}}/videos/weight-class-review-walkthrough.mp4</code></td></tr>
+    <tr><td>images/icon/</td><td>The app icon at 1024, 400 and 240 px</td></tr>
+    <tr><td>images/app-store/</td><td>The {{appstore_count}} App Store screenshots (1320 × 2868)</td></tr>
+    <tr><td>images/website/</td><td>4 screenshots of the website (1280 × 800)</td></tr>
+    <tr><td>images/social/og.png</td><td>The link preview image (1200 × 630)</td></tr>
+  </table></div>
+
+  <!-- 1 ─────────────────────────────────────────────────────────────────────────────────── -->
+  <section class="step" id="claude">
+    <div class="step-head"><h2><span class="num">1</span>Claude's directory</h2><label class="done-box"><input type="checkbox" data-step="claude">Done</label></div>
+    <p class="why">Lists Weight Class for every Claude plan, Free included, on the web, desktop and phone apps.</p>
+    <p class="need"><b>You need</b> a paid Claude plan: Pro, Max, Ultra, Team or Enterprise (on Team and Enterprise, an Owner submits). The listing belongs to the account you submit from.</p>
+
+    <h3>1a. Test it in Claude first</h3>
+    <p>The portal asks you to confirm you've run every tool. Add the server with this link, choose <b>Add</b>, then try one prompt per tool in a new chat:</p>
+    <div class="paste-wrap"><pre class="paste">https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Weight%20Class&amp;connectorUrl=https%3A%2F%2Fapi-production-174d.up.railway.app%2Fapi%2Fmcp</pre><button type="button" class="copy">Copy</button></div>
+    <div class="paste-wrap"><pre class="paste prose">Which restaurant chains does Weight Class have?
+What are the highest-protein things at Chick-fil-A under 400 calories?
+Find me a grilled chicken sandwich under 500 calories at a fast-food chain.
+How many calories and how much protein are in 170 g of plain nonfat Greek yogurt?
+Use the Weight Class search tool to look up "protein latte", then fetch the first result.</pre><button type="button" class="copy">Copy</button></div>
+    <p class="note">The five prompts call all six tools: list_restaurants, find_restaurant_items, search_restaurant_dishes, lookup_food, then search and fetch.</p>
+
+    <h3>1b. Submit</h3>
+    <p>Open <a href="https://claude.ai/directory/manage">claude.ai/directory/manage</a>, choose <b>Submit new</b>, then <b>MCP connector</b>. The portal has 10 steps:</p>
+    <div class="table-wrap"><table>
+      <tr><th>Portal step</th><th>What to enter</th></tr>
+      <tr><td>1. Connection</td><td>Paste the server's address. Everyone uses the same address: don't choose "Users connect to different URLs".
+        <div class="paste-wrap"><pre class="paste">{{m:agent_and_mcp.mcp_endpoint}}</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>2. Tools</td><td>The six tools appear on their own, all read-only. Nothing to fix.</td></tr>
+      <tr><td>3. Listing</td><td>
+        <div class="label">Server name</div><div class="paste-wrap"><pre class="paste">Weight Class</pre><button type="button" class="copy">Copy</button></div>
+        <div class="label">One-liner (200 characters at most)</div><div class="paste-wrap"><pre class="paste prose" data-max="200">Calories, protein and macros for {{items}} menu items at {{chains}} US restaurant chains, from each chain's own published numbers with the source, plus USDA foods. Read-only, no sign-in.</pre><button type="button" class="copy">Copy</button></div>
+        <div class="label">Description (2,000 characters at most)</div><div class="paste-wrap"><pre class="paste prose" data-max="2000">{{chatgpt_long_description}}</pre><button type="button" class="copy">Copy</button></div>
+        <div class="label">Categories (one to five)</div><p>The closest the portal offers to health and fitness, food, and data or research.</p>
+        <div class="label">Documentation URL</div><div class="paste-wrap"><pre class="paste">{{m:agent_and_mcp.docs_url}}</pre><button type="button" class="copy">Copy</button></div>
+        <div class="label">Privacy policy URL</div><div class="paste-wrap"><pre class="paste">{{m:agent_and_mcp.privacy_url}}</pre><button type="button" class="copy">Copy</button></div>
+        <div class="label">Support contact</div><div class="paste-wrap"><pre class="paste">{{m:product.contact_email}}</pre><button type="button" class="copy">Copy</button></div>
+        <div class="label">Icon</div><p><code>images/icon/app-icon-1024.png</code> (or <code>app-icon-400.png</code> if it asks for a smaller one).</p>
+        <div class="label">URL slug (permanent once published)</div><div class="paste-wrap"><pre class="paste">weight-class</pre><button type="button" class="copy">Copy</button></div>
+      </td></tr>
+      <tr><td>4. Use cases</td><td>
+        <div class="label">Primary use cases</div><div class="paste-wrap"><pre class="paste prose">What to order at a US restaurant chain within a calorie or protein limit, for example "the highest-protein things at Chick-fil-A under 400 calories".
+Which chains have a dish that fits a limit, for example "a grilled chicken sandwich under 500 calories".
+The calories and macros of an everyday food for an amount, for example "170 g of plain nonfat Greek yogurt", from USDA FoodData Central.</pre><button type="button" class="copy">Copy</button></div>
+        <div class="label">What users need before they connect</div><div class="paste-wrap"><pre class="paste prose">Nothing: no account, no sign-in and no paid plan.</pre><button type="button" class="copy">Copy</button></div>
+        <div class="label">Reads or writes</div><p>Reads data only.</p>
+      </td></tr>
+      <tr><td>5. Company</td><td>Your company's name, and the website <code>{{site}}</code>. Primary contact: the email where you want review updates (the support inbox works).</td></tr>
+      <tr><td>6. Authentication</td><td>Users don't sign in: choose the option for no authentication. There's no OAuth client to enter.</td></tr>
+      <tr><td>7. Data handling</td><td>The API is your own (your server and your data set). Personal health data: <b>No</b>. Sponsored content: <b>No</b>.</td></tr>
+      <tr><td>8. Test &amp; launch</td><td>Confirm only once you've done step 1a.</td></tr>
+      <tr><td>9. Compliance</td><td>Read and accept the seven acknowledgments.</td></tr>
+      <tr><td>10. Review and submit</td><td>Check everything and submit.</td></tr>
+    </table></div>
+    <p><b>After you submit:</b> an automatic check lists it as a "Community" connector, and the status shows in the portal. If it gets stuck: <code>mcp-review@anthropic.com</code>.</p>
+  </section>
+
+  <!-- 2 ─────────────────────────────────────────────────────────────────────────────────── -->
+  <section class="step" id="chatgpt">
+    <div class="step-head"><h2><span class="num">2</span>ChatGPT's plugin directory</h2><label class="done-box"><input type="checkbox" data-step="chatgpt">Done</label></div>
+    <p class="why">How ChatGPT Free, Go and Plus users get Weight Class: OpenAI lets only Pro, Business, Enterprise and Edu add a server by its address, and every other plan uses the directory.</p>
+    <p class="need"><b>You need</b> an OpenAI Platform account at platform.openai.com with a project on <b>global</b> data residency (EU-residency projects can't submit), and to be the organization owner or have Apps Management Write.</p>
+    <ol class="steps">
+      <li><b>Verify an identity:</b> <a href="https://platform.openai.com/settings/organization/general">organization settings → General</a>, individual or business verification. The directory shows that name publicly: individual verification shows <b>your own name</b>, business verification shows the business name.</li>
+      <li><a href="https://platform.openai.com/plugins">platform.openai.com/plugins</a> → <b>Upload</b> → <b>With MCP</b> → choose <code>chatgpt/weight-class-1.0.0.zip</code>.</li>
+      <li>Check <b>MCP Server URL</b> and set <b>Authentication</b> to <b>No authentication</b>.
+        <div class="paste-wrap"><pre class="paste">{{m:agent_and_mcp.mcp_endpoint}}</pre><button type="button" class="copy">Copy</button></div></li>
+      <li><b>Domain check:</b> the portal shows a token. Send it to Claude ("ChatGPT challenge token: …"). Claude puts it at <code>{{site}}/.well-known/openai-apps-challenge</code>, live about 3 minutes later. Then choose <b>Connect</b> and let the tool scan run.</li>
+      <li>If the portal asks why the tools' hints are set the way they are:
+        <div class="label">readOnlyHint: true</div><div class="paste-wrap"><pre class="paste prose">Every tool only reads a stored data set of published nutrition numbers; none writes, sends or changes anything.</pre><button type="button" class="copy">Copy</button></div>
+        <div class="label">destructiveHint: false</div><div class="paste-wrap"><pre class="paste prose">Nothing can be deleted, overwritten or sent.</pre><button type="button" class="copy">Copy</button></div>
+        <div class="label">openWorldHint: false</div><div class="paste-wrap"><pre class="paste prose">The tools search a fixed catalog ({{chains}} chains' menus and USDA foods), not the web or arbitrary destinations.</pre><button type="button" class="copy">Copy</button></div></li>
+      <li>The skill scan can take up to 2 hours.</li>
+      <li><b>Metadata &amp; Skills → Review information → Review details:</b> the {{tests_positive}} positive and {{tests_negative}} negative test cases, the video link and the release notes come in from the ZIP. Check them and choose <b>Save details</b>. There's no reviewer login to give: the server has no sign-in.</li>
+      <li>Accept the policy attestations and choose <b>Submit for review</b>. Once it's approved, you choose when to publish.</li>
+    </ol>
+    <h3>If a reviewer asks</h3>
+    <div class="label">Where the data comes from (guideline 3.5(a), scraping)</div>
+    <div class="paste-wrap"><pre class="paste prose">The server never fetches another website when it answers. It serves a stored data set of the nutrition information each chain publishes for its customers, which US chains with 20 or more locations must make available (21 CFR 101.11), and every item links to the chain's own page with the day it was checked. Everyday foods come from USDA FoodData Central, which is public domain.</pre><button type="button" class="copy">Copy</button></div>
+    <div class="label">What the server keeps</div>
+    <div class="paste-wrap"><pre class="paste prose">The server keeps no questions. Its log records the tool used, the number of results and the name the client gives itself; the IP address is held briefly in memory for rate limiting. This is disclosed at {{m:agent_and_mcp.privacy_url}}.</pre><button type="button" class="copy">Copy</button></div>
+    <div class="label">Health</div>
+    <div class="paste-wrap"><pre class="paste prose">The tools return nutrition facts only. There are no medicine, dosing or diet tools, and the listing and the skill say the numbers aren't medical advice.</pre><button type="button" class="copy">Copy</button></div>
+    <p class="note">The video wasn't filmed inside ChatGPT, and says so. OpenAI asks for a walkthrough that demonstrates the test cases and doesn't say where it must be filmed. If a reviewer wants one recorded in ChatGPT, tell Claude.</p>
+  </section>
+
+  <!-- 3 ─────────────────────────────────────────────────────────────────────────────────── -->
+  <section class="step" id="perplexity">
+    <div class="step-head"><h2><span class="num">3</span>Perplexity</h2><label class="done-box"><input type="checkbox" data-step="perplexity">Done</label></div>
+    <p class="why">Perplexity picks its directory's connectors from proposals; a listing isn't guaranteed. Pro, Max and Enterprise users can already add the server themselves.</p>
+    <p>Send this email from the support inbox, changing any wording you like. Or paste the same answers into their form at <a href="https://pplx.ai/connector-form-submission">pplx.ai/connector-form-submission</a> (it needs a Google sign-in).</p>
+    <div class="label">To</div><div class="paste-wrap"><pre class="paste">connectors@perplexity.ai</pre><button type="button" class="copy">Copy</button></div>
+    <div class="label">Subject</div><div class="paste-wrap"><pre class="paste prose">{{pplx_subject}}</pre><button type="button" class="copy">Copy</button></div>
+    <div class="label">Message</div><div class="paste-wrap"><pre class="paste prose">{{pplx_body}}</pre><button type="button" class="copy">Copy</button></div>
+  </section>
+
+  <!-- 4 ─────────────────────────────────────────────────────────────────────────────────── -->
+  <section class="step" id="glama">
+    <div class="step-head"><h2><span class="num">4</span>Glama: claim the listing</h2><label class="done-box"><input type="checkbox" data-step="glama">Done</label></div>
+    <p class="why">Glama copied Weight Class from the official registry. Claiming it lets you manage the listing, and the GitHub list in step 5 checks Glama.</p>
+    <ol class="steps">
+      <li>Open <a href="https://glama.ai/mcp/connectors/io.github.TayoAki/weight-class">glama.ai/mcp/connectors/io.github.TayoAki/weight-class</a> and sign in (a GitHub account works).</li>
+      <li>Use the page's claim option. When it gives you JSON for <code>/.well-known/glama.json</code>, send that JSON to Claude.</li>
+      <li>About 3 minutes later <code>{{site}}/.well-known/glama.json</code> shows it: finish the claim on Glama.</li>
+    </ol>
+    <p class="note">Glama's claim screens can't be seen without an account, so follow the page's own wording.</p>
+  </section>
+
+  <!-- 5 ─────────────────────────────────────────────────────────────────────────────────── -->
+  <section class="step" id="punkpeye">
+    <div class="step-head"><h2><span class="num">5</span>GitHub list: punkpeye/awesome-remote-mcp-servers</h2><label class="done-box"><input type="checkbox" data-step="punkpeye">Done</label></div>
+    <p class="why">A well-known list of remote MCP servers. It takes servers that Glama lists, and Glama lists Weight Class.</p>
+    <p class="need"><b>You need</b> a GitHub account.</p>
+    <ol class="steps">
+      <li>Star <a href="https://github.com/punkpeye/awesome-remote-mcp-servers">github.com/punkpeye/awesome-remote-mcp-servers</a> (its rules require it), then <b>Fork</b>.</li>
+      <li>In your fork, edit <code>README.md</code>. Under <b>🍽️ Food &amp; Dining</b>, add this between "Ullas Opskrifter" and "WRDO" (the list is alphabetical):
+        <div class="paste-wrap"><pre class="paste">- [Weight Class]({{m:agent_and_mcp.docs_url}}) `{{m:agent_and_mcp.mcp_endpoint}}`
+  [![Weight Class MCP connector](https://glama.ai/mcp/connectors/io.github.TayoAki/weight-class/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.TayoAki/weight-class)
+  🔓 - Calories and macros for {{items}} items at {{chains}} US chains from their own published numbers, plus USDA foods.</pre><button type="button" class="copy">Copy</button></div></li>
+      <li>Open a pull request with this title, and write a sentence or two of description yourself: what it does, that it needs no sign-in, and that the AI assistants page links the Glama listing.
+        <div class="paste-wrap"><pre class="paste prose">Add Weight Class (restaurant nutrition)</pre><button type="button" class="copy">Copy</button></div></li>
+    </ol>
+  </section>
+
+  <!-- 6 ─────────────────────────────────────────────────────────────────────────────────── -->
+  <section class="step" id="tensorblock">
+    <div class="step-head"><h2><span class="num">6</span>GitHub list: TensorBlock/awesome-mcp-servers</h2><label class="done-box"><input type="checkbox" data-step="tensorblock">Done</label></div>
+    <p>Open <a href="https://github.com/TensorBlock/awesome-mcp-servers/issues/new/choose">its new-issue page</a>, choose <b>Add MCP server</b>, and fill the form:</p>
+    <div class="table-wrap"><table>
+      <tr><th>Field</th><th>Paste</th></tr>
+      <tr><td>Server name</td><td><div class="paste-wrap"><pre class="paste">{{m:agent_and_mcp.registry_name}}</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>Project URL</td><td><div class="paste-wrap"><pre class="paste">{{m:agent_and_mcp.docs_url}}</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>Best category</td><td><div class="paste-wrap"><pre class="paste prose">Other / not sure (food and nutrition data)</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>What can an agent do?</td><td><div class="paste-wrap"><pre class="paste prose">Look up calories, protein, carbs, fat, fiber, sugars and sodium for {{items}} menu items at {{chains}} US restaurant chains, each from the chain's own published nutrition information with its source page and checked date; filter by calories and protein and sort by protein per calorie; and look up USDA FoodData Central foods per 100 g and per portion.</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>Install or connection</td><td><div class="paste-wrap"><pre class="paste">Remote endpoint: {{m:agent_and_mcp.mcp_endpoint}} (Streamable HTTP, no auth). Claude Code: claude mcp add --transport http weight-class {{m:agent_and_mcp.mcp_endpoint}}</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>Transport</td><td><div class="paste-wrap"><pre class="paste">streamable-http</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>Auth requirements</td><td><div class="paste-wrap"><pre class="paste">no auth</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>Known supported clients</td><td><div class="paste-wrap"><pre class="paste prose">Claude, ChatGPT (custom MCP server), Mistral Vibe, Claude Code, Cursor, VS Code, any Streamable HTTP client</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>License</td><td><div class="paste-wrap"><pre class="paste prose">Proprietary hosted service (no license)</pre><button type="button" class="copy">Copy</button></div></td></tr>
+    </table></div>
+  </section>
+
+  <!-- 7 ─────────────────────────────────────────────────────────────────────────────────── -->
+  <section class="step" id="search">
+    <div class="step-head"><h2><span class="num">7</span>Google Search Console and Bing</h2><label class="done-box"><input type="checkbox" data-step="search">Done</label></div>
+    <p class="why">Shows how the restaurant pages and posts do in search and in AI answers (Google's Generative AI report, Bing's AI Performance).</p>
+    <h3>Google Search Console</h3>
+    <ol class="steps">
+      <li><a href="https://search.google.com/search-console">search.google.com/search-console</a> → <b>Add property</b> → <b>URL prefix</b>, with this address:
+        <div class="paste-wrap"><pre class="paste">{{site}}/</pre><button type="button" class="copy">Copy</button></div></li>
+      <li>Choose the <b>HTML file</b> check. Google shows a file name like <code>google1a2b3c4d5e6f.html</code>: send only that name to Claude.</li>
+      <li>About 3 minutes later, choose <b>Verify</b>.</li>
+      <li><b>Sitemaps</b> → enter <code>sitemap.xml</code> → <b>Submit</b>. If Search Console shows a "Search generative AI" setting, leave it on "included".</li>
+    </ol>
+    <h3>Bing Webmaster Tools</h3>
+    <ol class="steps">
+      <li><a href="https://www.bing.com/webmasters">bing.com/webmasters</a> → sign in → <b>Import from Google Search Console</b>. No second check is needed.</li>
+      <li>Only if you don't import: choose the XML file check and send Claude the code inside <code>BingSiteAuth.xml</code>.</li>
+    </ol>
+  </section>
+
+  <!-- 8 ─────────────────────────────────────────────────────────────────────────────────── -->
+  <section class="step" id="alternatives">
+    <div class="step-head"><h2><span class="num">8</span>AlternativeTo and SaaSHub</h2><label class="done-box"><input type="checkbox" data-step="alternatives">Done</label></div>
+    <p class="why">These pages answer searches like "MyFitnessPal alternatives", which ChatGPT and Perplexity cite.</p>
+    <h3>AlternativeTo</h3>
+    <p>Make an account at <a href="https://alternativeto.net">alternativeto.net</a> and confirm its email, then open your user menu → <b>Suggest new application</b>.</p>
+    <div class="label">Name</div><div class="paste-wrap"><pre class="paste">Weight Class</pre><button type="button" class="copy">Copy</button></div>
+    <div class="label">Description (no links: the site doesn't allow them)</div>
+    <div class="paste-wrap"><pre class="paste prose">Weight Class is an iPhone calorie counter built around a GLP-1 mode ({{glp1_feature}}), restaurant dishes from {{chains}} US chains with each chain's own numbers and source, and logging by photo, description or barcode. Foods come from USDA FoodData Central and packaged products from their labels. It also tracks weight, body measurements and progress photos, and works with Apple Health. {{pricing_sentence}}</pre><button type="button" class="copy">Copy</button></div>
+    <div class="label">Alternative to</div><div class="paste-wrap"><pre class="paste prose">{{alternative_to}}</pre><button type="button" class="copy">Copy</button></div>
+    <div class="label">Links</div>
+    <div class="paste-wrap"><pre class="paste">{{site}}</pre><button type="button" class="copy">Copy</button></div>
+    <div class="paste-wrap"><pre class="paste">{{m:product.app_store_url}}</pre><button type="button" class="copy">Copy</button></div>
+    <p>Platform: iPhone. Pricing: Freemium. Screenshots: <code>images/app-store/</code>. Skip the developer claim: it needs an email at the site's own domain, and railway.app isn't one.</p>
+    <h3>SaaSHub</h3>
+    <p>Sign in at <a href="https://www.saashub.com">saashub.com</a> and submit a product with the same name, description and links. List the same competitors (without them a product goes to the bottom of the queue). If it offers an HTML snippet to confirm the listing, send it to Claude to add to the home page: that moves it up.</p>
+  </section>
+
+  <!-- 9 ─────────────────────────────────────────────────────────────────────────────────── -->
+  <section class="step" id="launch">
+    <div class="step-head"><h2><span class="num">9</span>Launch sites</h2><label class="done-box"><input type="checkbox" data-step="launch">Done</label></div>
+    <h3>Product Hunt (the app, on a day you plan)</h3>
+    <p>Your account must be at least a week old. You can paste these into the product form:</p>
+    <div class="label">Tagline</div><div class="paste-wrap"><pre class="paste prose">{{m:copy.tagline_60c}}</pre><button type="button" class="copy">Copy</button></div>
+    <div class="label">Description</div><div class="paste-wrap"><pre class="paste prose">{{m:copy.description_160c}}</pre><button type="button" class="copy">Copy</button></div>
+    <p>Thumbnail: <code>images/icon/app-icon-240.png</code>. Gallery: <code>images/app-store/</code> and <code>images/website/</code>. Link: the App Store. <b>Write the maker comment yourself</b> (Product Hunt's rule is "No LLMs"), and don't ask anyone for upvotes.</p>
+    <h3>Show HN (the MCP server, not the app)</h3>
+    <p>Hacker News wants things people can try without signing up, so post the AI assistants page: <code>{{site}}/ai-assistants</code>. <b>Write the title ("Show HN: …") and the text yourself</b>: HN bans generated and AI-edited text. Facts you can draw on: {{chains}} US chains and {{items}} items, each with its source page and the day it was checked; USDA foods; six read-only tools; no sign-in; it works in Claude, ChatGPT (Pro and Business), Perplexity Pro, Mistral Vibe, Grok, Cursor and VS Code.</p>
+    <h3>Future Tools</h3>
+    <p><a href="https://www.futuretools.io/submit-a-tool">futuretools.io/submit-a-tool</a> (free, reviewed by hand): the name, <code>{{site}}</code>, the description above and "Freemium".</p>
+    <h3>The Rundown Supertools</h3>
+    <p>Free, by email:</p>
+    <div class="label">To</div><div class="paste-wrap"><pre class="paste">support@therundown.ai</pre><button type="button" class="copy">Copy</button></div>
+    <div class="label">Subject</div><div class="paste-wrap"><pre class="paste prose">Tool submission: Weight Class</pre><button type="button" class="copy">Copy</button></div>
+    <div class="label">Message</div><div class="paste-wrap"><pre class="paste prose">Hello,
+
+We'd like to submit Weight Class for Supertools.
+
+{{m:copy.description_160c}}
+
+Website: {{site}}
+App Store: {{m:product.app_store_url}}
+Pricing: {{pricing_sentence}}
+Contact: {{m:product.contact_email}}
+
+Thank you,
+Weight Class</pre><button type="button" class="copy">Copy</button></div>
+  </section>
+
+  <!-- 10 ────────────────────────────────────────────────────────────────────────────────── -->
+  <section class="step" id="later">
+    <div class="step-head"><h2><span class="num">10</span>Later, and your decisions</h2><label class="done-box"><input type="checkbox" data-step="later">Done</label></div>
+    <ul>
+      <li><b>Apple featuring nomination:</b> App Store Connect → Featuring Nominations, at least two weeks before the next release (up to three months ahead). Tell that version's story: What to order, Flamie or GLP-1 mode.</li>
+      <li><b>Paid listings:</b> none bought. If you buy one, the recommendation is There's An AI For That ($49). The others: TopAI.tools $47, PeerPush $45, mcpservers.org's 24-hour review $39, mcp.so $39, MCP Market $29, Uneed $19.99, Toolify $99.</li>
+      <li><b>Phase 2</b> (signed-in tools inside assistants, such as today's calories left or logging a dish): decide after four weeks of listings, from the server's usage and the "How did you hear about Weight Class?" answers.</li>
+      <li><b>Two reviews only a person can do:</b> a check of the restaurant numbers (the methods page says a person's review is still to come), and the Privacy Policy's "Weight Class in AI assistants" section.</li>
+    </ul>
+  </section>
+
+  <!-- Send to Claude ─────────────────────────────────────────────────────────────────────── -->
+  <section class="step" id="send">
+    <h2>What to send Claude</h2>
+    <p>Each one goes on the website so the site can check you own it. They're public by design.</p>
+    <div class="table-wrap"><table>
+      <tr><th>From</th><th>What to send</th><th>Where it appears</th></tr>
+      <tr><td>ChatGPT (step 2)</td><td>The domain token</td><td><code>/.well-known/openai-apps-challenge</code></td></tr>
+      <tr><td>Glama (step 4)</td><td>The claim JSON</td><td><code>/.well-known/glama.json</code></td></tr>
+      <tr><td>Google (step 7)</td><td>The file name, <code>google….html</code></td><td><code>/google….html</code></td></tr>
+      <tr><td>Bing (step 7)</td><td>Only without the import: the code in BingSiteAuth.xml</td><td><code>/BingSiteAuth.xml</code></td></tr>
+      <tr><td>SaaSHub (step 8)</td><td>Optional: its HTML snippet</td><td>The home page</td></tr>
+    </table></div>
+    <p class="note"><b>Please send them to Claude rather than adding them in Railway's dashboard.</b> Railway is holding four older changes, staged on 22 October (<code>BETTER_AUTH_SECRET</code>, <code>OPENROUTER_API_KEY</code>, <code>REVENUECAT_SECRET_KEY</code>, <code>REVENUECAT_WEBHOOK_SECRET</code>), and the dashboard's Deploy button would put them live along with yours. Claude adds each code on its own and leaves those untouched. Ask Claude to go through the staged changes with you before you deploy anything from the dashboard.</p>
+  </section>
+
+  <!-- Facts ──────────────────────────────────────────────────────────────────────────────── -->
+  <section class="step" id="facts">
+    <h2>Facts to paste</h2>
+    <p>The same facts for every form. Prices are the US App Store's.</p>
+    <div class="table-wrap"><table>
+      <tr><th>What</th><th>Paste</th></tr>
+      <tr><td>Name</td><td><div class="paste-wrap"><pre class="paste">Weight Class</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>App Store name</td><td><div class="paste-wrap"><pre class="paste">{{m:product.app_name_on_store}}</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>Website</td><td><div class="paste-wrap"><pre class="paste">{{site}}</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>App Store</td><td><div class="paste-wrap"><pre class="paste">{{m:product.app_store_url}}</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>AI assistants page</td><td><div class="paste-wrap"><pre class="paste">{{m:agent_and_mcp.docs_url}}</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>MCP server</td><td><div class="paste-wrap"><pre class="paste">{{m:agent_and_mcp.mcp_endpoint}}</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>Registry name</td><td><div class="paste-wrap"><pre class="paste">{{m:agent_and_mcp.registry_name}}</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>Support</td><td><div class="paste-wrap"><pre class="paste">{{m:product.contact_email}}</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>Privacy Policy</td><td><div class="paste-wrap"><pre class="paste">{{m:product.privacy_url}}</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>Terms</td><td><div class="paste-wrap"><pre class="paste">{{m:product.terms_url}}</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>Tagline, short</td><td><div class="paste-wrap"><pre class="paste prose">{{m:copy.tagline_40c}}</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>Tagline</td><td><div class="paste-wrap"><pre class="paste prose">{{m:copy.tagline_60c}}</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>Description, short</td><td><div class="paste-wrap"><pre class="paste prose">{{m:copy.description_160c}}</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>Description, long</td><td><div class="paste-wrap"><pre class="paste prose">{{m:copy.description_500c}}</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>Key features</td><td><div class="paste-wrap"><pre class="paste prose">{{key_features}}</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>MCP server, one line</td><td><div class="paste-wrap"><pre class="paste prose">{{m:copy.mcp_description_100c}}</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>MCP server, short</td><td><div class="paste-wrap"><pre class="paste prose">{{m:copy.mcp_description_300c}}</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>MCP server, long</td><td><div class="paste-wrap"><pre class="paste prose">{{m:copy.mcp_description_500c}}</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>Example questions</td><td><div class="paste-wrap"><pre class="paste prose">{{example_prompts}}</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>Category</td><td>{{m:taxonomy.app_category}} (second: {{m:taxonomy.app_secondary_category}})</td></tr>
+      <tr><td>Tags</td><td><div class="paste-wrap"><pre class="paste prose">{{tags}}</pre><button type="button" class="copy">Copy</button></div></td></tr>
+      <tr><td>Pricing</td><td>{{pricing_sentence}}</td></tr>
+    </table></div>
+  </section>
+</main>
+<footer>Built {{date}} from the EatME repository (<code>store/owner-kit/</code>). Questions: ask Claude.</footer>
+
+<script>
+  // Copy buttons: the clipboard where the browser allows it, otherwise select the text for Cmd/Ctrl+C.
+  for (const button of document.querySelectorAll('button.copy')) {
+    button.addEventListener('click', async () => {
+      const pre = button.parentElement.querySelector('pre');
+      const text = pre.textContent;
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(pre);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        try { copied = document.execCommand('copy'); } catch { copied = false; }
+      }
+      button.textContent = copied ? 'Copied' : 'Selected';
+      button.classList.add('copied');
+      setTimeout(() => { button.textContent = 'Copy'; button.classList.remove('copied'); }, 1600);
+    });
+  }
+  // Done boxes, remembered in this browser where it allows it.
+  for (const box of document.querySelectorAll('input[data-step]')) {
+    const key = `weight-class-kit:${box.dataset.step}`;
+    try { box.checked = localStorage.getItem(key) === '1'; } catch {}
+    box.addEventListener('change', () => { try { localStorage.setItem(key, box.checked ? '1' : '0'); } catch {} });
+  }
+</script>
+</body>
+</html>

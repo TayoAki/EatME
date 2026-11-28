@@ -133,11 +133,12 @@ The writing method follows the open-source SEO skills in [Illyism/seo-skills](ht
       the sitemap and the listings use it, and `SITE_URL` stays unset. A custom domain later would be attached to
       the same Railway service, with `SITE_URL` set to it.
 - [ ] Google Search Console: add a **URL-prefix** property for the Railway address (a railway.app address can't be
-      verified by DNS), choose the HTML-file method, and set `GOOGLE_SITE_VERIFICATION_FILE` on Railway to the file's
-      name (`google….html`): the server serves it. Submit `/sitemap.xml` and keep the "Search generative AI" setting
+      verified by DNS), choose the HTML-file method, and send Claude the file's name (`google….html`): it sets
+      `GOOGLE_SITE_VERIFICATION_FILE` on Railway and the server serves the file. (Not from Railway's dashboard while
+      the 22 October secret changes are staged there: its Deploy would apply them too.) Submit `/sitemap.xml` and keep the "Search generative AI" setting
       on "included"; its Generative AI report shows AI impressions.
-- [ ] Bing Webmaster Tools: import the site from Search Console (no second check), or set `BING_SITE_AUTH` on
-      Railway to the code in Bing's `BingSiteAuth.xml`. Its AI Performance report shows Copilot citations.
+- [ ] Bing Webmaster Tools: import the site from Search Console (no second check), or send Claude the code in
+      Bing's `BingSiteAuth.xml` (it sets `BING_SITE_AUTH`). Its AI Performance report shows Copilot citations.
 - [x] IndexNow: `INDEXNOW_KEY` set on Railway and all 109 pages sent on 27 November 2026 (202 Accepted). After a
       deploy that changes pages: `INDEXNOW_KEY=… SITE_URL=https://api-production-174d.up.railway.app npm run site:indexnow`.
 - [ ] Google's preferred sources: once indexed, share the "add as a preferred source" link with existing users.

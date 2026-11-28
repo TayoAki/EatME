@@ -10,8 +10,9 @@
 
 1. ~~**Official MCP Registry**~~: **published 27 Nov 2026** as `io.github.TayoAki/weight-class` 1.0.0 by
    `.github/workflows/mcp-registry.yml` (GitHub OIDC; bump `version` in `server.json` to publish a change). Glama
-   picks it up within the hour; set `GLAMA_CLAIM` to claim it, then send the pull request to punkpeye's remote list
-   (it needs the Glama listing; text below in [Ready to paste](#ready-to-paste)).
+   picks it up within the hour; to claim it, send Claude the JSON Glama shows (it sets `GLAMA_CLAIM`), then send the
+   pull request to punkpeye's remote list (it needs the Glama listing; text below in [Ready to paste](#ready-to-paste)).
+   The owner's step-by-step for every listing, with the files and paste-ready texts: `node store/owner-kit/build.mjs`.
 2. **Claude's directory** (from any paid Claude plan).
 3. **ChatGPT's plugin directory**: the package is built (`store/chatgpt-plugin/weight-class-1.0.0.zip`, with the
    five and three test cases checked on the server, and the review video at `/videos/weight-class-review-walkthrough.mp4`);

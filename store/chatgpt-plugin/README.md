@@ -41,8 +41,9 @@ the ZIP layout (no `__MACOSX`, dotfiles or symlinks), and each positive test cas
 1. platform.openai.com/plugins → **Upload** → **With MCP** → choose `weight-class-1.0.0.zip`.
 2. Check **MCP Server URL** (`https://api-production-174d.up.railway.app/api/mcp`) and **Authentication: No
    authentication**.
-3. **Domain verification:** the portal shows a token. Send it to Claude (or set it yourself on Railway as
-   `OPENAI_APPS_CHALLENGE`, service `api`); the server then answers
+3. **Domain verification:** the portal shows a token. Send it to Claude, which sets `OPENAI_APPS_CHALLENGE` on the
+   `api` service (not from Railway's dashboard: its Deploy would also apply the secret changes staged on 22 October);
+   the server then answers
    `https://api-production-174d.up.railway.app/.well-known/openai-apps-challenge` with exactly that token as plain
    text. Choose **Connect** once it's live, then let the tool scan run.
 4. **Tool hints:** all six tools declare `readOnlyHint: true`, `destructiveHint: false`, `openWorldHint: false`. If the

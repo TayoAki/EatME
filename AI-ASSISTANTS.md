@@ -142,8 +142,10 @@ Only after phase 1 shows use (§7). It needs the owner's decision (§8) because 
 - [ ] **ChatGPT:** the package is built: `store/chatgpt-plugin/weight-class-1.0.0.zip`, with the listing, the skill,
       the icons and the 5 positive and 3 negative test cases (run against the server). `store/chatgpt-plugin/README.md`
       has the steps: a verified identity matching UGC Mediakits, upload at platform.openai.com/plugins, the challenge
-      token (send it to Claude, or set `OPENAI_APPS_CHALLENGE` on Railway; served at
-      `/.well-known/openai-apps-challenge`), submit. The review video is made and in the package
+      token (send it to Claude, which sets `OPENAI_APPS_CHALLENGE` on Railway; served at
+      `/.well-known/openai-apps-challenge`), submit. Not from Railway's dashboard: its Deploy would also apply the
+      secret changes staged there on 22 October. The owner's step-by-step for every listing is the kit built by
+      `node store/owner-kit/build.mjs`. The review video is made and in the package
       (`/videos/weight-class-review-walkthrough.mp4`, filmed by `store/chatgpt-plugin/demo/record.cjs`).
 - [ ] **Perplexity:** send the proposal in `store/mcp/perplexity-connector-email.md` to connectors@perplexity.ai from
       the support inbox (their form needs a Google sign-in).

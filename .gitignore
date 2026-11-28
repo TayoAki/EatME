@@ -58,3 +58,6 @@ reports/
 
 # USDA Purchase to Plate download for npm run prices:build (only the built prices are kept)
 data/food-prices/.cache/
+
+# The owner's submission kit, built by store/owner-kit/build.mjs
+store/owner-kit/dist/
