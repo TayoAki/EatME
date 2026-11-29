@@ -35,6 +35,12 @@ Each search returned its 30 most-liked videos of the last three months: 296 resu
 - **Views don't equal sales.** A joke video for one calorie app got 1.1M views and no comment about the app; a
   calorie app video full of "how does it know" and "scam" comments reached 2.9M. The playbook says the same: a
   5,000-view video about the product can beat a 1M-view one that isn't.
+- **A menu app already pays creators for chain orders.** Four more searches the same day, for the first Noise
+  playbook ("my chick fil a order high protein", "high protein starbucks order", "chipotle order high protein",
+  "high protein fast food order"), returned 110 videos. 24 of them (22%) promoted MenuFit, from 17 accounts, with a
+  discount code in the caption of 17 and a median of 84,656 views. Viewers of pillar 1 (`MARKETING.md` §4) have
+  seen app-backed orders before, so the chain's own number with its source is what sets Weight Class apart.
+  Reference videos for our creators come from unpaid posts only.
 
 ## 2. What the audience says (comments under the winners)
 
