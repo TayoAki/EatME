@@ -117,6 +117,31 @@ Numbers in a script come from the restaurant pages or the blog's tables, which c
 - Claude drafts each week's brief from a fresh scan of what's winning (the `slideshow-content` and `campaign-brief`
   skills) and checks it with `tiktok-ftc-check` before it goes out.
 
+### Running it through Noise
+
+Noise (getnoise.com) is a creator marketplace: a brand publishes playbooks (instructions and reference videos), many
+creators post, and the brand pays per 1,000 views with nothing upfront (Noise's docs, read 29 November 2026). Its MCP
+server, `https://reporting.getnoise.com/mcp`, lets Claude read the brand's reporting and manage its campaigns.
+
+- **How it fits:** Noise is the many-creators model ("many creators beat a few" is its own line); the playbook above
+  is a few briefed creators. Use Noise to test hooks and formats across many creators on a capped budget, then hire
+  the creators whose posts sell (what-app comments, installs) directly, on the terms above.
+- **Playbooks are our briefs.** Each one carries §6's rules in its instructions (label every paid post, no weight-loss
+  results, GLP-1 posts about food only, 18 and over, the banned words, what's free and what's Premium) and reference
+  videos from the latest scan. Slideshow playbooks stay TikTok-only.
+- **Its reporting fills §9:** `get_daily_report` (spend, views, unique creators, posts, CPM, estimated installs),
+  `list_posts` (each post: the hit rate and Spark candidates), `list_ads` (paid placements) and
+  `explain_noise_effectiveness` (installs, App Store search, Apple Search Ads, countries). Noise's installs are an
+  estimate: RevenueCat trials and the "How did you hear about Weight Class?" answers stay the proof.
+- **Paying per view rewards views, not sales:** judge each playbook on installs and trial starts per 1,000 views, and
+  stop one whose views grow without them.
+- **Changes cost money:** Claude runs each write tool's `preview_` twin first, and applies a change (a campaign, a
+  budget, a rate, publishing a playbook) only after the owner says yes in chat. Phase 1's cap stays $2,000 to $4,000
+  a month, the same as two fixed creators.
+- **Connecting:** add a custom connector at claude.ai/customize/connectors with the server address, sign in with the
+  email of the Noise portal (or the one you want for a new account), then start a new Claude session: connectors
+  load when a session starts. With no account yet, ask it "Help me get started on Noise."
+
 ## 6. Rules every post follows
 
 - **Label every paid post** that shows or mentions Weight Class, even when the name isn't said: TikTok's content
@@ -245,10 +270,13 @@ The "do" column is the measure: a number crossing its line triggers it.
   (formats go stale in about two months).
 - **The tracker, one row per video:** date, creator, platform, link, pillar, format, hook, branded or warm-up, views
   at 24 hours, 7 days and 14 days, likes, comments, shares, saves, "what app" comments, sparked, ad spend, trial starts
-  attributed, bonus earned, label checked. Claude can pull each creator's numbers with ScrapeCreators every week.
+  attributed, bonus earned, label checked. Claude can pull each creator's numbers with ScrapeCreators every week, or
+  read them from Noise's reporting for creators posting through Noise.
 
 ## 12. Setup checklist
 
+- [ ] Owner: connect Noise in claude.ai (§5, "Running it through Noise"), then start a new session; Claude reads the
+      reporting first and changes nothing without a yes.
 - [ ] Owner: a TikTok for Business account and Ads Manager.
 - [ ] Owner and Claude: send trial starts to TikTok. First check whether RevenueCat can send them directly; otherwise
       add an attribution SDK (AppsFlyer in the playbook). Either way it's an app change, and the App Privacy answers
