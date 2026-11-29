@@ -23,7 +23,7 @@ import { z } from 'zod';
 import { db } from '@/db';
 import { accounts, meals, users, waterLogs, weightLogs } from '@/db/schema';
 import { deleteUserData } from '@/lib/server/account';
-import { isValidTimeZone } from '@/lib/server/time-zone';
+import { usableTimeZone } from '@/lib/server/time-zone';
 import { formulaPlan } from '@/shared/nutrition';
 import { onboardingAnswersSchema } from '@/shared/onboarding';
 
@@ -61,10 +61,11 @@ const newId = () => generateRandomString(32, 'a-z', 'A-Z', '0-9');
 
 async function main() {
   const email = z.email().safeParse(arg('email')?.trim().toLowerCase());
-  const timeZone = arg('time-zone') ?? 'America/Los_Angeles';
+  // In a spelling Postgres's day queries accept too ("Asia/Calcutta" is saved as "Asia/Kolkata").
+  const timeZone = (await usableTimeZone(arg('time-zone') ?? 'America/Los_Angeles')) ?? '';
   const days = Number(arg('days') ?? 14);
   const name = arg('name') ?? 'Alex';
-  if (!email.success || !isValidTimeZone(timeZone) || !Number.isInteger(days) || days < 1 || days > 60) {
+  if (!email.success || !timeZone || !Number.isInteger(days) || days < 1 || days > 60) {
     console.error('Usage: npm run demo:account -- --email review@yourdomain.com [--replace] [--time-zone America/Los_Angeles] [--days 14]');
     process.exit(1);
   }

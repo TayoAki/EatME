@@ -6,7 +6,7 @@ import { aiConsentValues } from '@/lib/server/ai-consent';
 import { requireUserId } from '@/lib/server/auth';
 import { toProfile } from '@/lib/server/dto';
 import { handle, HttpError, readJson } from '@/lib/server/http';
-import { isValidTimeZone } from '@/lib/server/time-zone';
+import { usableTimeZone } from '@/lib/server/time-zone';
 import { formulaPlan, minimumCalories } from '@/shared/nutrition';
 import { saveOnboardingSchema } from '@/shared/onboarding';
 
@@ -18,6 +18,9 @@ export const POST = handle(async (request) => {
   );
   // The plan comes from the app: never store one below the safety floor.
   const plan = sentPlan.calories >= minimumCalories(answers.gender) ? sentPlan : formulaPlan(answers);
+  // A zone the day queries can't use would break the account from its first screen: UTC instead.
+  const zone = (await usableTimeZone(timezone)) ?? 'UTC';
+  if (zone !== timezone) console.warn(`[time zone] onboarding: "${timezone}" saved as "${zone}"`);
 
   const [row] = await db
     .update(users)
@@ -32,7 +35,7 @@ export const POST = handle(async (request) => {
       weeklyGoalKg: answers.goal === 'maintain' ? 0 : answers.weeklyGoalKg,
       diet: answers.diet,
       unitSystem: answers.unitSystem,
-      timezone: isValidTimeZone(timezone) ? timezone : 'UTC',
+      timezone: zone,
       dailyCalories: plan.calories,
       dailyProteinG: plan.proteinG,
       dailyCarbsG: plan.carbsG,

@@ -8,7 +8,7 @@ import { requireUserId } from '@/lib/server/auth';
 import { toProfile } from '@/lib/server/dto';
 import { handle, HttpError, readJson } from '@/lib/server/http';
 import { localDate } from '@/lib/server/streak';
-import { isValidTimeZone } from '@/lib/server/time-zone';
+import { repairTimeZone, usableTimeZone } from '@/lib/server/time-zone';
 import { ensureStartingWeight, logWeight } from '@/lib/server/weights';
 import { minimumCalories, type MacroTargets } from '@/shared/nutrition';
 import { lowestGoalWeightKg, lowGoalMessage } from '@/shared/onboarding';
@@ -55,6 +55,8 @@ function targetChanges(user: User, body: UpdateProfileBody) {
 export const GET = handle(async (request) => {
   const userId = await requireUserId(request);
   const user = await db.query.users.findFirst({ where: eq(users.id, userId) });
+  // The app loads this first on every launch: a stored zone Postgres can't use is fixed here.
+  if (user) user.timezone = await repairTimeZone(userId, user.timezone);
   return Response.json({ user: user ? toProfile(user) : null });
 });
 
@@ -62,7 +64,12 @@ export const GET = handle(async (request) => {
 export const PATCH = handle(async (request) => {
   const userId = await requireUserId(request);
   const body = updateProfileSchema.parse(await readJson(request));
-  if (body.timezone && !isValidTimeZone(body.timezone)) throw new HttpError(400, 'Unknown time zone');
+  if (body.timezone !== undefined) {
+    // The device's name for its zone, stored in a spelling Postgres's day queries accept too.
+    const zone = await usableTimeZone(body.timezone);
+    if (!zone) throw new HttpError(400, 'Unknown time zone');
+    body.timezone = zone;
+  }
   if (Object.keys(body).length === 0) throw new HttpError(400, 'Nothing to update');
 
   const user = await db.query.users.findFirst({ where: eq(users.id, userId) });

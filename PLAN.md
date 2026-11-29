@@ -383,7 +383,13 @@ per supplement and local `date` (unique), with the dose's `nutrients` as they we
 (`logged_at`, `symptoms[]`, `severity` 1–3, `note`), both cascade-deleted.
 
 The device time zone is stored per user and used for day boundaries and streaks. Entries
-added to an earlier day are stored at local noon of that day.
+added to an earlier day are stored at local noon of that day. The stored name must be one Postgres's
+`at time zone` accepts as well as Node's Intl (`usableTimeZone` in `src/lib/server/time-zone.ts`): Node
+prefers old aliases ("Asia/Calcutta", "Europe/Kiev") that Postgres on Debian and Ubuntu doesn't know, and one
+stored alias failed every day query for its account (error 22023, 16 November 2026). Onboarding and
+`PATCH /api/me` save Postgres's name for the same zone ("Asia/Kolkata"), or for a zone newer than Postgres's
+copy of the database one with the same offsets; `GET /api/me`, which the app loads on every launch, repairs a
+stored name Postgres can't use.
 
 ## 6. Backend
 
