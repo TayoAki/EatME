@@ -134,7 +134,8 @@ server, `https://reporting.getnoise.com/mcp`, lets Claude read the brand's repor
   `explain_noise_effectiveness` (installs, App Store search, Apple Search Ads, countries). Noise's installs are an
   estimate: RevenueCat trials and the "How did you hear about Weight Class?" answers stay the proof.
 - **Paying per view rewards views, not sales:** judge each playbook on installs and trial starts per 1,000 views, and
-  stop one whose views grow without them.
+  stop one whose views grow without them. Under 1 install per 1,000 views after 300,000 views (about 11 days at $50 a
+  day), a playbook can't pay even if 6% of installs pay (§10): stop it or rewrite it.
 - **Changes cost money:** Claude runs each write tool's `preview_` twin first, and applies a change (a campaign, a
   budget, a rate, publishing a playbook) only after the owner says yes in chat. Phase 1's cap stays $2,000 to $4,000
   a month, the same as two fixed creators.
@@ -251,14 +252,27 @@ The "do" column is the measure: a number crossing its line triggers it.
 
 ## 10. Unit economics
 
-- **First-year net revenue per subscriber:** yearly $39.99 is about $34 after Apple's 15% (the Small Business
-  Program) or $28 after 30%; monthly $7.99 is about $6.79 a month after 15%.
-- **Break-even cost per trial start** = trial-to-paid rate × first-year net revenue per subscriber. With a placeholder
-  40% and the yearly plan: 0.40 × $34 = $13.60. Aim for about $9, two-thirds of it.
-- **Break-even cost per install** = install-to-trial rate × break-even cost per trial start. With a placeholder 25%:
-  0.25 × $13.60 = $3.40.
-- The 40% and 25% are placeholders: replace them with the first RevenueCat cohort (trial-to-paid lands 31 days after
-  the trial starts) and the first month's installs.
+Worked out 29 November 2026 from the app's own costs and RevenueCat's State of Subscription Apps medians for Health &
+Fitness. Replace the rates with the first cohort's in RevenueCat (trial to paid lands 31 days after a trial starts).
+
+- **A paying subscriber's first year**, after Apple's 15% (the Small Business Program; the account holder has to
+  enroll, and it's 30% without it) and the cost of serving them (AI about $0.0015 to $0.003 a scan, hosting, and
+  RevenueCat's 1% once revenue passes $2,500 a month):
+  - yearly $39.99: about **$30**, paid when the trial ends;
+  - monthly $7.99: about $6.40 a month, so **about $26** if a subscriber stays 4 months;
+  - with 68% on yearly, the category's mix: **about $29**.
+  A second year adds about $6, because 31% of yearly subscribers renew (all categories).
+- **Rates (Health & Fitness medians):** trial to paid is 39.9% (2025 report). Install to paid within 35 days is 3.5%
+  on iPhone (2026 report), so install to trial is about 8.8%. This plan's first guess, 25%, was three times that.
+- **Break-even costs:**
+  - per paying subscriber about $29;
+  - per trial start 0.399 × $29 = **$11.50** (aim for $7.50, two-thirds of it);
+  - per install 0.035 × $29 = **$1.00** (aim for $0.65).
+- **Noise at $50 a day:** its own estimate is 551,363 views a month for $1,500, which is $2.72 per 1,000 views.
+  Breaking even takes **2.7 installs per 1,000 views** at the median conversion (2.2 counting the second year, 1.6 if
+  6% of installs pay). That's 1,490 installs, 131 trial starts and 52 paying subscribers a month.
+- **Cash:** the trial is a month and Apple pays out monthly, so the money from a month's spend arrives about two
+  months later.
 
 ## 11. Review rhythm
 
