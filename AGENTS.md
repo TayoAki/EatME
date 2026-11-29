@@ -18,7 +18,7 @@ specified in `BUDGET-PLANS.md`. The livelier onboarding (v2.8: motion, "Your pat
 before?", "How did you hear about Weight Class?"), the Premium offer after sign-up with its trial reminder, and the
 rating prompt are in `PLAN.md` (§3 and the honest-paywall rules); the study behind them in `research/onboarding-study.md`. Weight Class in AI assistants (v2.9: the public, read-only MCP server at `/api/mcp`) is specified in `AI-ASSISTANTS.md`, and the
 blog and restaurant pages (v2.9: `/blog`, `/restaurants`, the sitemap, robots.txt and llms.txt) in `BLOG.md`; the research behind
-both is `research/ai-assistants-and-search.md`. Tool descriptions and output never steer the assistant or promote the app or Premium.
+both is `research/ai-assistants-and-search.md`. Tool descriptions and output never steer the assistant or promote the app or Premium. Marketing (creator videos on TikTok and Instagram, Spark Ads, budgets, and the metrics with the rule each one triggers) is in `MARKETING.md`, from the scan in `research/creator-market-scan.md`.
 
 ## Workflow
 
