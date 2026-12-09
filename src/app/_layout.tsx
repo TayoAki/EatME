@@ -13,8 +13,9 @@ import { FinishOnboarding } from '@/components/finish-onboarding';
 import { ErrorScreen, LoadingScreen, MissingConfigScreen } from '@/components/full-screen-state';
 import { colors } from '@/constants/colors';
 import { API_URL } from '@/lib/api-url';
-import { useSession } from '@/lib/auth-client';
+import { authClient, useSession } from '@/lib/auth-client';
 import { useOnboardingHydrated, usePendingOnboarding } from '@/lib/onboarding-store';
+import { useHardPaywall } from '@/lib/paywall';
 import { useMe } from '@/lib/queries';
 import { queryClient } from '@/lib/query-client';
 import { useHealthStore } from '@/lib/health-store';
@@ -58,6 +59,7 @@ const PUBLIC_QUERIES = new Set(['features', 'premium-packages', 'foods', 'produc
  * - signed out            → (public) welcome / sign-in + onboarding
  * - signed in, no plan    → onboarding (nobody reaches home without a plan)
  * - just signed up        → save the plan from onboarding first
+ * - hard paywall, no Premium → subscribe (nothing else; PLAN.md → Premium)
  * - signed in with a plan → (app) tabs
  */
 function RootNavigator() {
@@ -66,6 +68,8 @@ function RootNavigator() {
   const pending = usePendingOnboarding();
   const me = useMe();
   const signedIn = isLoaded && !!isSignedIn;
+  const onboarded = !!me.data?.user?.onboardingCompletedAt;
+  const paywall = useHardPaywall(signedIn && !pending && onboarded && !!me.data?.user?.subscriptionRequired);
 
   const ready = isLoaded && hydrated && (!signedIn || !!pending || !me.isPending);
   const [slowStart, setSlowStart] = useState(false);
@@ -112,12 +116,27 @@ function RootNavigator() {
     );
   }
 
-  const onboarded = !!me.data?.user?.onboardingCompletedAt;
+  if (paywall.state === 'loading') return <LoadingScreen label="Checking your subscription…" />;
+  if (paywall.state === 'error') {
+    return (
+      <ErrorScreen
+        title="We couldn't check your subscription"
+        message={paywall.message}
+        retrying={paywall.retrying}
+        onRetry={paywall.retry}
+        secondaryAction={{ label: 'Sign out', onPress: () => void authClient.signOut() }}
+      />
+    );
+  }
+  const locked = paywall.state === 'paywall';
 
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.canvas } }}>
-      <Stack.Protected guard={signedIn && onboarded}>
+      <Stack.Protected guard={signedIn && onboarded && !locked}>
         <Stack.Screen name="(app)" />
+      </Stack.Protected>
+      <Stack.Protected guard={signedIn && onboarded && locked}>
+        <Stack.Screen name="subscribe" options={{ gestureEnabled: false }} />
       </Stack.Protected>
       <Stack.Protected guard={!signedIn}>
         <Stack.Screen name="(public)" />

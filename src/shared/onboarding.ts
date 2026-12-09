@@ -133,6 +133,11 @@ export const saveOnboardingSchema = z.object({
   aiConsent: z.boolean().optional(),
   aiConsentVersion: z.number().int().min(1).max(MENU_CONSENT_VERSION).optional(),
   referralSource: z.enum(REFERRAL_SOURCES).optional(),
+  /**
+   * "hard": this app shows the hard paywall (a store build that can sell Premium). With the server's switch on, the
+   * new account then needs Premium; older apps never send it, so their new accounts stay on the free plan.
+   */
+  paywall: z.literal('hard').optional(),
 });
 export type SaveOnboardingBody = z.infer<typeof saveOnboardingSchema>;
 

@@ -90,7 +90,7 @@ export const POST = handle(async (request) => {
 
   const user = await db.query.users.findFirst({
     where: eq(users.id, userId),
-    columns: { onboardingCompletedAt: true, timezone: true, aiConsentAt: true, aiConsentProviders: true },
+    columns: { id: true, onboardingCompletedAt: true, timezone: true, aiConsentAt: true, aiConsentProviders: true, subscriptionRequired: true },
   });
   if (!user?.onboardingCompletedAt) throw new HttpError(409, 'Finish onboarding before logging meals.');
 
@@ -114,7 +114,7 @@ export const POST = handle(async (request) => {
       return Response.json({ meal: await toMeal(meal) }, { status: 201 });
     }
     requireAiConsent(user);
-    await checkAiLimit(userId, user.timezone);
+    await checkAiLimit(user);
     const { text } = describeMealSchema.parse(body);
     const [meal] = await db
       .insert(meals)
@@ -125,7 +125,7 @@ export const POST = handle(async (request) => {
   }
 
   requireAiConsent(user);
-  await checkAiLimit(userId, user.timezone);
+  await checkAiLimit(user);
   const mode = photoMode(request);
   // Label numbers are printed on the package; a note would only compete with them.
   const note = mode === 'meal' ? photoNote(request) : null;

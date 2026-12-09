@@ -102,6 +102,16 @@ export async function premiumOptions(userId: string | null): Promise<PremiumOpti
 const hasPremium = (info: CustomerInfo) => !!info.entitlements.active[PREMIUM_ENTITLEMENT];
 
 /**
+ * Whether the store says this account has Premium right now (RevenueCat's customer info). The hard paywall opens on it
+ * too, so a purchase unlocks the app even while the server's copy is a step behind (Apple: unlock from the SDK).
+ */
+export async function storeHasPremium(userId: string) {
+  const sdk = await ready(userId);
+  if (!sdk) return false;
+  return hasPremium(await sdk.getCustomerInfo());
+}
+
+/**
  * The free trial this account is in right now, from the store (RevenueCat's customer info): when it ends. Null when
  * Premium isn't active or isn't a trial.
  */

@@ -383,7 +383,11 @@ export function AnalysisView({ input, onScanAnother, onEdit, onDone, onNeedsCons
             <View className="items-center py-2">
               {paywall ? <Crown size={32} color={colors.ink} strokeWidth={1.8} /> : <TriangleAlert size={32} color={colors.danger} />}
               <Text className="mt-3 text-center text-[22px] font-bold tracking-tight text-ink">
-                {paywall ? "That's today's free scans" : copy.failed}
+                {paywall
+                  ? upload.error instanceof ApiError && upload.error.code === 'premium_required'
+                    ? 'Part of Weight Class Premium'
+                    : "That's today's free scans"
+                  : copy.failed}
               </Text>
               <Text className="mt-2 text-center text-[15px] leading-[21px] text-muted">{failureMessage}</Text>
             </View>

@@ -60,7 +60,9 @@ Check, in this order (most rejections come from the top of the list):
    the app version. Paid Apps Agreement active. Products load in a TestFlight build. Restore purchases exists.
 3. **The paywall is honest (3.1.2, 5.6).** The billed amount is the most prominent price; trial length and the
    price after it are stated; a trial is only shown to people who can get it; auto-renewal and how to cancel are
-   stated; Terms of Use and Privacy Policy links are on the paywall and in the listing; there is a way to close it.
+   stated; Terms of Use and Privacy Policy links are on the paywall and in the listing; there is a way to close an
+   optional paywall (a hard paywall instead states the subscription before sign-up and shows Sign out and Delete
+   account: `references/subscriptions.md`).
 4. **Data goes nowhere without consent (5.1.1, 5.1.2).** Personal data sent to a third-party AI needs an explicit
    "allow" first, naming what is sent and to whom, with a way to turn it off (5.1.2(i)). No recording of user
    activity (session replay, screen recording) without explicit consent and a visible indicator (2.5.14).
@@ -131,7 +133,9 @@ screenshot), the 2026 submission flow, RevenueCat specifics and sandbox testing.
   RevenueCat's `checkTrialOrIntroductoryPriceEligibility`; "unknown" means show the normal price).
 - No trial toggles, no pre-selected plan that hides the trial terms, no "continue" that buys without the price
   on screen.
-- Restore purchases button; Terms of Use and Privacy Policy links; a close button; a way to manage or cancel.
+- Restore purchases button; Terms of Use and Privacy Policy links; a close button on an optional paywall (a hard
+  paywall says a subscription is needed before sign-up and keeps Sign out and Delete account on screen); a way to
+  manage or cancel.
 - Unlock right after the purchase from the SDK's customer info; don't wait for a webhook.
 - The production server must accept **sandbox** receipts and webhooks: App Review and TestFlight both buy in the
   sandbox against the production backend.

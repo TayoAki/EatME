@@ -29,17 +29,18 @@ upvoted calorie-app post of the year is a test concluding that AI photo counts d
 | Audience (`PLAN.md` §1) | What they want, in their words | Lead message | What to show |
 | --- | --- | --- | --- |
 | **A. US adults on a GLP-1 medicine** (mostly 30 to 64, more often women) | "eat more than 4 bites in a day", "hit my protein", "I don't eat yogurt or cottage cheese" | "How I hit my protein when I can only eat a few bites"; "What I order at [chain] on a GLP-1" | GLP-1 mode's protein, fiber and water targets; logging a small meal |
-| **B. People leaving apps over paywalls** | barcodes and the basics, free | "My old calorie app wanted money to scan a barcode. This one doesn't." | Barcodes, search, macro goals, water and weight, free for good |
+| **B. People leaving apps over paywalls: retired** (9 December 2026) | barcodes and the basics, free | None: since version 1.2 new accounts need Weight Class Premium, so this promise can't be made | — |
 | **C. Speed-first photo loggers** (a message, not a target) | fast | "Snap it, then fix anything in a tap" | Photo to foods, then a one-tap fix |
 
 - **The trust line, for everyone:** "the chain's own numbers, with the source"; "USDA numbers"; "an estimate you can
   fix". Never lead with "AI counts it for you": r/loseit's top calorie-app post of the year is a test that says it
   doesn't work.
 - **Their words to use:** a few bites, hit my protein, hidden calories, round up, what do I order, shots in.
-- **Free and Premium, so nobody over-claims:** free are barcodes, search, chain dishes, macro goals, water, weight,
-  GLP-1 mode and 3 AI scans a day. Weight Class Premium ($7.99 a month or $39.99 a year in the US, one-month free trial
-  for new subscribers) adds unlimited scans, several photos of one meal, What to order's ranked list (one free try),
-  the weekly check-in and Plan tomorrow.
+- **What's free, so nobody over-claims:** for new accounts, nothing. Since version 1.2 (the hard paywall, `PLAN.md` §3)
+  Weight Class needs Weight Class Premium ($7.99 a month or $39.99 a year in the US; new subscribers can start with a
+  one-month free trial when the App Store offers one). Accounts made before keep the free plan (barcodes, search,
+  chain dishes, macro goals, water, weight, GLP-1 mode and 3 AI scans a day). Ads and creators never call Weight Class
+  or any feature free, and don't quote prices or trials: the app shows them, with the eligibility the store decides.
 - **Not for:** under 18s, pregnancy, eating-disorder history, dosing help or research peptides (`PLAN.md` §1).
 
 ## 4. What to post
@@ -48,7 +49,7 @@ upvoted calorie-app post of the year is a test concluding that AI photo counts d
 
 | Pillar | Why (the scan) | Formats | The Weight Class moment |
 | --- | --- | --- | --- |
-| **1. Eating out:** "what I order at [chain]", orders under 500 calories with 25 g of protein, the drinks with the most protein | The biggest topic: median 182,818 views and 17.8 saves per 1,000 among the winners; commenters talk about exact orders, availability and sodium | Talking head in the car or at the counter, text over the food, a list slideshow (TikTok) | Search the chain, see the dish with the chain's number and its source; What to order's list (Premium, one free try) |
+| **1. Eating out:** "what I order at [chain]", orders under 500 calories with 25 g of protein, the drinks with the most protein | The biggest topic: median 182,818 views and 17.8 saves per 1,000 among the winners; commenters talk about exact orders, availability and sodium | Talking head in the car or at the counter, text over the food, a list slideshow (TikTok) | Search the chain, see the dish with the chain's number and its source; What to order's list |
 | **2. GLP-1 eating:** protein on a small appetite, food beyond shakes | The most comments (1.33 per 1,000), 64-second stories, and a quiet ad market (Shotsy, a popular GLP-1 tracker, runs 6 ads) | Talking head, 45 to 70 seconds, a story with three tips | GLP-1 mode's targets; a small meal logged |
 | **3. Honest tracking:** hidden calories, rounding up, where numbers come from | "I always add 50-100 calories to every meal in fear of hidden calories" (57,958 likes); skeptics ask "how does it know?" | Hook and demo; replies to comments | A barcode, a one-tap fix, the source link |
 | **0. Warm-ups** (no app) | New accounts need them | Remakes of recent hits in the niche | None |
@@ -127,15 +128,16 @@ server, `https://reporting.getnoise.com/mcp`, lets Claude read the brand's repor
   is a few briefed creators. Use Noise to test hooks and formats across many creators on a capped budget, then hire
   the creators whose posts sell (what-app comments, installs) directly, on the terms above.
 - **Playbooks are our briefs.** Each one carries §6's rules in its instructions (label every paid post, no weight-loss
-  results, GLP-1 posts about food only, 18 and over, the banned words, what's free and what's Premium) and reference
+  results, GLP-1 posts about food only, 18 and over, the banned words, nothing called free) and reference
   videos from the latest scan. Slideshow playbooks stay TikTok-only.
 - **Its reporting fills §9:** `get_daily_report` (spend, views, unique creators, posts, CPM, estimated installs),
   `list_posts` (each post: the hit rate and Spark candidates), `list_ads` (paid placements) and
   `explain_noise_effectiveness` (installs, App Store search, Apple Search Ads, countries). Noise's installs are an
   estimate: RevenueCat trials and the "How did you hear about Weight Class?" answers stay the proof.
 - **Paying per view rewards views, not sales:** judge each playbook on installs and trial starts per 1,000 views, and
-  stop one whose views grow without them. Under 1 install per 1,000 views after 300,000 views (about 11 days at $50 a
-  day), a playbook can't pay even if 6% of installs pay (§10): stop it or rewrite it.
+  stop one whose views grow without them. Under 0.5 installs per 1,000 views after 300,000 views (about 11 days at
+  $50 a day), a playbook can't pay even at the hard-paywall median of 10.7% of installs paying (break-even 0.9, §10):
+  stop it or rewrite it. Between 0.5 and 1, keep it only if RevenueCat shows trials converting above that median.
 - **Changes cost money:** Claude runs each write tool's `preview_` twin first, and applies a change (a campaign, a
   budget, a rate, publishing a playbook) only after the owner says yes in chat. Phase 1's cap stays $2,000 to $4,000
   a month, the same as two fixed creators.
@@ -155,7 +157,7 @@ server, `https://reporting.getnoise.com/mcp`, lets Claude read the brand's repor
   shame, no "cheat".
 - **GLP-1 posts are about food and tracking only:** never doses, medicine choices or treating side effects.
 - **18 and over:** nothing aimed at minors; ads target 18+.
-- **Say what's true about features** (§3): What to order's ranked list is Premium, with one free try.
+- **Say what's true about features** (§3): Weight Class needs Weight Class Premium; never call the app or a feature free.
 - **Words:** never "healthy", "guilt free", "safe", "accurate" or "verified"; no competitor names.
 
 ## 7. Paid: Spark Ads, then Meta
@@ -264,19 +266,22 @@ Fitness. Replace the rates with the first cohort's in RevenueCat (trial to paid 
   A second year adds about $6, because 31% of yearly subscribers renew (all categories).
 - **Rates (Health & Fitness medians):** trial to paid is 39.9% (2025 report). Install to paid within 35 days is 3.5%
   on iPhone (2026 report), so install to trial is about 8.8%. This plan's first guess, 25%, was three times that.
-- **Paywall type:** Weight Class is freemium (3 free AI scans a day; the offer after sign-up can be closed). Across all
-  categories, the median freemium app turns 2.1% of downloads into payers within 35 days and the median hard-paywall
-  app 10.7%, and a year later both keep about the same share of yearly subscribers (28% and 27%)
+- **Paywall type:** since version 1.2 (9 December 2026) new accounts hit a hard paywall; before, Weight Class was
+  freemium. Across all categories, the median hard-paywall app turns 10.7% of downloads into payers within 35 days and
+  the median freemium app 2.1%, and a year later both keep about the same share of yearly subscribers (27% and 28%)
   ([RevenueCat, 2026](https://www.revenuecat.com/blog/growth/subscription-app-trends-benchmarks-2026)). The 3.5% above
-  mixes both kinds, so a freemium app may land nearer 2.1%: break-even is then about $0.60 an install and 4.5 installs
-  per 1,000 Noise views (0.9 at 10.7%).
+  is Health & Fitness's median over both kinds. At the hard-paywall median, break-even is about $3.07 an install
+  (0.107 × $28.72) and 0.9 installs per 1,000 Noise views; at the freemium median it would be $0.60 and 4.5. These
+  medians compare apps that chose each model, so they aren't a promise of what switching does: replace them with
+  the first 1.2 cohort's numbers in RevenueCat.
 - **Break-even costs:**
   - per paying subscriber about $29;
   - per trial start 0.399 × $29 = **$11.50** (aim for $7.50, two-thirds of it);
-  - per install 0.035 × $29 = **$1.00** (aim for $0.65).
+  - per install 0.035 × $29 = **$1.00** (aim for $0.65) at the category median; **$3.07** at the hard-paywall median.
 - **Noise at $50 a day:** its own estimate is 551,363 views a month for $1,500, which is $2.72 per 1,000 views.
-  Breaking even takes **2.7 installs per 1,000 views** at the median conversion (2.2 counting the second year, 1.6 if
-  6% of installs pay). That's 1,490 installs, 131 trial starts and 52 paying subscribers a month.
+  Breaking even takes **2.7 installs per 1,000 views** at the category's median conversion (2.2 counting the second
+  year, 1.6 if 6% of installs pay, 0.9 at the hard-paywall median of 10.7%). At 3.5% that's 1,490 installs, 131 trial
+  starts and 52 paying subscribers a month.
 - **Cash:** the trial is a month and Apple pays out monthly, so the money from a month's spend arrives about two
   months later.
 

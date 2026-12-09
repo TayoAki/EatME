@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 
 import { ErrorScreen, LoadingScreen } from '@/components/full-screen-state';
 import { authClient, useSession } from '@/lib/auth-client';
+import { billingSupported } from '@/lib/billing';
 import { useOnboardingStore, type PendingOnboarding } from '@/lib/onboarding-store';
 import { usePremiumOfferStore } from '@/lib/premium-offer';
 import { useSaveOnboarding } from '@/lib/queries';
@@ -20,12 +21,18 @@ export function FinishOnboarding({ pending }: { pending: PendingOnboarding }) {
 
   const run = () =>
     save.mutate(
-      { ...pending, timezone: deviceTimeZone() },
+      // A build that can sell Premium shows the hard paywall; the server decides whether it applies (PLAN.md → Premium).
+      { ...pending, timezone: deviceTimeZone(), ...(billingSupported ? { paywall: 'hard' as const } : {}) },
       {
-        onSuccess: () => {
-          Sentry.logger.info('Onboarding completed', { planSource: pending.plan.source, aiConsent: pending.aiConsent });
-          // A new account sees the Premium offer once, if the store can give it a free trial (premium-offer.ts).
-          if (userId) usePremiumOfferStore.getState().markPending(userId);
+        onSuccess: ({ user }) => {
+          Sentry.logger.info('Onboarding completed', {
+            planSource: pending.plan.source,
+            aiConsent: pending.aiConsent,
+            subscriptionRequired: !!user?.subscriptionRequired,
+          });
+          // Behind the hard paywall the root layout shows it next; otherwise a new account sees the optional Premium
+          // offer once, if the store can give it a free trial (premium-offer.ts).
+          if (userId && !user?.subscriptionRequired) usePremiumOfferStore.getState().markPending(userId);
           reset();
         },
         onError: (error) => Sentry.logger.error('Saving the onboarding plan failed', { error: error.message }),

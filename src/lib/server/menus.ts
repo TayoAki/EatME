@@ -28,7 +28,7 @@ import { scaleNutrients } from '@/shared/nutrients';
 import { minimumCalories } from '@/shared/nutrition';
 
 import { requireMenuConsent } from './ai-consent';
-import { checkAiLimit, hasPremiumAccess } from './billing';
+import { checkAiLimit, hasPremiumAccess, subscriptionRequired } from './billing';
 import { chainFood, plainServing } from './chain-match';
 import { dayBounds, loggedAtFor } from './day';
 import { whatToOrderEnabled } from './experiments';
@@ -122,8 +122,10 @@ export async function menuDay(user: User): Promise<MenuDay> {
  * Opens a list ("chain:<slug>" or "scan:<id>"): Premium opens every list; without it the first list
  * is the free try and stays open, any other answers 402 (the app shows the Premium screen).
  */
-export async function openList(user: Pick<User, 'id' | 'whatToOrderTry'>, key: string) {
+export async function openList(user: Pick<User, 'id' | 'whatToOrderTry' | 'subscriptionRequired'>, key: string) {
   if (await hasPremiumAccess(user.id)) return { freeTry: false };
+  // Behind the hard paywall there are no free tries: the app itself needs Premium.
+  if (subscriptionRequired(user)) throw new HttpError(402, 'What to order is part of Weight Class Premium.', 'premium_required');
   if (user.whatToOrderTry === key) return { freeTry: true };
   if (user.whatToOrderTry === null) {
     const [taken] = await db
@@ -319,7 +321,7 @@ const menuPhotoKey = (userId: string, scanId: string, n: number) => `meals/${use
  */
 export async function createMenuScan(user: User, input: { lines: DishLine[] } | { photos: ArrayBuffer[] }, restaurant: string | null) {
   requireMenuConsent(user);
-  await checkAiLimit(user.id, user.timezone);
+  await checkAiLimit(user);
   const id = crypto.randomUUID();
   await openList(user, `scan:${id}`);
   if ('photos' in input) {

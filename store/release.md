@@ -223,18 +223,24 @@ v2.8 (`PLAN.md` §3), in the next version built from the branch. Delete the app 
       the answer is on the account (Railway → Postgres, read only:
       `select referral_source from users order by created_at desc limit 5;`)
 
-## Premium offer, trial reminder and rating on a phone (the same build)
+## Hard paywall, trial reminder and rating on a phone (the same build)
 
-`PLAN.md` §3 and the honest-paywall rules. TestFlight buys in the sandbox for free; use a tester Apple Account that
-never had the trial:
+`PLAN.md` §3 and §18 and the honest-paywall rules. TestFlight buys in the sandbox for free; use a tester Apple Account
+that never had the trial. **Without the first two checks passing, nobody new can get into version 1.2.**
 
-- [ ] **The offer**: a new account (delete the app, sign up) sees "Get more out of your plan" once the plan is saved,
-      then Continue → the ringing bell, the timeline (today, the reminder day, the end day), both plans with the
-      billed price as the biggest price, Start free trial, the terms with the end date, Restore, Terms, Privacy.
-      "Not now" and the X close it; it never comes back for that account. An Apple Account that already had the trial
-      sees no offer at all
+- [ ] **Before sign-up**: the plan-ready screen's "Weight Class Premium" note says a subscription is needed, with both
+      prices and "free for 1 month first" (an Apple Account that already had the trial: no trial words)
+- [ ] **The hard paywall**: a new account (delete the app, sign up) sees "Your plan is ready" once the plan is saved:
+      no X, no "Not now"; Restore purchases, Delete account and Sign out under Continue. Continue → the ringing bell,
+      the timeline (today, the reminder day, the end day), both plans with the billed price as the biggest price,
+      Start free trial, the terms with the end date, Restore, Terms, Privacy, Delete account, Sign out. Quitting and
+      reopening the app comes back to it; a notification or link never gets past it
+- [ ] **The way out**: Sign out goes to Welcome; Delete account asks, deletes and goes to Welcome
+- [ ] **Free-plan accounts unchanged**: the demo account (made before 1.2) opens Home as before, 3 AI scans a day; a
+      free-plan account made with this build's server switch off (`HARD_PAYWALL=false`) sees the old optional offer
 - [ ] **Starting the trial**: the store sheet, then the system notification alert (nothing of ours before it), then
-      "You're Premium … We'll remind you on …"; Profile → Premium shows the renewal date. A sandbox trial lasts
+      "You're Premium … We'll remind you on …", then "Start logging" opens Home; Profile → Premium shows the renewal
+      date. Cancel the sandbox subscription and let it lapse: the next launch shows the paywall again. A sandbox trial lasts
       minutes, so its reminder date is already past and none is scheduled: check the reminder with
       `planReminders` instead, or with a month-long trial in production
 - [ ] **Profile → Reminders**: "Free trial ends" with the reminder day and a switch; cancelling the subscription in

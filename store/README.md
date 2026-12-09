@@ -104,8 +104,8 @@ Turn on Apple Health in Profile to save the calories, macros, fiber, water and d
 YOUR DATA
 Before a photo or description goes to AI, Weight Class asks for your permission and names the companies involved. You can delete any meal, or your whole account, at any time.
 
-WEIGHT CLASS PREMIUM (OPTIONAL)
-Weight Class is free to use, with 3 AI scans a day. Weight Class Premium adds unlimited AI scans (fair use: 50 a day), up to 3 photos of one meal, the weekly check-in and Plan tomorrow.
+WEIGHT CLASS PREMIUM
+Weight Class needs a Weight Class Premium subscription. It includes everything: AI scans of meals, labels and descriptions (fair use: 50 a day), up to 3 photos of one meal, What to order, the weekly check-in and Plan tomorrow. Accounts made before version 1.2 keep the free plan, with 3 AI scans a day.
 • Weight Class Premium Monthly: $7.99 a month
 • Weight Class Premium Yearly: $39.99 a year
 New subscribers can start with a one-month free trial; the app shows whether you can get it before you subscribe. Prices are in US dollars and vary by country. Payment is charged to your Apple Account when you confirm the purchase, or when the free trial ends. The subscription renews automatically unless you cancel at least 24 hours before the end of the current period, and your account is charged for the renewal within the 24 hours before the period ends. Manage or cancel it in Settings → your name → Subscriptions.
@@ -184,8 +184,8 @@ TESTING WITHOUT FOOD
 Scan → "Describe a meal" (e.g. "two eggs on toast"), a food photo from the library, or any packaged food's barcode.
 
 WEIGHT CLASS PREMIUM (IN-APP PURCHASE)
-A new account sees Weight Class Premium once, right after its plan is saved, and only when the App Store says it can get the free trial: what Premium adds, then the trial's timeline (today, a reminder two days before the trial ends, the day the price starts) with the prices, Start free trial, the renewal terms, Restore purchases, Terms and Privacy. "Not now" and the X close it. Starting a trial asks for notifications with the system alert only, for the reminder Weight Class sends two days before the trial ends.
-The demo account is on the free plan (3 AI scans a day). Profile → Weight Class Premium shows both auto-renewable subscriptions (monthly, yearly; one group) with prices, the free trial when the account can get it, Restore purchases, and Terms and Privacy links. A sandbox purchase unlocks unlimited scans, several photos per meal, the weekly check-in (Profile → Daily goals) and Plan tomorrow: on Home, tap tomorrow's date in the week strip (any time of day). Nothing changes the target or logs a meal without the user's tap.
+From version 1.2, Weight Class needs Weight Class Premium: the plan-ready screen says so with the prices before the account is made, and right after a new account's plan is saved it sees the subscription screen: what Premium includes, then the plans with the billed price as the biggest price, the free trial's timeline when the App Store says the account can get it (today, a reminder two days before the trial ends, the day the price starts), Start free trial (or Subscribe), the renewal terms, Restore purchases, Terms and Privacy. Sign out and Delete account are on every step of that screen. Starting a trial asks for notifications with the system alert only, for the reminder Weight Class sends two days before the trial ends. To see it, create a new account in the app (any email; buy in the sandbox).
+Accounts made before version 1.2 keep the free plan (3 AI scans a day, everything else free), and the demo account is one of them. Profile → Weight Class Premium shows both auto-renewable subscriptions (monthly, yearly; one group) with prices, the free trial when the account can get it, Restore purchases, and Terms and Privacy links. A sandbox purchase unlocks unlimited scans, several photos per meal, the weekly check-in (Profile → Daily goals) and Plan tomorrow: on Home, tap tomorrow's date in the week strip (any time of day). Nothing changes the target or logs a meal without the user's tap.
 
 HEALTH AND SAFETY (1.4.1)
 Every number Weight Class works out cites its sources inside the app, with links. Profile → "Sources and citations" lists each calculation (calorie target, safety limits, protein, carbs and fat, fiber and water, vitamins and minerals, food numbers, sugar notes, weight trend, weekly check-in, weekly summary, Plan tomorrow, drinks, GLP-1 mode) with its method and links to the studies, guidelines and databases behind it (PubMed, WHO, NIH, USDA, National Academies). A "Sources" link also sits next to the numbers where they appear: Home under the day's goals, Daily goals, the plan screen, the weekly check-in and summary, Vitamins & minerals, Weight & body, each meal, drinks and GLP-1 mode. Numbers are shown as estimates, with "check with a doctor" on the plan, Daily goals and Sources screens. Profile → "Help with eating or body image" and "Help with alcohol" open Find A Helpline. Users must be 18+. Weight-loss goals stop at a BMI of 18.5 and 1 kg (2.2 lb) a week; calories never go below 1,200 (women) or 1,500 (men).
@@ -233,7 +233,7 @@ never see). The products were created from RevenueCat (PLAN.md §10); check each
 | Display name (2-30) | `Premium Monthly` | `Premium Yearly` |
 | Description (up to 45) | `Unlimited AI scans, check-ins, Plan tomorrow` | `Unlimited AI scans, check-ins, Plan tomorrow` |
 | Review screenshot | Profile → Weight Class Premium on a TestFlight build (replaces the blank placeholder) | the same |
-| Review notes | `Weight Class Premium unlocks unlimited AI scans (fair use: 50 a day), up to 3 photos of one meal, the weekly check-in and Plan tomorrow. Free accounts get 3 AI scans a day; barcodes, food search, drinks, goals, water, weight and GLP-1 mode stay free. Buy it in Profile → Weight Class Premium; when the day's free scans are used up, the scan screen also offers it. Restore purchases is on the same screen. New subscribers get the first month free.` | the same |
+| Review notes | `From version 1.2, new accounts need Weight Class Premium: right after onboarding a new account sees the subscription screen (Restore purchases, Sign out and Delete account are on it). Premium includes AI scans (fair use: 50 a day), up to 3 photos of one meal, What to order, the weekly check-in and Plan tomorrow. Accounts made before version 1.2, including the demo account, keep the free plan with 3 AI scans a day; they buy Premium in Profile → Weight Class Premium, and the scan screen offers it when the day's free scans are used up. Restore purchases is on both screens. New subscribers get the first month free.` | the same |
 | Multiseat purchases | **No** (on by default since Sep 2026; our server counts one subscription per account) | **No** |
 
 Group localization (customers see it): display name **`Weight Class Premium`**. It was `EatME Premium`, so change it
@@ -447,7 +447,7 @@ and in 6. How Weight Class works out your numbers (the same method as the app's 
 </li>
 ```
 
-## Version 1.2.0 (Flamie, meal costs, the new onboarding, the Premium offer)
+## Version 1.2.0 (Flamie, meal costs, the new onboarding, the hard paywall)
 
 Built from the branch after commit `3db4c9e` (`store/release.md`). On submission day:
 
@@ -458,19 +458,23 @@ Built from the branch after commit `3db4c9e` (`store/release.md`). On submission
       `WHAT_TO_ORDER` flag, the demo account's free try), since 1.1 never went out on its own
 - [ ] Screenshots: replace 1.0's seven with the ten in `screenshots/ios-6.5/` (`01-snap` to `10-search`, made on
       14 November with real food photos and real AI scans; `04-flamie` is Flamie's streak sheet, `FLAMIE.md` §9)
-- [ ] The phone checks in `store/release.md`: Flamie, meal costs, onboarding, the Premium offer, trial reminder and
-      rating
+- [ ] The phone checks in `store/release.md`: Flamie, meal costs, onboarding, the hard paywall (a sandbox purchase from
+      a new account), trial reminder and rating
+- [ ] The description and review notes above say Weight Class needs Weight Class Premium (version 1.2): paste them
+- [ ] Railway: `HARD_PAYWALL` unset (on). It applies only to accounts made from 1.2 builds, so 1.0's new accounts stay
+      on the free plan; `HARD_PAYWALL=false` puts every account back on the free plan (disclose it in the notes if used)
 
 **What's New (App Store, up to 4,000 characters).** On 14 November 2026 App Store Connect listed only version 1.0, so
 1.1 (What to order) never reached the App Store and 1.2.0 is the first update since 1.0: the text covers both. If 1.1
 ships first after all, drop the first three lines.
 
 ```text
-What to order: at a restaurant, see which dishes fit what's left of your day. Chains use their own published nutrition numbers, with a link to each chain's guide; for any other restaurant, scan the menu and get estimates with a range. Part of Weight Class Premium; your first menu is free.
-Chain meals: type, snap or search a chain restaurant's dish and Weight Class uses the restaurant's own published numbers, free.
+What to order: at a restaurant, see which dishes fit what's left of your day. Chains use their own published nutrition numbers, with a link to each chain's guide; for any other restaurant, scan the menu and get estimates with a range. Part of Weight Class Premium.
+Chain meals: type, snap or search a chain restaurant's dish and Weight Class uses the restaurant's own published numbers.
 Search from Home: look up a food right under Today's meals and log it in a tap. Can't find it? Describe it instead.
 Meet Flamie, your streak flame. It grows taller and brighter with every day in a row you log, sparks when you reach your protein, water or fiber goals, and can check in on evenings you haven't logged yet, if you turn that on in Reminders. It's about showing up, never about your weight.
 Grocery costs in Plan tomorrow: each drafted meal and the whole day show about what they cost to make at home, from US average prices. Set a daily budget and Plan tomorrow keeps your day close to it, without ever planning less than your minimum. Part of Weight Class Premium.
+Weight Class Premium: new accounts now start with Weight Class Premium, and new subscribers can try it free for a month. Accounts made before this version keep the free plan.
 Trial reminders: start a free trial of Weight Class Premium and Weight Class reminds you two days before it ends, with the date and the price.
 A livelier setup: making a new plan now moves with you, draws your path to your goal, and shows which parts of Weight Class help with what's gotten in your way before.
 ```
@@ -478,7 +482,7 @@ A livelier setup: making a new plan now moves with you, draws your path to your 
 **What's new (Google Play release notes, up to 500 characters):**
 
 ```text
-What to order: see which restaurant dishes fit what's left of your day (Premium, first menu free); chain meals use the restaurant's own numbers. Meet Flamie, your streak flame, which grows with every day in a row you log. Plan tomorrow (Premium) shows about what a day of meals costs at home, with an optional budget. A Premium free trial comes with a reminder two days before it ends.
+What to order: see which restaurant dishes fit what's left of your day (Premium); chain meals use the restaurant's own numbers. Meet Flamie, your streak flame, which grows with every day in a row you log. Plan tomorrow (Premium) shows about what a day of meals costs at home, with an optional budget. New accounts start with Premium, with a reminder two days before a free trial ends; earlier accounts keep the free plan.
 ```
 
 No prices, savings or "cheap" in either (App Review 2.3.7 and 2.3.14, `BUDGET-PLANS.md` §7).
@@ -533,7 +537,7 @@ YOUR DATA
 Before a photo or description goes to AI, Weight Class asks for your permission and names the companies involved. You can delete any meal, or your whole account, at any time.
 
 WEIGHT CLASS PREMIUM (OPTIONAL)
-Weight Class is free to use, with 3 AI scans a day. Weight Class Premium adds unlimited AI scans (fair use: 50 a day), up to 3 photos of one meal, the weekly check-in and Plan tomorrow: $7.99 a month or $39.99 a year in the US (prices vary by country and are shown before you subscribe). It renews automatically until you cancel it in Google Play → Payments & subscriptions.
+Weight Class needs a Weight Class Premium subscription, which includes AI scans (fair use: 50 a day), up to 3 photos of one meal, What to order, the weekly check-in and Plan tomorrow: $7.99 a month or $39.99 a year in the US (prices vary by country and are shown before you subscribe). It renews automatically until you cancel it in Google Play → Payments & subscriptions.
 
 GOOD TO KNOW
 Calories and nutrients are estimates. Weight Class is for adults (18+). Check with a doctor before changing how you eat, especially if you are pregnant, have diabetes or have had an eating disorder. How Weight Class works out your numbers: <server>/support#sources

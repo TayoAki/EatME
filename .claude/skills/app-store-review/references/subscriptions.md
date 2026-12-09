@@ -56,7 +56,13 @@ Required on screen before the purchase (DPLA Schedule 2 §3.8(b), guideline 3.1.
 - that it renews automatically until cancelled (at least 24 hours before the period ends), charged to the Apple
   Account, and how to manage or cancel;
 - Restore Purchases; Terms of Use (EULA) and Privacy Policy links (also in the App Store metadata);
-- a visible way to close the paywall.
+- a visible way to close an optional paywall. A **hard paywall** (no way into the app without a subscription) is
+  allowed: the guidelines (checked 2026-12-09, "Last Updated: October 16, 2026") ask for the terms before asking
+  (3.1.2(c)), no bait-and-switch (3.1.2(a): say a subscription is needed before sign-up, in the app and the listing),
+  that existing users keep what they had when the model changes (3.1.2(a)), and account deletion in the app
+  (5.1.1(v)), so a hard paywall after sign-up shows Sign out and Delete account. None of them requires a close
+  button; the 5.6 rejections on record (forum thread 818023, March 2026) were about a preselected plan next to a
+  trial, a missing feature list and missing renewal terms.
 
 Patterns rejected in 2025-2026:
 - trial toggles ("enable free trial" switches) - rejected since Jan 2026;

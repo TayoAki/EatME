@@ -153,6 +153,12 @@ export const users = pgTable('users', {
    */
   whatToOrderTry: text(),
   /**
+   * Hard paywall (PLAN.md → Premium): set when onboarding is saved from an app that shows the paywall while the
+   * server's switch is on (`hardPaywallEnabled`). The account then needs Weight Class Premium to use the app, with
+   * no free scans or free tries. Accounts made before keep the free plan (Apple 3.1.2(a)).
+   */
+  subscriptionRequired: boolean().notNull().default(false),
+  /**
    * The character (CHARACTER.md, shelved 28 October 2026 for Flamie): the look, name and worn gear someone made while
    * it was in the app. Nothing reads it now; it stays so the character could come back.
    */

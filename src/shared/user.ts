@@ -76,6 +76,8 @@ export type Profile = {
   planSource: PlanSource | null;
   planSummary: string | null;
   onboardingCompletedAt: string | null;
+  /** The hard paywall applies: without Weight Class Premium the app shows only the paywall (PLAN.md → Premium). */
+  subscriptionRequired: boolean;
   createdAt: string;
 };
 

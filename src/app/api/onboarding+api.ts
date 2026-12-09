@@ -4,6 +4,7 @@ import { db } from '@/db';
 import { users } from '@/db/schema';
 import { aiConsentValues } from '@/lib/server/ai-consent';
 import { requireUserId } from '@/lib/server/auth';
+import { hardPaywallEnabled } from '@/lib/server/billing';
 import { toProfile } from '@/lib/server/dto';
 import { handle, HttpError, readJson } from '@/lib/server/http';
 import { usableTimeZone } from '@/lib/server/time-zone';
@@ -13,9 +14,13 @@ import { saveOnboardingSchema } from '@/shared/onboarding';
 /** Saves the onboarding answers + the AI plan right after sign-up (the account row already exists). */
 export const POST = handle(async (request) => {
   const userId = await requireUserId(request);
-  const { answers, plan: sentPlan, timezone, aiConsent, aiConsentVersion, referralSource } = saveOnboardingSchema.parse(
+  const { answers, plan: sentPlan, timezone, aiConsent, aiConsentVersion, referralSource, paywall } = saveOnboardingSchema.parse(
     await readJson(request),
   );
+  // The hard paywall applies from an account's first plan, and only when its app shows the paywall: accounts made
+  // before it, or from an older app, keep the free plan (PLAN.md → Premium).
+  const existing = await db.query.users.findFirst({ where: eq(users.id, userId), columns: { onboardingCompletedAt: true } });
+  const hardPaywall = paywall === 'hard' && !!existing && !existing.onboardingCompletedAt && hardPaywallEnabled();
   // The plan comes from the app: never store one below the safety floor.
   const plan = sentPlan.calories >= minimumCalories(answers.gender) ? sentPlan : formulaPlan(answers);
   // A zone the day queries can't use would break the account from its first screen: UTC instead.
@@ -47,6 +52,7 @@ export const POST = handle(async (request) => {
       ...(aiConsent !== undefined ? aiConsentValues(aiConsent, aiConsentVersion) : {}),
       // Optional: a skipped question never clears an earlier answer.
       ...(referralSource ? { referralSource } : {}),
+      ...(hardPaywall ? { subscriptionRequired: true } : {}),
     })
     .where(eq(users.id, userId))
     .returning();

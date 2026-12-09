@@ -1,5 +1,5 @@
 import { aiProviders } from '@/lib/server/ai';
-import { freeScansPerDay, paymentsEnabled } from '@/lib/server/billing';
+import { freeScansPerDay, hardPaywallEnabled, paymentsEnabled } from '@/lib/server/billing';
 import { emailConfigured } from '@/lib/server/email';
 import { followUpEnabled, foodQualityEnabled, multiPhotoEnabled, whatToOrderEnabled } from '@/lib/server/experiments';
 import { handle } from '@/lib/server/http';
@@ -13,6 +13,7 @@ export const GET = handle(async () => {
     apple: appleConfigured(),
     google: googleConfigured(),
     payments: paymentsEnabled(),
+    hardPaywall: hardPaywallEnabled(),
     freeScansPerDay: freeScansPerDay(),
     foodQuality: foodQualityEnabled(),
     multiPhoto: multiPhotoEnabled(),

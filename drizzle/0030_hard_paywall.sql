@@ -1,0 +1,1 @@
+ALTER TABLE "users" ADD COLUMN "subscription_required" boolean DEFAULT false NOT NULL;

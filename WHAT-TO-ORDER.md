@@ -115,7 +115,7 @@ Type: **O** observed in a primary source · **R** reported by someone else (pres
 | Numbers 28–40% low, no source shown | Every number says where it's from: **the restaurant** (with a link) or **an estimate** with a range |
 | An AI assembles "macro-gamed" orders | Our code ranks whole dishes as sold, plus simple tweaks a server can make ("sauce on the side") |
 | Dislikes ignored | Foods to skip are filtered out, and the list says how many dishes were hidden |
-| A quiz, then a hard paywall and trial charges | The existing Weight Class Premium, priced on screen, with a free try first |
+| A quiz, then a hard paywall and trial charges | Weight Class Premium, priced on screen before the account is made; since version 1.2 new accounts need it too (a hard paywall, `PLAN.md` §3), with the trial only when the store gives one, its end date and a reminder. Free-plan accounts get a free try first |
 | "Guilt free", 0–100 health scores | No scores or "healthy" labels: "Fits what's left", "A bigger meal". Calm mode hides every number |
 
 For GLP-1 mode (F7): protein first, and smaller-portion ideas (a starter as a main, a half portion) when a full
@@ -328,7 +328,8 @@ own PDF. Each item is rechecked every six months or when a report comes in.
 ## 9. Premium, limits and costs
 
 - **Decided (21 October 2026)**: What to order is **Premium**, like Plan tomorrow, with one free try so people see
-  it before the Premium screen (unlike MenuFit's quiz-then-paywall). Menu scans count against the AI scan limits we
+  it before the Premium screen (unlike MenuFit's quiz-then-paywall). Since version 1.2 (9 December 2026) the free try
+  is for free-plan accounts only: new accounts are behind the hard paywall and have Premium to use the app at all. Menu scans count against the AI scan limits we
   have (3 a day free, 50 a day Premium). Chain menus by name cost no AI. Logging a chain's dish is free (from a
   search, a list or a typed or photographed meal): the lists ranked for the day are what Premium adds.
 - **Costs**: no licence fees. A menu scan is text only (cheaper than a photo scan) plus pricing up to eight

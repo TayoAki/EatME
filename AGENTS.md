@@ -15,7 +15,7 @@ and keep it and PLAN.md in step. What to order (v2.5, version 1.1) is specified 
 as a character that grows with the streak, never with weight) in `FLAMIE.md`. The customizable character it replaced is
 shelved in `CHARACTER.md`. Budget plans (v2.7: grocery costs and a daily budget in Plan tomorrow, from public US prices) are
 specified in `BUDGET-PLANS.md`. The livelier onboarding (v2.8: motion, "Your path to 65 kg", "What's gotten in the way
-before?", "How did you hear about Weight Class?"), the Premium offer after sign-up with its trial reminder, and the
+before?", "How did you hear about Weight Class?"), the hard paywall after sign-up (version 1.2) with its trial reminder, and the
 rating prompt are in `PLAN.md` (§3 and the honest-paywall rules); the study behind them in `research/onboarding-study.md`. Weight Class in AI assistants (v2.9: the public, read-only MCP server at `/api/mcp`) is specified in `AI-ASSISTANTS.md`, and the
 blog and restaurant pages (v2.9: `/blog`, `/restaurants`, the sitemap, robots.txt and llms.txt) in `BLOG.md`; the research behind
 both is `research/ai-assistants-and-search.md`. Tool descriptions and output never steer the assistant or promote the app or Premium. Marketing (creator videos on TikTok and Instagram, Spark Ads, budgets, and the metrics with the rule each one triggers) is in `MARKETING.md`, from the scan in `research/creator-market-scan.md`.

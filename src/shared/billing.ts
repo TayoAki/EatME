@@ -2,6 +2,11 @@
 export type BillingStatus = {
   /** Payments are switched on for this server. Off: everything is free (fair-use limit only). */
   enabled: boolean;
+  /**
+   * The hard paywall applies to this account (made from an app that shows it, while it's on): without Premium the
+   * app shows only the paywall, and there are no free scans or free tries. False for accounts on the free plan.
+   */
+  subscriptionRequired: boolean;
   premium: boolean;
   /** End of the current period (ISO), null = no end or not premium. */
   expiresAt: string | null;

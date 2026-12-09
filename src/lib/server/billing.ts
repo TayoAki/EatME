@@ -1,7 +1,7 @@
 import { and, count, eq, gte, inArray, lt, ne, type SQL } from 'drizzle-orm';
 
 import { db } from '@/db';
-import { meals, menuScans, subscriptions, users, type SubscriptionRow } from '@/db/schema';
+import { meals, menuScans, subscriptions, users, type SubscriptionRow, type User } from '@/db/schema';
 import { PREMIUM_ENTITLEMENT, type BillingStatus } from '@/shared/billing';
 
 import { dayBounds } from './day';
@@ -21,6 +21,17 @@ export function freeScansPerDay() {
   const n = Number(process.env.FREE_SCANS_PER_DAY ?? 3);
   return Number.isInteger(n) && n >= 0 ? n : 3;
 }
+
+/**
+ * Hard paywall (PLAN.md → Premium): an account whose onboarding is saved from an app that shows the paywall needs
+ * Weight Class Premium to use the app. On whenever payments are on, unless HARD_PAYWALL=false. Switching it off
+ * also puts the accounts it applied to on the free plan, so it doubles as the way back.
+ */
+export const hardPaywallEnabled = () => paymentsEnabled() && process.env.HARD_PAYWALL !== 'false';
+
+/** Whether this account needs Premium to use the app at all (its flag, while the hard paywall is on). */
+export const subscriptionRequired = (user: Pick<User, 'subscriptionRequired'>) =>
+  user.subscriptionRequired && hardPaywallEnabled();
 
 /** Meals that cost an AI call. */
 export const ANALYZED_SOURCES = ['photo', 'label', 'text'] as const;
@@ -69,16 +80,22 @@ export const DAILY_SCAN_LIMIT = 50;
 
 /**
  * AI scans (photos, labels, descriptions, menus; copies, barcodes and database foods are free): 50 in
- * 24 hours for everyone; with payments on, free accounts get a few a day (402 → the app offers
- * Premium).
+ * 24 hours for everyone; with payments on, free-plan accounts get a few a day and accounts behind the
+ * hard paywall none (402 → the app offers Premium).
  */
-export async function checkAiLimit(userId: string, timeZone: string) {
-  if ((await scansBetween(userId, new Date(Date.now() - 24 * 60 * 60 * 1000))) >= DAILY_SCAN_LIMIT) {
+export async function checkAiLimit(user: Pick<User, 'id' | 'timezone' | 'subscriptionRequired'>) {
+  if ((await scansBetween(user.id, new Date(Date.now() - 24 * 60 * 60 * 1000))) >= DAILY_SCAN_LIMIT) {
     throw new HttpError(429, `You can log up to ${DAILY_SCAN_LIMIT} meals with AI a day. Please try again tomorrow.`);
   }
-  if (!paymentsEnabled() || isActive(await subscriptionOf(userId))) return;
+  if (!paymentsEnabled() || isActive(await subscriptionOf(user.id))) return;
+  if (subscriptionRequired(user)) {
+    // A purchase made a moment ago can be ahead of the webhook: ask RevenueCat once before saying no.
+    const synced = await syncFromRevenueCat(user.id).catch(() => false);
+    if (synced && isActive(await subscriptionOf(user.id))) return;
+    throw new HttpError(402, 'AI scans are part of Weight Class Premium.', 'premium_required');
+  }
   const free = freeScansPerDay();
-  if ((await scansToday(userId, timeZone)) >= free) {
+  if ((await scansToday(user.id, user.timezone)) >= free) {
     throw new HttpError(
       402,
       `You've used your ${free} free AI scans for today. Barcodes, food search and your goals stay free — or go Premium for unlimited scans.`,
@@ -86,12 +103,16 @@ export async function checkAiLimit(userId: string, timeZone: string) {
   }
 }
 
-export async function billingStatus(user: { id: string; timezone: string; whatToOrderTry: string | null }): Promise<BillingStatus> {
+export async function billingStatus(
+  user: Pick<User, 'id' | 'timezone' | 'whatToOrderTry' | 'subscriptionRequired'>,
+): Promise<BillingStatus> {
   const [row, today] = await Promise.all([subscriptionOf(user.id), scansToday(user.id, user.timezone)]);
   const premium = isActive(row);
-  const free = freeScansPerDay();
+  const required = subscriptionRequired(user);
+  const free = required ? 0 : freeScansPerDay();
   return {
     enabled: paymentsEnabled(),
+    subscriptionRequired: required,
     premium,
     expiresAt: premium && row?.expiresAt ? row.expiresAt.toISOString() : null,
     willRenew: premium && !!row?.willRenew,

@@ -9,6 +9,7 @@ import type { WaterEntry } from '@/shared/water';
 
 import { signedGetUrl } from './storage';
 import { hasAiConsent, hasMenuConsent } from './ai-consent';
+import { subscriptionRequired } from './billing';
 
 export function toProfile(user: User): Profile {
   // Without a birthday yet (mid-onboarding), assume an adult.
@@ -45,6 +46,7 @@ export function toProfile(user: User): Profile {
     aiConsent: hasAiConsent(user),
     menuConsent: hasMenuConsent(user),
     onboardingCompletedAt: user.onboardingCompletedAt?.toISOString() ?? null,
+    subscriptionRequired: subscriptionRequired(user),
     createdAt: user.createdAt.toISOString(),
   };
 }

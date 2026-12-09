@@ -8,7 +8,12 @@ export type Features = {
   google: boolean;
   /** Premium subscriptions (App Store / Google Play through RevenueCat). */
   payments: boolean;
-  /** Free AI scans a day when payments are on. */
+  /**
+   * Hard paywall: an account made from an app that shows it needs Weight Class Premium (a free trial when the store
+   * gives one) to use the app. Accounts made before keep the free plan.
+   */
+  hardPaywall: boolean;
+  /** Free AI scans a day on the free plan (accounts made before the hard paywall) when payments are on. */
   freeScansPerDay: number;
   /** Food-quality tag experiment: people can switch it on in Preferences. */
   foodQuality: boolean;

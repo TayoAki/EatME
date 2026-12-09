@@ -57,7 +57,7 @@ became a Premium offer after sign-up.
 | "How did you hear about us?" | **Added** (14 November): the last question, optional ("Skip"), saved on the account | New data sent to our server, so the Privacy Policy and App Privacy name it; never sent to AI or used for ads |
 | A rating prompt | **Not in onboarding**; after the first good scan instead (14 November) | `PLAN.md`: no rating prompt before a first good scan; the TapCook and MenuFit evidence above |
 | Testimonials | **No** | No real ones yet; invented or paid-for reviews break the FTC's rule on reviews and testimonials (16 CFR 465) |
-| Trial features page, trial reminder with a bell, then the paywall | **Added after sign-up** (14 November), not in onboarding | Shown once, only to people the store will give a free trial, with a real reminder two days before it ends; onboarding itself stays free of a paywall |
+| Trial features page, trial reminder with a bell, then the paywall | **Added after sign-up** (14 November), not in onboarding; **a hard paywall since 9 December** (version 1.2) | Was shown once, only to people the store would give a free trial; now new accounts can't skip it (every plan, the trial only when the store gives it, with Sign out and Delete account on screen). The price is on the plan-ready screen before the account is made; the questions themselves stay free of a paywall |
 
 ## What came next (built 14 November 2026, the owner's ask)
 
