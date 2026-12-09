@@ -169,6 +169,15 @@ server, `https://reporting.getnoise.com/mcp`, lets Claude read the brand's repor
 - **Kill** a spark at $40 spent with no trial start, or when its cost per trial start is over 1.5 times the target after
   $100.
 - **Scale** by 20 to 30% every two or three days while its cost per trial start stays at or under the target.
+- **Brand ads:** the competitor-ad research (`research/competitor-ads.md`) found one format that outlasts the rest:
+  the side-by-side calorie comparison. Four brand ads in that format, made on 9 December 2026 from the app's real
+  screens, went to the owner with their compliance check and test plan. They aren't creator posts, so they skip the
+  10,000-view bar.
+  - **When:** once version 1.2 is live and trial starts reach TikTok (§12).
+  - **How:** one ad group per ad, $20 a day each for 7 days, under the kill and scale rules above.
+  - **Ads 1A and 1B test the hook:** keep the one whose 2-second view rate is at least 10% higher once both have
+    10,000 impressions.
+  - **The winning format then goes to creators** as a filmed version.
 - **Meta:** only after a TikTok winner, reused as a Reels ad. Cal AI runs 1,134 active US ads; don't compete on
   volume. GLP-1 ads on Meta wait for App Store ratings: Shotsy's ads sell on "1M+ downloads, 4.9 stars".
 - **Apple Search Ads:** hold. Weight Class is already the first result for its name.
