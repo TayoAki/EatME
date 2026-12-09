@@ -264,6 +264,12 @@ Fitness. Replace the rates with the first cohort's in RevenueCat (trial to paid 
   A second year adds about $6, because 31% of yearly subscribers renew (all categories).
 - **Rates (Health & Fitness medians):** trial to paid is 39.9% (2025 report). Install to paid within 35 days is 3.5%
   on iPhone (2026 report), so install to trial is about 8.8%. This plan's first guess, 25%, was three times that.
+- **Paywall type:** Weight Class is freemium (3 free AI scans a day; the offer after sign-up can be closed). Across all
+  categories, the median freemium app turns 2.1% of downloads into payers within 35 days and the median hard-paywall
+  app 10.7%, and a year later both keep about the same share of yearly subscribers (28% and 27%)
+  ([RevenueCat, 2026](https://www.revenuecat.com/blog/growth/subscription-app-trends-benchmarks-2026)). The 3.5% above
+  mixes both kinds, so a freemium app may land nearer 2.1%: break-even is then about $0.60 an install and 4.5 installs
+  per 1,000 Noise views (0.9 at 10.7%).
 - **Break-even costs:**
   - per paying subscriber about $29;
   - per trial start 0.399 × $29 = **$11.50** (aim for $7.50, two-thirds of it);
